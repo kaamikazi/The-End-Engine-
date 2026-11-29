@@ -510,6 +510,12 @@ hands the unfinished text back with the task; the initial request itself is unch
 If the continuation is also cut off, the candidate is marked incomplete and never
 returned. `continue_cut_off=False` restores the earlier behaviour (a cut-off revision
 is retried once; a cut-off initial answer is only marked).
+Without a tool verifier, the first candidate is returned without the minimum-cycles
+revision when it has no grounded defect: it is accepted, or BLOCKED only by advisory
+model negatives, and no other policy asks to continue. A first candidate with a
+deterministic defect (format, overclaim, cut-off or ambiguous answer) is still revised.
+With `post_acceptance_cycles` set, an accepted first candidate is still probed.
+`stop_on_clean_first_candidate=False` turns this off.
 
 Every completed strict trajectory receives ACCEPTED_HIGH_CONFIDENCE,
 ACCEPTED_PROVISIONAL, REJECTED_REGRESSION, REJECTED_FATAL, INCONCLUSIVE or INCOMPLETE.

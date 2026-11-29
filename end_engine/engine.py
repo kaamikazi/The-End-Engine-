@@ -302,6 +302,21 @@ class EndEngine:
                     elif at_cap:
                         decision = TerminationDecision(StopReason.INCONCLUSIVE if gate.decision is GateDecision.BLOCKED
                             else StopReason.BUDGET_EXHAUSTED, "; ".join(gate.reasons))
+                    elif (self.config.stop_on_clean_first_candidate and iterations == 0 and self.tool_verifier is None
+                            and isinstance(self.termination, TerminationController)
+                            and not set(blockers) - {'policy requires continuation'}
+                            and (accepted and self.config.post_acceptance_cycles == 0 or advisory_only(gate))):
+                        # The first candidate has no grounded defect: it is accepted, or blocked only by model
+                        # negatives that need evidence. Only the minimum-cycles policy asks for a revision. Across 96
+                        # recorded END runs such revisions raised the score twice and lowered it twice, while
+                        # revisions of a first candidate with a grounded defect raised it 22 times and never lowered
+                        # it (finding 18). Return the first candidate instead of revising it.
+                        decision = TerminationDecision((StopReason.ACCEPTED_VERIFIED if gate.decision is
+                            GateDecision.ACCEPT_VERIFIED else StopReason.ACCEPTED_PROVISIONALLY) if accepted else
+                            StopReason.INCONCLUSIVE, "The first candidate has no grounded defect; the minimum revision "
+                            "is skipped: " + "; ".join(gate.reasons))
+                        trajectory.record("clean_first_stop", {"candidate_id": current.candidate_id,
+                            "decision": gate.decision.value})
                     elif (self.config.stop_on_advisory_blocks and self.tool_verifier is None and not blockers
                             and advisory_only(gate) and previous_gate is not None and (
                             advisory_only(previous_gate) or previous_gate.decision in

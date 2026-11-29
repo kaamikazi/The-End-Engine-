@@ -244,7 +244,7 @@ class QualityIntegrationTests(unittest.TestCase):
             provider=DeploymentMockProvider(), judge_provider=DeploymentJudgeProvider(), tool_verifier=deployment_tool_verifier())
 
     def simple(self, **kwargs):
-        return EndEngine(EngineConfig(ledger_dir=self.temp.name), provider=SimpleGenerator(),
+        return EndEngine(kwargs.pop("config", None) or EngineConfig(ledger_dir=self.temp.name), provider=SimpleGenerator(),
                          judge_provider=kwargs.pop("judge_provider", MockJudgeProvider()), **kwargs)
 
     def test_generator_and_judge_are_separate_recorded_providers(self):
@@ -316,7 +316,9 @@ class QualityIntegrationTests(unittest.TestCase):
             issue = {"category": "constraint_violation", "description": "New answer violates a hard constraint",
                      "target": "candidate", "fatal": True, "evidence": []}
             return judgment_fixture(request.context["dimensions"], verdict="FAIL", issues=(issue,), fatal=True)
-        engine = self.simple(judge_provider=MockJudgeProvider(scripted={"judgment": [passing,fatal]}))
+        # The first candidate passes, so the clean-first-candidate stop (finding 18) is off to reach the revision.
+        engine = self.simple(judge_provider=MockJudgeProvider(scripted={"judgment": [passing,fatal]}),
+                             config=EngineConfig(ledger_dir=self.temp.name, stop_on_clean_first_candidate=False))
         engine.run("Write a proposal", mode="normal", max_cycles=1)
         self.assertFalse(engine.last_trajectory["judgments"][1]["fatal_issues"][0]["decisive"])
         self.assertNotEqual(engine.last_trajectory["transition_labels"][-1]["label"], "BAD_REVISION")

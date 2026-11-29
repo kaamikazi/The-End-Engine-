@@ -34,6 +34,9 @@ class EngineConfig:
     # Native mode: a response cut off at the output limit gets one continuation call that hands the unfinished text
     # back (graded Colab 12-task run). False = retry a cut-off revision once and leave an initial answer as is.
     continue_cut_off: bool = True
+    # Without a tool verifier, return the first candidate when it has no grounded defect (accepted, or blocked only
+    # by advisory model negatives) instead of revising it to meet the minimum cycles (finding 18).
+    stop_on_clean_first_candidate: bool = True
     # v0.3.5. Targeted repair calls per failing structured stage (0 disables repair).
     protocol_repair_attempts: int = 1
     repair_failure_limit: int = 2

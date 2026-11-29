@@ -258,9 +258,10 @@ class RepairTests(Fixture):
 class ProgressTests(Fixture):
     def engine(self, gen, **kwargs):
         # These tests exercise the no-progress counter. Their mock drafts are blocked only by the mock verifier's
-        # unproven "not passed", so the advisory-block stop (graded Colab trials run) would end the runs first.
+        # unproven "not passed", so the advisory-block stop (graded Colab trials run) and the clean-first-candidate
+        # stop (finding 18) would end the runs first.
         kwargs.setdefault('config', EngineConfig(ledger_dir=self.temp.name, enable_branching=False,
-                                                 stop_on_advisory_blocks=False))
+                                                 stop_on_advisory_blocks=False, stop_on_clean_first_candidate=False))
         return super().engine(gen, **kwargs)
 
     def stagnant_run(self, contents=('Alpha answer.',), contract=None, verifier=None):

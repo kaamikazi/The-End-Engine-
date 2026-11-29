@@ -235,7 +235,9 @@ class CandidateGenerationTests(Run):
         gen = Gen(native=[clean, leaking], critiques=[{"summary": "s", "findings": [finding()]}],
                   plans=[{"changes": [{"targets": ["W001"], "action": "State the horizon check",
                                        "expected_effect": "Covers horizon"}]}])
-        result, record = self.run_engine(gen, task=JSON_TASK, judge=MockJudgeProvider(), candidate_generation="native")
+        # The first candidate is clean, so the clean-first-candidate stop (finding 18) is off to reach the revision.
+        result, record = self.run_engine(gen, task=JSON_TASK, judge=MockJudgeProvider(), candidate_generation="native",
+                                         stop_on_clean_first_candidate=False)
         revision = [r for k, r in gen.requests if k == "text" and r.purpose == "revision"][0]
         self.assertNotIn("W001", revision.prompt)
         self.assertIn("State the horizon check", revision.prompt)

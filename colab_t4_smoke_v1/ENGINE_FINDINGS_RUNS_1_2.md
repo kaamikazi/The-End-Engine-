@@ -760,6 +760,56 @@ The pilot's evaluator scores every END candidate, not only the returned one. Tha
 - cut the per-cycle cost, for example by skipping the minimum revision when the first answer has no grounded defect;
 - run END only where its gain shows: evidence discipline, false premises and multi-constraint design.
 
+### 18. The first answer's gate predicts when revision helps (replay, no engine change)
+
+Every END run makes at least the minimum cycles (1 or 2), even when nothing grounded is wrong with the first answer. This replay tests a skip rule on the 96 recorded END runs from four runs: the two 12-task runs and both trials runs. The rule is: **stop after C0 and return it when its gate has no grounded defect.** That means C0 was accepted, or it was BLOCKED only by the advisory-evidence reason (finding 13).
+
+The gate decision on C0, the evaluator's score for every candidate and the token count of every call are all recorded. So the replay is exact up to C0: the returned answer is C0, and the cost is every call before the first critique.
+
+**The loop's effect, split by C0's gate:**
+
+| Run | C0 with no grounded defect: runs, loop raised / lowered, net | C0 with a grounded defect: runs, raised / lowered, net |
+| --- | --- | --- |
+| Continuation 12-task run | 29, 2 / 1, +0.75 | 7, 3 / 0, +1.25 |
+| First 12-task run | 19, 0 / 0, 0 | 17, 15 / 0, +13.75 |
+| Trials run 1 | 8, 0 / 1, −0.5 | 4, 2 / 0, +0.75 |
+| Trials run 2 | 9, 0 / 0, 0 | 3, 2 / 0, +1.0 |
+| **All** | **65, 2 / 2, +0.25** | **31, 22 / 0, +16.75** |
+
+The grounded defects are an overclaim beyond the evidence, a format violation, or a cut-off or ambiguous answer. In the first 12-task run, 15 of the 22 raises are cut-off first drafts. Continuation now handles those, so excluding that run leaves 14 runs with 7 raises and no losses.
+
+- **When C0's gate finds a grounded defect, revision helps:** 22 raises and no losses in 31 runs.
+- **When it finds none, the loop is a coin toss:** 2 raises and 2 losses in 65 runs, at most of the run's cost.
+  - Raises: BA-007 T3 (0.25 → 1.0) and BA-010 T3 (0.8 → 1.0).
+  - Losses: BA-006 T1 (finding 17) and BA-008 T2 in trials run 1 (finding 11).
+
+**The rule replayed:**
+
+| Run | Recorded: score, tokens per run | With the skip rule: score, tokens per run | Rule fires |
+| --- | --- | --- | --- |
+| Continuation 12-task run | 11.45, 57k | 11.20, 23k (41%) | 29 of 36 |
+| First 12-task run | 11.67, 91k | 11.67, 74k (81%) | 19 of 36 |
+| Trials run 1 (4 tasks) | 3.50, 84k | 3.67, 37k (43%) | 8 of 12 |
+| Trials run 2 (4 tasks) | 3.67, 48k | 3.67, 28k (59%) | 9 of 12 |
+
+Stopping only on an accepted C0 changes almost nothing, because the gate rarely accepts: it fires in 9 of 96 runs.
+
+In the continuation run, the skip rule gives 11.20 of 12 at 23k tokens per run, against:
+- END as recorded: 11.45 at 57k;
+- DIRECT_CONTINUE: 10.62 at 5.8k.
+
+It keeps 70% of END's gain over the continuation baseline (+0.58 of +0.83) for 34% of the extra tokens. The remaining 23k are mostly the four model calls that evaluate C0 (verification, adversarial tests and two judges). Their inputs include the full first answer.
+
+**Conclusion.** On these runs the deterministic part of the gate tells END when a revision is worth making. The model-only negatives do not. A possible engine change is to skip the minimum revision when C0 has no grounded defect.
+
+**Change made.** `EngineConfig.stop_on_clean_first_candidate` (default on) does this. It applies when there is no tool verifier and C0 is accepted or BLOCKED only by the advisory-evidence reason. The minimum-cycles policy must be the only thing asking to continue. Any deterministic blocker still forces the revision: format, overclaim, cut-off or ambiguous answer, a failed deterministic check, a pending branch, or a high-risk assumption.
+- The run returns C0. It is labelled ACCEPTED (provisional or verified) if C0 was accepted, or INCONCLUSIVE if it was blocked. The trajectory records `clean_first_stop`.
+- With `post_acceptance_cycles` set, an accepted C0 is still probed.
+- No other continuation blocker was active at C0 in the recorded runs, so the replay numbers above apply to the change as made.
+- `CleanFirstStopTests` covers both kinds of clean C0, in both normal and deep mode; a C0 with a grounded defect; and each of the three ways the stop is switched off. 337 engine tests and the 13 pilot tests pass.
+- Tests of later-revision behaviour whose mock first drafts are clean now switch the stop off, each with a comment.
+- Not yet measured on Colab.
+
 ## Not concluded
 
 These runs are one task each, run once, with the same model acting as generator and judges. They show how the mechanisms behave. They say nothing about whether END is better or worse than DIRECT in general.

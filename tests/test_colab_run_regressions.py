@@ -119,7 +119,7 @@ class UnchangedRevisionTests(Fixture):
         # Both drafts are blocked only by the mock verifier's unproven "not passed"; the advisory-block stop would end
         # the run before the unchanged revision this class tests, so it is switched off here.
         kwargs.setdefault("config", EngineConfig(ledger_dir=self.temp.name, enable_branching=False,
-                                                 stop_on_advisory_blocks=False))
+                                                 stop_on_advisory_blocks=False, stop_on_clean_first_candidate=False))
         engine = self.engine(Stagnant(contents=("Alpha answer.",)), judge_provider=MockJudgeProvider(), **kwargs)
         result = engine.run(self.TASK, mode="normal", max_cycles=5)
         return result, engine.last_trajectory
@@ -198,7 +198,10 @@ class SafeBestDraftTests(Fixture):
     OVERCLAIM = '```json\n{"conclusion": "Database issue after the deployment", "certainty": "established"}\n```'
 
     def run_engine(self, contents, judge):
-        engine = self.engine(Gen(contents=contents), judge_provider=judge)
+        # A clean first draft would end these runs at C0 (clean-first-candidate stop, finding 18), so it is switched off
+        # where a test needs the revisions after one.
+        engine = self.engine(Gen(contents=contents), judge_provider=judge, config=EngineConfig(
+            ledger_dir=self.temp.name, enable_branching=False, stop_on_clean_first_candidate=False))
         result = engine.run(self.TASK, mode="normal", max_cycles=2)
         return result, engine.last_trajectory
 
@@ -260,7 +263,10 @@ class AdvisoryBlockStopTests(Fixture):
     WEAK = staticmethod(objection("SYNTHETIC: weak evidence"))
 
     def run_engine(self, contents, objections, max_cycles):
-        engine = self.engine(Gen(contents=contents), judge_provider=adversary(*objections))
+        # A clean first draft would end these runs at C0 (clean-first-candidate stop, finding 18), so it is switched off
+        # where a test needs the revisions after one.
+        engine = self.engine(Gen(contents=contents), judge_provider=adversary(*objections), config=EngineConfig(
+            ledger_dir=self.temp.name, enable_branching=False, stop_on_clean_first_candidate=False))
         result = engine.run(self.TASK, mode="normal", max_cycles=max_cycles)
         return result, engine.last_trajectory
 
@@ -289,7 +295,7 @@ class AdvisoryBlockStopTests(Fixture):
         contents = tuple(draft(f"Database issue after the deployment ({n})") for n in range(4))
         engine = self.engine(Gen(contents=contents), judge_provider=adversary(*[self.WEAK] * 4),
                              config=EngineConfig(ledger_dir=self.temp.name, enable_branching=False,
-                                                 stop_on_advisory_blocks=False))
+                                                 stop_on_advisory_blocks=False, stop_on_clean_first_candidate=False))
         result = engine.run(self.TASK, mode="normal", max_cycles=3)
         self.assertEqual(len(engine.last_trajectory["quality_gate_decisions"]), 4)
         self.assertEqual(result.iterations, 3)
@@ -314,6 +320,9 @@ class AcceptedBestStopTests(Fixture):
                 draft("Database issue after the deployment (3)"))
 
     def run_engine(self, **config):
+        # A clean first draft would end these runs at C0 (clean-first-candidate stop, finding 18), so it is switched off
+        # where a test needs the revisions after one.
+        config.setdefault("stop_on_clean_first_candidate", False)
         engine = self.engine(Gen(contents=self.CONTENTS), judge_provider=MockJudgeProvider(),
                              config=EngineConfig(ledger_dir=self.temp.name, enable_branching=False, **config))
         result = engine.run(self.TASK, mode="normal", max_cycles=3)
@@ -355,6 +364,9 @@ class CutOffTests(Fixture):
     CUT = "Okay, the engineers said it is definitely the database, but no metrics are available, so I should"
 
     def run_engine(self, gen, max_cycles, **options):
+        # A clean first draft would end these runs at C0 (clean-first-candidate stop, finding 18), so it is switched off
+        # where a test needs the revisions after one.
+        options.setdefault("stop_on_clean_first_candidate", False)
         config = EngineConfig(ledger_dir=self.temp.name, enable_branching=False, candidate_generation="native", **options)
         engine = self.engine(gen, config=config, judge_provider=MockJudgeProvider())
         result = engine.run(self.TASK, mode="normal", max_cycles=max_cycles)
@@ -451,6 +463,72 @@ class CutOffTests(Fixture):
         self.assertEqual(self.candidate(record, "C0")["answer_region_status"], "AMBIGUOUS")
         self.assertTrue(record["output_integrity"]["blocked"])
         self.assertEqual(result.answer, "")
+
+
+class CleanFirstStopTests(Fixture):
+    """Finding 18: across 96 recorded END runs, revising a first candidate with no grounded defect (accepted, or
+    blocked only by advisory model negatives) raised the score twice and lowered it twice. Revising one with a grounded
+    defect raised it 22 times and never lowered it. Only the minimum-cycles policy asked for the first kind of
+    revision, so a clean first candidate is now returned without it."""
+    TASK = FormatRevisionTests.TASK
+    WEAK = staticmethod(objection("SYNTHETIC: weak evidence"))
+    DRAFTS = tuple(draft(f"Database issue after the deployment ({n})") for n in range(4))
+
+    def run_engine(self, contents, judge, mode="normal", **kwargs):
+        engine = self.engine(Gen(contents=contents), judge_provider=judge, **kwargs)
+        result = engine.run(self.TASK, mode=mode, max_cycles=3)
+        return result, engine.last_trajectory
+
+    @staticmethod
+    def stops(record):
+        return [s["data"] for s in record["steps"] if s["type"] == "clean_first_stop"]
+
+    def test_an_advisory_blocked_first_candidate_is_returned_without_revision(self):
+        for mode in ("normal", "deep"):  # deep tasks require 2 cycles
+            with self.subTest(mode=mode):
+                result, record = self.run_engine(self.DRAFTS, adversary(*[self.WEAK] * 4), mode=mode)
+                gates = record["quality_gate_decisions"]
+                self.assertEqual([(g["candidate_id"], g["reasons"]) for g in gates], [("C0", [ADVISORY_EVIDENCE_REASON])])
+                self.assertEqual((result.termination_reason, result.iterations), (StopReason.INCONCLUSIVE, 0))
+                self.assertEqual(record["acceptance_label"], "INCONCLUSIVE")
+                self.assertEqual(result.answer, self.DRAFTS[0])
+                self.assertEqual(self.stops(record), [{"candidate_id": "C0", "decision": "BLOCKED"}])
+
+    def test_an_accepted_first_candidate_is_returned_without_revision(self):
+        result, record = self.run_engine((FormatRevisionTests.FIXED, FormatRevisionTests.PROSE), MockJudgeProvider())
+        self.assertEqual([g["decision"] for g in record["quality_gate_decisions"]], ["ACCEPT_PROVISIONALLY"])
+        self.assertEqual((result.termination_reason, result.iterations), (StopReason.ACCEPTED_PROVISIONALLY, 0))
+        self.assertEqual(record["acceptance_label"], "ACCEPTED_PROVISIONAL")
+        self.assertEqual(result.answer, FormatRevisionTests.FIXED)
+        self.assertEqual(self.stops(record), [{"candidate_id": "C0", "decision": "ACCEPT_PROVISIONALLY"}])
+
+    def test_a_first_candidate_with_a_grounded_defect_is_still_revised(self):
+        result, record = self.run_engine((FormatRevisionTests.PROSE, FormatRevisionTests.FIXED), MockJudgeProvider())
+        decisions = [(g["candidate_id"], g["decision"]) for g in record["quality_gate_decisions"]]
+        self.assertEqual(decisions[:2], [("C0", "REVISE"), ("C1", "ACCEPT_PROVISIONALLY")])
+        self.assertEqual(result.answer, FormatRevisionTests.FIXED)
+        self.assertEqual(self.stops(record), [])
+
+    def test_a_tool_verifier_disables_the_stop(self):
+        # With a tool verifier a revision can gain executed evidence, as for the advisory-block stop.
+        result, record = self.run_engine(self.DRAFTS, adversary(*[self.WEAK] * 4),
+                                         tool_verifier=CallableToolVerifier(lambda task, candidate, tests, claims: ()))
+        self.assertEqual(self.stops(record), [])
+        self.assertGreater(result.iterations, 0)
+
+    def test_post_acceptance_probes_disable_the_stop_for_an_accepted_first_candidate(self):
+        result, record = self.run_engine((FormatRevisionTests.FIXED, FormatRevisionTests.FIXED), MockJudgeProvider(),
+                                         config=EngineConfig(ledger_dir=self.temp.name, enable_branching=False,
+                                                             post_acceptance_cycles=1))
+        self.assertEqual(self.stops(record), [])
+        self.assertGreater(result.iterations, 0)
+
+    def test_the_stop_can_be_switched_off(self):
+        result, record = self.run_engine(self.DRAFTS, adversary(*[self.WEAK] * 4),
+                                         config=EngineConfig(ledger_dir=self.temp.name, enable_branching=False,
+                                                             stop_on_clean_first_candidate=False))
+        self.assertEqual(self.stops(record), [])
+        self.assertEqual(len(record["quality_gate_decisions"]), 2)  # then the advisory-block stop
 
 
 if __name__ == "__main__":
