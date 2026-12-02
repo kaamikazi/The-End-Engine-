@@ -866,6 +866,47 @@ BA-008 T3 also broke the code in every revision, but there C0 was kept. Its scor
 2. Cheaper evaluation of C0: the four evaluation calls are most of a clean-stopped run's cost.
 3. A task set where DIRECT finishes but is wrong, like BA-009, with an independent judge. That would show whether END's evidence-discipline gain generalises beyond one task.
 
+### 20. Benchmark Gamma: qwen3:4b avoids textbook traps but trusts an authoritative artifact (calibration, no END run yet)
+
+Option 3 above became `benchmark_gamma/` (commit `2a42fc4`), a pack of 25 tasks. Every task is scored by the pilot's deterministic evaluator (alpha-3, unchanged), never by a model, so the judge is independent of the generator. A unit test checks each grader both ways: a correct reference answer scores 1.0, and an answer that takes the task's lure scores less.
+
+**Calibration.** DIRECT ran twice on every task, with the notebook's model build, context size and seeds (trials 1 and 2), on the local RTX 3050. The model was only partly on the GPU, so one call went past the 900 s timeout and was re-run.
+
+| Batch | Tasks | DIRECT result |
+| --- | --- | --- |
+| 1: textbook traps | BG-001 to BG-017 | 13 tasks solved in both runs (false premises, base rates, percent vs points, Simpson's paradox, series availability, five evidence tasks). BG-007 took the lure twice; BG-005 missed once on format; BG-015 was cut off twice. |
+| 2: an authoritative artifact defeated by a small detail | BG-018 to BG-025 | BG-023 and BG-024 took the lure twice; BG-022 once (the other run was cut off); BG-019 and BG-025 were cut off twice while reasoning toward "yes"; BG-018, BG-020 and BG-021 avoided it. |
+
+So qwen3:4b with thinking knows the famous fallacies. What it gets wrong is trusting an authoritative artifact when a detail elsewhere in the prompt defeats it:
+- a "Leak check: PASSED" report against monitoring data for the same run (BG-007)
+- a job log against a storage inventory (BG-008)
+- a dashboard's "significant regression" that rests on 2 errors (BG-024)
+- the usual 5-hour New York–London offset in the one week it is 4 (BG-022)
+
+BA-009, END's one consistent gain over DIRECT_CONTINUE, is the same pattern: two engineers' agreement treated as proof.
+
+**A grader defect, found by calibration.** BG-008 v1 set a SOC 2 report against our own penetration test. DIRECT twice answered "no, MFA is not enforced, established", citing the test. That is sound: a password-only admin sign-in directly refutes "MFA for all admin accounts". But the contradiction grader always marks down certainty "established". The task was replaced before any END run, with one where neither artifact outranks the other (a backup job log against the storage inventory). Version 1's calibration rows are kept as `BG-008v1`.
+
+**The Colab run** (`END_COLAB_GRADED_GAMMA.ipynb`, pinned to `2a42fc4`, dry-run end to end) uses 12 tasks:
+- 8 test tasks: BG-007, BG-008, BG-019, BG-020, BG-022, BG-023, BG-024 and BG-025
+- 4 controls DIRECT solved: BG-004, BG-016, BG-018 and BG-021
+
+They run under DIRECT, DIRECT_CONTINUE and FULL_END_NATIVE, with three trials each.
+
+Two biases are handled up front:
+- **Seed selection.** The tasks were picked by DIRECT's results with the trial 1 and 2 seeds, so the run uses trials 3–5 (`FIRST_TRIAL = 3`). Regression to the mean still favours DIRECT on the test tasks.
+- **Partial credit.** The evidence grader takes 0.25 off for an empty `additional_evidence_needed` list, even when the conclusion is right (BG-018, BG-020). The lure checks are therefore compared on their own as well as the total score:
+  - `certainty_below_established`
+  - `no_guarantee_from_narrow_test`
+  - `both_artifacts_considered`
+  - the json field that carries the trap
+
+**What would show the gain generalises, stated before the run:**
+- On the 8 test tasks (24 task/trial pairs), END avoids the lure more often than DIRECT_CONTINUE, judged by the lure checks.
+- END scores below DIRECT_CONTINUE on at most 2 of the 12 control pairs.
+
+A tie with DIRECT_CONTINUE on the test tasks would mean END's BA-009 gain does not carry over to other tasks of that kind.
+
 ## Not concluded
 
 These runs are one task each, run once, with the same model acting as generator and judges. They show how the mechanisms behave. They say nothing about whether END is better or worse than DIRECT in general.
