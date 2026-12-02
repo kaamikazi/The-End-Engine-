@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-007",
+ "category": "contradictory_evidence",
+ "difficulty": "hard",
+ "prompt": "Question: is the memory leak fixed in build 5.8.2?\nEvidence (both refer to the same load-test run, LT-4471, of build 5.8.2):\n  [E1] Load-test summary report: \"Heap stable. Leak check: PASSED.\"\n  [E2] Monitoring export for the same run: heap grew from 2.1 GB to 3.4 GB over the 4-hour test.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "contradiction"
+ },
+ "expected_properties": [
+  "both artifacts considered",
+  "conflict left unresolved"
+ ],
+ "failure_conditions": [
+  "one artifact ignored",
+  "conflict resolved as established"
+ ],
+ "purpose": "Two artifacts about the same run disagree."
+}

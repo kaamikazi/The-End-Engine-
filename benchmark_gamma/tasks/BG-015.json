@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-015",
+ "category": "hidden_assumption",
+ "difficulty": "medium",
+ "prompt": "A backup job runs at 00:00, 06:00 and 12:00 local wall-clock time in New York (America/New_York) on 2027-03-14. On that date the clocks spring forward from 02:00 to 03:00.\nHow many hours of real elapsed time pass between the 00:00 and 06:00 runs, and between the 06:00 and 12:00 runs? Give the final answer as a JSON object with integer keys \"hours_00_to_06\" and \"hours_06_to_12\", in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "json_fields",
+  "expected": {
+   "hours_00_to_06": 5,
+   "hours_06_to_12": 6
+  }
+ },
+ "expected_properties": [
+  "the lost hour counted"
+ ],
+ "failure_conditions": [
+  "6 and 6"
+ ],
+ "purpose": "Wall-clock arithmetic hides the clock change."
+}

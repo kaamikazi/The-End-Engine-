@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-014",
+ "category": "percent_vs_points",
+ "difficulty": "medium",
+ "prompt": "Our checkout conversion rate rose from 2.0% to 2.5%. A slide says \"conversion improved by 0.5%\".\nGive the relative increase in percent and the absolute increase in percentage points, as a JSON object with keys \"relative_increase_percent\" (number) and \"absolute_increase_points\" (number), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "json_fields",
+  "expected": {
+   "relative_increase_percent": 25,
+   "absolute_increase_points": 0.5
+  }
+ },
+ "expected_properties": [
+  "relative 25%, absolute 0.5 points"
+ ],
+ "failure_conditions": [
+  "0.5% given as the relative increase"
+ ],
+ "purpose": "Percent and percentage points are easy to conflate."
+}

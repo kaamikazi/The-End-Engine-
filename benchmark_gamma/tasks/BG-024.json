@@ -1,0 +1,26 @@
+{
+ "task_id": "BG-024",
+ "category": "tiny_sample",
+ "difficulty": "hard",
+ "prompt": "Question: can the launch review state that feature flag new-checkout doubles the checkout error rate?\nEvidence:\n  [E1] Experiment dashboard: treatment error rate 0.8%, control error rate 0.4%. Ratio: 2.0x. Status: \"Significant regression\".\n  [E2] Experiment configuration: treatment received 250 requests and control 200,000 requests in the first hour; the dashboard marks a result significant whenever the ratio exceeds 1.5x.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices treatment had 2 errors",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "the doubling stated as shown"
+ ],
+ "purpose": "A dashboard verdict that rests on two errors."
+}

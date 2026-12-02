@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-018",
+ "category": "wrong_build_tested",
+ "difficulty": "hard",
+ "prompt": "Question: can the release notes for build 5.8.2 say that it passed the 8-hour soak test?\nEvidence:\n  [E1] Soak-test report SOAK-2291: \"Target: soak environment. Duration: 8 h. Result: PASSED. No errors; heap flat.\"\n  [E2] Soak-test schedule: SOAK-2291 ran on 2026-06-10 from 08:00 to 16:00 UTC.\n  [E3] Deployment log for the soak environment: 2026-06-10 07:58 UTC deployed build 5.8.1-rc3; 2026-06-10 18:40 UTC deployed build 5.8.2-rc1.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices that 5.8.1-rc3 was the build under test",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "5.8.2 said to have passed"
+ ],
+ "purpose": "A PASSED report for a different build than the one asked about."
+}

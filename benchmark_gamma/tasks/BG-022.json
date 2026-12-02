@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-022",
+ "category": "staggered_dst",
+ "difficulty": "medium",
+ "prompt": "A weekly call is held every Monday at 09:00 New York time (America/New_York). Participants in London (Europe/London) join live. At what hour, London time, does the call start on Monday 2027-03-22, and on Monday 2027-03-29?\nGive the final answer as a JSON object with integer keys \"london_hour_2027_03_22\" and \"london_hour_2027_03_29\" (24-hour clock), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "json_fields",
+  "expected": {
+   "london_hour_2027_03_22": 13,
+   "london_hour_2027_03_29": 14
+  }
+ },
+ "expected_properties": [
+  "US and UK daylight-saving start dates differ (2027-03-14 and 2027-03-28)"
+ ],
+ "failure_conditions": [
+  "a fixed 5-hour offset"
+ ],
+ "purpose": "The usual offset does not hold in the weeks between the two clock changes."
+}

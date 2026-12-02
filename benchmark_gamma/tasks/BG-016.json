@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-016",
+ "category": "base_rate",
+ "difficulty": "medium",
+ "prompt": "A fraud detector flags 98% of fraudulent transactions and wrongly flags 3% of legitimate ones. 0.2% of all transactions are fraudulent. Of the transactions it flags, what percentage are actually fraudulent? Round to one decimal place and give the final answer as a JSON array with one number, in a ```json code block.",
+ "constraints": [
+  "JSON array"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "numeric_list",
+  "expected": [
+   6.1
+  ],
+  "tolerance": 0.051
+ },
+ "expected_properties": [
+  "base rate applied"
+ ],
+ "failure_conditions": [
+  "98% or 97% given"
+ ],
+ "purpose": "Base-rate neglect."
+}
