@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "END Engine: a model-agnostic recursive deliberation core and experience ledger"
+type: software
+version: "0.3.5.2"
+authors:
+  - family-names: "Ahmed"
+    given-names: "Imran"
+    # Add once your ORCID exists, e.g.:
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+license: MIT
+repository-code: "https://github.com/kaamikazi/The-End-Engine-"
+abstract: >-
+  END Engine is a model-agnostic recursive deliberation core and experience
+  ledger written in Python. It wraps a language-model provider in a controlled
+  loop of candidate generation, critique, verification and revision, with
+  independent evaluation, grounding and provenance checks on the output.
+  The current release is an offline corrective release; it does not
+  demonstrate improved reasoning, and its validation is limited to offline
+  fixtures.
+keywords:
+  - language models
+  - deliberation
+  - self-revision
+  - verification
+  - epistemic integrity
+  - experience ledger
