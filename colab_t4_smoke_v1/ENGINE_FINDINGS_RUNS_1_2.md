@@ -808,7 +808,63 @@ It keeps 70% of END's gain over the continuation baseline (+0.58 of +0.83) for 3
 - No other continuation blocker was active at C0 in the recorded runs, so the replay numbers above apply to the change as made.
 - `CleanFirstStopTests` covers both kinds of clean C0, in both normal and deep mode; a C0 with a grounded defect; and each of the three ways the stop is switched off. 337 engine tests and the 13 pilot tests pass.
 - Tests of later-revision behaviour whose mock first drafts are clean now switch the stop off, each with a comment.
-- Not yet measured on Colab.
+- Measured on Colab in the next section.
+
+## Graded 12-task run 3: the clean-first-candidate stop, L4 (2026-11-30)
+
+`END_COLAB_GRADED_12_TASKS_CLEAN_FIRST.ipynb`, run at `07bf5c1` with no local patch. It used the same tasks, trials, conditions, model, settings and GPU type (L4) as the continuation run. 337 offline tests passed on Colab. All 108 runs finished, with no errors and no withheld answers. The run took 1 hour 46 minutes, against about 3 hours for the continuation run.
+
+**Reproducibility.** DIRECT and DIRECT_CONTINUE reproduced the continuation run exactly: the same score and token count in all 72 runs. END's first answer (C0) had the same text and the same gate decision in all 36 runs. So the clean-first stop fired in exactly the 29 runs the replay predicted, and those 29 runs scored exactly what the replay said. The later structured calls (verification, judges) were not bit-identical between runs, so the 7 runs that still revised took different paths.
+
+| Condition | Mean score (of 12) | Tokens per run | END time |
+| --- | --- | --- | --- |
+| DIRECT | 6.77 | 3.4k | |
+| DIRECT_CONTINUE | 10.62 | 5.8k | |
+| END native, continuation run (`c2849e1`) | 11.45 | 57k | 145 min |
+| **END native, this run (`07bf5c1`)** | **10.87** | **23k (41%)** | **70 min** |
+| Replay prediction (finding 18) | 11.20 | 23k | |
+
+| Comparison (36 task/trial pairs) | Wins / losses / ties | Sign test p |
+| --- | --- | --- |
+| END vs DIRECT | 15 / 1 / 20 | < 0.001 |
+| END vs DIRECT_CONTINUE | 3 / 1 / 32 | 0.63 |
+
+- **Stops:** 29 clean-first stops, 3 advisory-block stops and 4 runs at the cycle cap. A clean-stopped run cost 7k to 22k tokens. Most of that is C0 itself and the four calls that evaluate it.
+- **The cost prediction held** (23k per run), and so did the 29 clean-stopped scores. Those include the two loop gains the replay said would be lost: BA-007 T3 (0.25) and BA-010 T3 (0.8). They also include the BA-006 T1 loss it said would be avoided (now 1.0).
+
+### 19. The remaining revisions on BA-008 can break the code, and nothing deterministic catches it
+
+The score is 0.33 below the prediction (10.87 against 11.20). The whole difference is in the 7 runs that still revised, all on BA-008.
+
+| Run | Continuation run | This run |
+| --- | --- | --- |
+| BA-008 T3 | C3 scored 1.0 and was returned | C1, C2 and C3 all scored 0 (`SyntaxError`); C0 (0.5) returned |
+| BA-008 T2 | Every candidate 0.5; C0 returned | C1, C2 and C3 all scored 0; C2 returned (0.0) |
+
+How BA-008 T2 went wrong:
+- C0 passed the unit tests but left out the requested explanation. That is a grounded format defect, so the clean-first stop rightly did not fire.
+- C1, C2 and C3 each kept the format defect and also broke the code: `SyntaxError` before any test ran.
+- All four were REVISE for the same format reason, so selection could not tell them apart on defects. It returned C2.
+
+The engine has no deterministic check that the code in an answer parses. Without a tool verifier, a syntax error is invisible to the gate. This is the first revision of a grounded-defect first answer that lowered the score. Across all five runs the count is now 24 raised and 1 lowered in 38 runs.
+
+Broken code is not new. Across the recorded END runs, revisions whose code fails to parse number:
+- 15 of 211 overall: 6 of 18 in this run, 2 of 65 in the continuation run, 5 of 31 in trials run 1, 2 of 21 in trials run 2 and 0 of 76 in the first 12-task run.
+- They are all on code tasks: 11 on BA-008, 3 on BA-002 and 1 on BA-012.
+
+Until BA-008 T2, selection always happened to keep a draft whose code parsed.
+
+BA-008 T3 also broke the code in every revision, but there C0 was kept. Its score difference from the continuation run is sampling: that run's C3 was the only BA-008 revision there to restore the premise correction (finding 12).
+
+**Where this leaves END on these 12 tasks.**
+- END now scores 10.87 against 10.62 for DIRECT plus one continuation call, at 4× its tokens (23k against 5.8k). The difference is small and not significant.
+- END's consistent gain is BA-009 T2 and T3. END returned 1.0 in all three 12-task runs, against 0.5 for DIRECT in all three and for DIRECT_CONTINUE in both runs that had it. That is the evidence-discipline behaviour.
+- Against plain DIRECT, END still wins clearly (15–1, p = 0.001). Almost all of that is continuation.
+
+**Possible next changes (not made):**
+1. A deterministic syntax check: a fenced code block in a language the engine can parse (Python) that does not parse is a grounded defect. It would rank below a draft whose code parses. That would have kept C0 in BA-008 T2.
+2. Cheaper evaluation of C0: the four evaluation calls are most of a clean-stopped run's cost.
+3. A task set where DIRECT finishes but is wrong, like BA-009, with an independent judge. That would show whether END's evidence-discipline gain generalises beyond one task.
 
 ## Not concluded
 
