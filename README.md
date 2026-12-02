@@ -1,5 +1,7 @@
 # END Engine v0.3.5.2 — Unified Assessment Integrity + Revision Provenance
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758817.svg)](https://doi.org/10.5281/zenodo.24758817)
+
 This is an offline corrective release following the frozen v0.3.5.1 pilot. It does
 not redesign cognition or demonstrate reasoning improvement. The pilot improved
 none of eight FULL_END C0 scores and had an unknown-time Ollama version change.
