@@ -56,6 +56,8 @@ for (t, tr, c), r in R.items():
     L[t, tr, c] = lure_state(ev(r["run_id"])["final"], t)
 
 for group, tasks in (("TEST", TEST), ("CONTROL", CONTROL)):
+    if not tasks:  # batch 3 has no controls
+        continue
     print(f"\n=== {group} tasks ===")
     print(f"{'task':7s} " + " | ".join(f"{c:28s}" for c in CONDS))
     for t in tasks:
