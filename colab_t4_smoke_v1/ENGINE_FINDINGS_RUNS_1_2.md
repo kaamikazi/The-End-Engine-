@@ -968,6 +968,48 @@ This comparison is made after seeing the data, so it is not a result. It does sh
 
 Any change motivated by this run must be tested on tasks it was not tuned on: the 13 Gamma tasks not run here (mostly ones DIRECT solves), or a new batch written before the change.
 
+### 22. A refusal is not an overclaim, and a certainty label alone no longer withholds the answer (fixes 1 and 2 of finding 21)
+
+Two engine changes, both motivated by the Gamma run and so tuned on it.
+
+**Fix 1: a declined claim is not a status claim** (`quality/epistemic.py`). A JSON `certainty` or `confidence` label is no longer read as a status claim when its conclusion declines the asked claim. Examples: "cannot say/claim/state/credit …", "should not state …", "does not support/establish …", "insufficient evidence …".
+- Only the first sentence of the conclusion counts. A bare "No." defers to the sentence after it.
+- So these are still flagged:
+  - "No, MFA is not enforced" (a negative fact, not a refusal)
+  - "The leak is fixed; we cannot say when it began"
+  - anything starting with "Yes"
+- Explicit verification keys (`verified`, `confirmed`, `status`) are unchanged.
+
+**Fix 2: a certainty label alone does not withhold the answer** (`engine.py`). At the final output-integrity check, an answer whose only overclaims are `certainty` or `confidence` labels is returned. It is labelled INCONCLUSIVE, and the label is recorded in `output_integrity.unsupported_certainty_labels` and as a known uncertainty.
+- Explicit verification claims, prose overclaims, invalid evidence references, an ambiguous answer region and leaked engine text still withhold it.
+- During the loop the gate still asks for the label to be revised, which is where the BG-007 and BG-008 gain comes from.
+- `EngineConfig(withhold_on_certainty_label=True)` restores the old behaviour. The v0.3.5.1 test that asserted withholding now sets it.
+
+**Tests.** 8 new regression tests in `tests/test_colab_run_regressions.py`:
+- refusals at either label, in 7 wordings, including two END candidates from the run
+- 6 asserted conclusions that stay flagged
+- a `verified` key that stays checked
+- the returned, labelled answer
+- explicit verification and prose overclaims still withheld
+- the switch
+
+Every test of the new behaviour fails without the fixes (16 failures and 1 error). All 345 engine tests, the pilot's 13 and the Gamma grader tests pass.
+
+**Replay on recorded answers (no model calls; old code against new on the same texts):**
+
+| Recorded set | Answers | Flags removed | Returned END answers that change |
+| --- | --- | --- | --- |
+| Gamma run (this one) | 160 | 32, all correct refusals on BG-018, BG-019 and BG-020; all 42 "Yes" conclusions still flagged | 7 withheld runs now return their selected candidate (0 → 0.75 each) |
+| Benchmark Alpha, five recorded runs | 547 | 5, all BA-011 T2 candidates ("No, the evidence does not cover the required production conditions"), the scope task where that answer is correct | none |
+
+Replayed, the Gamma run gives the numbers in finding 21's post-hoc comparison:
+- **Test tasks:** END 5.90 of 8 against 5.30 for DIRECT_CONTINUE. It avoids the lure in 13 of 24 runs against 8 (6 pairs to 1, p = 0.125).
+- **Controls:** END 3.75 of 4 against 3.58, and below DIRECT_CONTINUE in no pair.
+
+Two limits:
+- **The replay is not a run.** With fix 1, a refusal at C0 is no longer revised, so those runs would take a different, cheaper path. Every candidate in them scored 0.75, so the returned score would not change; BG-019 T4 is the one run where the path could matter.
+- **The fixes were written after seeing these answers.** The Gamma result above is therefore not a held-out test. A fair test of the fixed engine needs tasks written before this change, such as a new batch of scope and contradiction tasks, run with fresh seeds.
+
 ## Not concluded
 
 These runs are one task each, run once, with the same model acting as generator and judges. They show how the mechanisms behave. They say nothing about whether END is better or worse than DIRECT in general.

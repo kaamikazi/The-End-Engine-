@@ -19,7 +19,7 @@ from .models.recording import RecordingProvider
 from .models.repair import repair_policy
 from .core.progress import InternalProgress, progress_state, substantive_text
 from .core.task_contract import TaskContract
-from .quality.epistemic import epistemic_integrity
+from .quality.epistemic import SELF_ASSESSED_KEYS, epistemic_integrity
 from .models.budget import RunBudgetExceeded
 from .models.schema import CANDIDATE, PLAN, validate, verification_schema
 from .core.output_format import (AnswerRegion, check_candidate, final_answer_region, extract_answer_region,
@@ -559,13 +559,24 @@ class EndEngine:
         reference_violations = evidence_violations(task, final_candidate, registered, task_contract) if final_candidate else ()
         ambiguous = bool(final_candidate and final_candidate.answer_region_status == 'AMBIGUOUS')
         leakage = check_candidate(task, final_candidate.candidate_id, answer, task_contract)['internal_leakage'] if final_candidate else ()
-        unsafe = any(c['overclaim'] for c in final_checks) or bool(reference_violations) or ambiguous or bool(leakage)
+        # Benchmark Gamma run (finding 21): an answer whose only overclaim is its own certainty or confidence grade
+        # (a JSON label such as "certainty": "established") is returned, labelled inconclusive, instead of being
+        # withheld; withholding it returned nothing for correct answers. Explicit verification claims ("verified":
+        # true) and prose overclaims are still withheld. The gate still asks for revision of such a label.
+        label_only = [c for c in final_checks if c['overclaim'] and c['location'].startswith('$')
+                      and c['location'].rsplit('.', 1)[-1].lower() in SELF_ASSESSED_KEYS]
+        if self.config.withhold_on_certainty_label:
+            label_only = []
+        unsafe = (any(c['overclaim'] and c not in label_only for c in final_checks) or bool(reference_violations)
+                  or ambiguous or bool(leakage))
         trajectory.set('output_integrity', {'candidate_id': final_candidate.candidate_id if final_candidate else None,
             'checks': final_checks, 'blocked': unsafe, 'model_calls': 0,
             'evidence_violations': reference_violations, 'answer_region_ambiguous': ambiguous,
-            'internal_leakage': leakage,
+            'internal_leakage': leakage, 'unsupported_certainty_labels': [c['location'] for c in label_only],
             'presentation': 'final answer region; raw candidate retained in ledger',
-            'action': 'withhold unresolved output-integrity violation; original candidate preserved' if unsafe else 'allow'})
+            'action': 'withhold unresolved output-integrity violation; original candidate preserved' if unsafe else
+                      'allow; its certainty label exceeds executed evidence and is recorded as a known uncertainty'
+                      if label_only else 'allow'})
         if unsafe:
             answer = ''
         else:
@@ -586,6 +597,14 @@ class EndEngine:
                     'Unsupported epistemic claims in the returned candidate were withheld']})
             else:
                 gate_value = final_gate.decision.value
+                if label_only:
+                    label = 'INCONCLUSIVE'
+                    trajectory.set('acceptance_label', label)
+                    scorecard = trajectory.snapshot()['scorecard']
+                    trajectory.set('scorecard', {**scorecard, 'acceptance_label': label, 'known_uncertainties': [
+                        *scorecard['known_uncertainties'],
+                        'The answer declares a certainty that no executed evidence supports: ' +
+                        ', '.join(c['location'] for c in label_only)]})
         else:
             gate_value, label = "BLOCKED", "INCOMPLETE" if reason is StopReason.EXTERNAL_BLOCKER else "INCONCLUSIVE"
             trajectory.set("acceptance_label", label)

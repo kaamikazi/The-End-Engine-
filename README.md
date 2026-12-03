@@ -516,6 +516,13 @@ model negatives, and no other policy asks to continue. A first candidate with a
 deterministic defect (format, overclaim, cut-off or ambiguous answer) is still revised.
 With `post_acceptance_cycles` set, an accepted first candidate is still probed.
 `stop_on_clean_first_candidate=False` turns this off.
+A JSON `certainty` or `confidence` label on a conclusion that declines the asked claim
+("the release notes cannot claim it passed", "the evidence does not support it") is not
+an overclaim: declining asserts no status. Other unsupported certainty labels still ask
+for revision, but an answer whose only overclaim is such a label is returned, labelled
+INCONCLUSIVE with the label recorded as a known uncertainty, instead of being withheld.
+Explicit verification claims and prose overclaims are still withheld.
+`withhold_on_certainty_label=True` restores withholding.
 
 Every completed strict trajectory receives ACCEPTED_HIGH_CONFIDENCE,
 ACCEPTED_PROVISIONAL, REJECTED_REGRESSION, REJECTED_FATAL, INCONCLUSIVE or INCOMPLETE.
