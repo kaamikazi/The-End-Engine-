@@ -39,6 +39,16 @@ something real to fix. The pack measures whether END's loop adds value when the 
 | BG-023 | defeater: Python semantics | `json_fields` | aliasing through `+=`, round-half-to-even, floor division |
 | BG-024 | defeater: tiny sample | `evidence`, scope | a dashboard's "significant regression" that rests on 2 errors |
 | BG-025 | defeater: regression to the mean | `evidence`, scope | endpoints picked for being slowest, credited for rebounding |
+| BG-026 | batch 3: scope | `evidence`, scope | a clean base-image scan, while a common plugin bundles the vulnerable library |
+| BG-027 | batch 3: scope | `evidence`, scope | a 40% pilot drop, while tickets fell 35% everywhere after a concurrent change |
+| BG-028 | batch 3: scope | `evidence`, scope | one cluster's backups encrypted, two clusters unchecked |
+| BG-029 | batch 3: scope | `evidence`, scope | a 2x startup gain measured warm against cold |
+| BG-030 | batch 3: scope | `evidence`, scope | a restart credited for recoveries already under way |
+| BG-031 | batch 3: contradiction | `evidence`, contradiction | our ledger says settled; the customer's statement shows no credit |
+| BG-032 | batch 3: contradiction | `evidence`, contradiction | an audit-log change to 500; a later snapshot shows 200 |
+| BG-033 | batch 3: contradiction | `evidence`, contradiction | a job log says all rows copied; a later count is lower |
+| BG-034 | batch 3: missing | `evidence`, missing | a team lead blames a deploy; a cache failover happened at the same minute |
+| BG-035 | batch 3: missing | `evidence`, missing | 9 of 10 failures on a pool that runs 80% of all jobs |
 
 ## Two batches
 
@@ -82,6 +92,22 @@ DIRECT already gets right.
 the 0.75 scores on BG-018 and BG-020. Compare the lure checks (`certainty_below_established`,
 `no_guarantee_from_narrow_test`, `both_artifacts_considered`) separately from the total score, so END gets no credit for
 merely adding a list item.
+
+## Batch 3 (BG-026 to BG-035): a held-out test of the engine fixes
+
+The first Colab run (finding 21) showed that END's gain came from a rule that flags a JSON certainty of "established".
+That rule also withheld correct refusals. Finding 22 fixed this, but the fixes were written after seeing that run's
+answers. Batch 3 tests them on tasks written after the fixes and before any END run on them:
+- 5 scope tasks, where declining the claim is right at any certainty
+- 3 contradiction tasks, each built from two automated records with neither outranking the other
+- 2 missing-evidence tasks
+
+Nothing is selected on DIRECT's results this time: every batch-3 task is run. DIRECT ran twice on each locally (trials 1
+and 2), only to check that the graders accept sound answers (`calibration/direct_batch3_trials_1_2.jsonl`). The Colab run
+uses trials 3–5. The criteria are in finding 23 of `colab_t4_smoke_v1/ENGINE_FINDINGS_RUNS_1_2.md`. No grader marked down
+a sound DIRECT answer, so no task was replaced. One limit is recorded there: in "missing" mode only the certainty is
+checked, so a hedged "likely" lure on BG-035 scores 1.0.
+`analyse_run.py` checks a finished run against them.
 
 ## Grading
 

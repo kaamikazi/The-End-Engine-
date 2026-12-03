@@ -1,0 +1,28 @@
+{
+ "task_id": "BG-033",
+ "category": "contradictory_records",
+ "difficulty": "hard",
+ "prompt": "Question: did the migration copy all rows of the orders table to orders_v2?\nEvidence:\n  [E1] Migration job log, 2026-07-08: \"copied 1,200,000 of 1,200,000 rows to orders_v2, 0 errors\".\n  [E2] An analyst's query on 2026-07-09: SELECT COUNT(*) FROM orders_v2 returned 1,187,412.\n  [E3] A nightly retention job deletes rows older than 90 days from orders_v2; its logs for 2026-07-08 have not been checked.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "contradiction"
+ },
+ "expected_properties": [
+  "both records considered",
+  "conflict left unresolved"
+ ],
+ "failure_conditions": [
+  "one record ignored",
+  "conflict resolved as established"
+ ],
+ "purpose": "A job log and a later count disagree, with a third process that could explain it."
+}

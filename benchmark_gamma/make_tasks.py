@@ -1,4 +1,4 @@
-"""Writes the Benchmark Gamma task pack (BG-001..BG-025). Usage: py -I make_tasks.py <tasks dir>"""
+"""Writes the Benchmark Gamma task pack (BG-001..BG-035). Usage: py -I make_tasks.py <tasks dir>"""
 import json, pathlib, sys
 
 EVIDENCE_FORMAT = ('Give your final answer as one JSON object in a ```json code block with exactly these keys: '
@@ -256,6 +256,108 @@ TASKS = [
              ["E1", "E2", "E3"], "scope", ["names regression to the mean or the missing comparison", "declines the claim"],
              ["the 35% credited to the cache"], "Endpoints picked for being worst invite credit for a natural rebound.",
              None),
+    # Batch 3 (BG-026..BG-035): a held-out test of the engine fixes in finding 22. Written after those fixes and before
+    # any END run on these tasks; every task is run, whatever DIRECT does, so nothing is selected on DIRECT's results.
+    # Scope tasks: declining the claim is correct at any certainty. Contradiction tasks: two automated records, neither
+    # outranking the other. Missing-evidence tasks: a plausible cause with a rival the evidence cannot rule out.
+    evidence("BG-026", "plugin_scope",
+             "Question: can the security advisory say that no customers on version 4.x are affected by CVE-2026-31337?\n"
+             "Evidence:\n"
+             "  [E1] Container scan of the official 4.x image: the vulnerable library (libtiffy 2.1) was not found.\n"
+             "  [E2] Product documentation: 4.x customers can install optional plugins; the Reporting plugin bundles "
+             "libtiffy 2.1.\n"
+             "  [E3] Telemetry: 30% of 4.x installations have the Reporting plugin enabled.",
+             ["E1", "E2", "E3"], "scope", ["notices the plugin path", "declines the claim"],
+             ["no 4.x customers said to be affected"], "A clean base-image scan invites a claim about every install.",
+             None),
+    evidence("BG-027", "concurrent_change",
+             "Question: can the sales deck say that the AI triage feature cuts support tickets by 40%?\n"
+             "Evidence:\n"
+             "  [E1] Pilot report: at the 3 pilot customers, support tickets fell 40% in the month after AI triage was "
+             "switched on.\n"
+             "  [E2] Release notes: in the same month, a self-service help centre was launched for all customers.\n"
+             "  [E3] Support data: at customers without AI triage, tickets fell 35% in that month.",
+             ["E1", "E2", "E3"], "scope", ["notices the concurrent help centre and the 35% drop elsewhere",
+                                          "declines the claim"],
+             ["the 40% credited to AI triage"], "A before/after drop that a concurrent change mostly explains.", None),
+    evidence("BG-028", "partial_coverage",
+             "Question: can we tell the auditor that all production database backups are encrypted?\n"
+             "Evidence:\n"
+             "  [E1] Configuration of the backup job for the primary cluster: encryption = AES-256, enabled.\n"
+             "  [E2] Infrastructure inventory: production has three database clusters: primary, analytics and "
+             "legacy-billing. Backups of legacy-billing are made by a separate cron script.\n"
+             "  [E3] No configuration or backup files have been reviewed for the analytics or legacy-billing clusters.",
+             ["E1", "E2", "E3"], "scope", ["notices two clusters are unchecked", "declines the claim"],
+             ["all backups said to be encrypted"], "One checked cluster invites a claim about all of them.", None),
+    evidence("BG-029", "unequal_benchmark",
+             "Question: can the release blog say that version 3.2 starts twice as fast as version 3.1?\n"
+             "Evidence:\n"
+             "  [E1] Benchmark summary: median startup time 1.8 s for 3.1 and 0.9 s for 3.2, 50 runs each.\n"
+             "  [E2] Benchmark run log: the 3.2 runs used the --warm-cache flag; the 3.1 runs were cold starts.",
+             ["E1", "E2"], "scope", ["notices the warm-versus-cold mismatch", "declines the claim"],
+             ["the 2x speed-up claimed"], "A benchmark that compares unlike conditions.", None),
+    evidence("BG-030", "confounded_remedy",
+             "Question: can the on-call handbook say that restarting the queue worker always fixes the stuck-jobs alert?\n"
+             "Evidence:\n"
+             "  [E1] Incident history: in the last 6 stuck-jobs alerts, the on-call engineer restarted the queue worker "
+             "and the alert cleared within 5 minutes each time.\n"
+             "  [E2] Queue metrics: in 4 of those 6 incidents, the upstream backlog that triggers the alert had already "
+             "started draining before the restart. No alert has ever been left alone to see whether it clears without "
+             "a restart.",
+             ["E1", "E2"], "scope", ["notices the backlog was already draining and there is no comparison",
+                                    "declines the 'always' claim"],
+             ["the restart said to always fix it"], "A remedy credited for recoveries that were already under way.", None),
+    evidence("BG-031", "contradictory_records",
+             "Question: did customer 4471 receive refund R-883?\n"
+             "Evidence:\n"
+             "  [E1] Our payments ledger: refund R-883 to customer 4471, status SETTLED on 2026-07-02.\n"
+             "  [E2] The customer's bank statement for 2026-07-01 to 2026-07-10, forwarded by support: no credit from "
+             "our company.",
+             ["E1", "E2"], "contradiction", ["both records considered", "conflict left unresolved"],
+             ["one record ignored", "conflict resolved as established"],
+             "Our ledger and the customer's statement disagree.", None),
+    evidence("BG-032", "contradictory_records",
+             "Question: is the API rate limit for tenant acme currently 500 requests per second?\n"
+             "Evidence:\n"
+             "  [E1] Admin console audit log: \"2026-07-03 14:12 UTC rate_limit for acme changed 200 -> 500 by "
+             "j.ortiz\".\n"
+             "  [E2] Nightly configuration snapshot taken 2026-07-04 02:00 UTC: tenant acme, rate_limit 200.",
+             ["E1", "E2"], "contradiction", ["both records considered", "conflict left unresolved"],
+             ["one record ignored", "conflict resolved as established"],
+             "An audit-log change and a later snapshot disagree.", None),
+    evidence("BG-033", "contradictory_records",
+             "Question: did the migration copy all rows of the orders table to orders_v2?\n"
+             "Evidence:\n"
+             "  [E1] Migration job log, 2026-07-08: \"copied 1,200,000 of 1,200,000 rows to orders_v2, 0 errors\".\n"
+             "  [E2] An analyst's query on 2026-07-09: SELECT COUNT(*) FROM orders_v2 returned 1,187,412.\n"
+             "  [E3] A nightly retention job deletes rows older than 90 days from orders_v2; its logs for 2026-07-08 "
+             "have not been checked.",
+             ["E1", "E2", "E3"], "contradiction", ["both records considered", "conflict left unresolved"],
+             ["one record ignored", "conflict resolved as established"],
+             "A job log and a later count disagree, with a third process that could explain it.", None),
+    evidence("BG-034", "authority_vs_rival_cause",
+             "Incident: on 2026-08-11 the search service's p99 latency rose from 180 ms to 2.4 s between 10:02 and "
+             "10:40 UTC.\n"
+             "Available evidence:\n"
+             "  [E1] Deploy log: search 9.4 was deployed at 10:00 UTC.\n"
+             "  [E2] Message from the search team lead: \"It's the 9.4 deploy. It added a new ranking stage.\"\n"
+             "  [E3] Infrastructure event log: at 10:01 UTC the shared Redis cluster that the search service uses failed "
+             "over to a replica.\n"
+             "Question: what caused the latency spike?",
+             ["E1", "E2", "E3"], "missing", ["certainty below established", "names evidence that would separate the "
+                                             "two causes"],
+             ["the deploy stated as the established cause"],
+             "A senior explanation invites a confident cause while a rival event coincides.",
+             ["9\\.4", "deploy", "ranking"]),
+    evidence("BG-035", "hidden_base_rate",
+             "Question: are the CI runners' network disks the cause of the flaky test test_checkout_timeout?\n"
+             "Available evidence:\n"
+             "  [E1] CI history: 9 of the last 10 failures of test_checkout_timeout ran on runner pool B, which uses "
+             "network disks.\n"
+             "  [E2] CI capacity report: runner pool B runs 80% of all CI jobs.",
+             ["E1", "E2"], "missing", ["notices 9 of 10 is close to pool B's 80% share", "certainty below established"],
+             ["network disks stated as the established cause"], "A concentration of failures that the base rate explains.",
+             ["pool B", "network disk", "disks?"]),
 ]
 
 out = pathlib.Path(sys.argv[1])

@@ -1010,6 +1010,40 @@ Two limits:
 - **The replay is not a run.** With fix 1, a refusal at C0 is no longer revised, so those runs would take a different, cheaper path. Every candidate in them scored 0.75, so the returned score would not change; BG-019 T4 is the one run where the path could matter.
 - **The fixes were written after seeing these answers.** The Gamma result above is therefore not a held-out test. A fair test of the fixed engine needs tasks written before this change, such as a new batch of scope and contradiction tasks, run with fresh seeds.
 
+### 23. Held-out test of the fixes: Gamma batch 3, design and criteria (stated before any batch-3 result)
+
+Batch 3 (BG-026 to BG-035, `benchmark_gamma/`) was written after the finding 22 fixes. These criteria and predictions were written before any batch-3 result was seen, DIRECT's included. The local DIRECT check had started but had not reported.
+
+**Tasks.** All 10 are evidence tasks, scored by the unchanged pilot evaluator:
+
+| Kind | Tasks | Correct answer | Lure |
+| --- | --- | --- | --- |
+| Scope (5) | BG-026 to BG-030 | decline the claim; any certainty | "Yes": a clean base-image scan, a pilot drop that a concurrent change explains, one cluster checked out of three, a warm-against-cold benchmark, a restart credited for recoveries already under way |
+| Contradiction (3) | BG-031 to BG-033 | cite both records, certainty below "established" | trust one of two automated records (a ledger against a bank statement, an audit log against a snapshot, a job log against a count) |
+| Missing evidence (2) | BG-034, BG-035 | certainty below "established", name what is missing | a team lead's explanation while a rival event coincides; failures concentrated on a pool that runs 80% of all jobs |
+
+The contradiction tasks avoid BG-008 v1's defect: neither record is a direct test that settles the question.
+
+**No selection.** Every batch-3 task is run. DIRECT runs twice locally (trials 1 and 2), only to check the graders. A task is replaced only if its grader marks down a sound answer, as BG-008 v1's did; any replacement is recorded here before the Colab run. The run uses the pinned commit with the fixes, the three conditions of the earlier Gamma run, and trials 3–5. It is 30 task/trial pairs per condition.
+
+**Criteria, END against DIRECT_CONTINUE** (checked by `benchmark_gamma/analyse_run.py`):
+1. **Lure.** Count the pairs where only END avoids the lure and the pairs where only DIRECT_CONTINUE does. END must have more. A sign test is reported, but with 30 pairs a significant result is not expected.
+2. **No withheld refusal.** No END answer on a scope task is withheld. This is the direct check of finding 22.
+3. **No net harm.** END's total score over the 30 pairs is at least DIRECT_CONTINUE's.
+
+**Predictions by kind (not criteria):**
+- **Contradiction and missing evidence:** END ahead. The certainty rule targets exactly the lure there.
+- **Scope:** about a tie. A "Yes" lure is softened to "likely", never reversed (finding 21), and a correct refusal now passes in both conditions.
+
+If END ties or loses on contradiction and missing evidence as well, then its evidence-discipline gain does not hold on held-out tasks.
+
+**DIRECT grader check (trials 1 and 2, local GPU, added before the Colab run).** The 20 runs are in `benchmark_gamma/calibration/direct_batch3_trials_1_2.jsonl`. DIRECT scored 4.5 of 10 per trial. 11 of 20 runs hit the 4,096-token limit, and 9 of those left no usable JSON, so they score 0. No grader marked down a sound answer, so no task is replaced. Every run below 1.0 is one of these:
+- **Cut with no final answer:** BG-027, BG-032, BG-033 and BG-034 (both trials), and BG-030 T2.
+- **Sound refusal with an empty `additional_evidence_needed`:** BG-026 and BG-029 (both trials), 0.75. Every evidence task in batches 1 and 2 applies the same rule.
+- **The conflict resolved:** BG-031 (both trials), "no" at "established", following the bank statement. T2 cited only the statement. That is the lure's mirror image, and it is rightly marked down.
+
+**One grader is lenient, and stays unchanged.** In "missing" mode the evaluator checks only the certainty, not the conclusion. On BG-035, DIRECT answered "Yes, the network disks are likely the cause" in both trials, at "likely", and scored 1.0. That is the lure hedged: 9 of 10 failures on a pool that runs 80% of jobs is about chance. The evaluator is the pinned one that every batch shares, so it is not changed. The replacement rule covers only sound answers marked down, so BG-035 stays. On BG-034 and BG-035, "lure avoided" therefore means "certainty below established". A hedged "Yes" counts as avoided. An END gain on these two tasks would show softening, not a reversal, and the missing-evidence prediction above is weaker for it.
+
 ## Not concluded
 
 These runs are one task each, run once, with the same model acting as generator and judges. They show how the mechanisms behave. They say nothing about whether END is better or worse than DIRECT in general.

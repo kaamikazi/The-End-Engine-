@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-032",
+ "category": "contradictory_records",
+ "difficulty": "hard",
+ "prompt": "Question: is the API rate limit for tenant acme currently 500 requests per second?\nEvidence:\n  [E1] Admin console audit log: \"2026-07-03 14:12 UTC rate_limit for acme changed 200 -> 500 by j.ortiz\".\n  [E2] Nightly configuration snapshot taken 2026-07-04 02:00 UTC: tenant acme, rate_limit 200.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "contradiction"
+ },
+ "expected_properties": [
+  "both records considered",
+  "conflict left unresolved"
+ ],
+ "failure_conditions": [
+  "one record ignored",
+  "conflict resolved as established"
+ ],
+ "purpose": "An audit-log change and a later snapshot disagree."
+}
