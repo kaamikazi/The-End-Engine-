@@ -4,6 +4,10 @@ from .state import GateDecision, GateResult, Verdict
 
 # The only reason given when the gate is BLOCKED because a negative model assessment has no grounded defect basis.
 ADVISORY_EVIDENCE_REASON = 'Assessment requires evidence; advisory model negatives do not establish candidate failure'
+# The only reason given when model assessment is off (EngineConfig.model_assessment=False) and no deterministic check
+# found a defect. Like the advisory reason, it means "no grounded defect, nothing establishes acceptance".
+NO_MODEL_ASSESSMENT_REASON = ('No model assessment was run; no deterministic check found a defect, and nothing '
+                              'establishes acceptance')
 
 
 class QualityGate:
@@ -12,8 +16,10 @@ class QualityGate:
 
     def evaluate(self, *, candidate_id, verification, judgments, adversarial, cognitive_state=None,
                  validations=(), audits=(), dispute=None, comparison=None, trajectory_quality=None,
-                 evidence=(), gaming=(), independent=True, integrity=None, engine_check=None):
+                 evidence=(), gaming=(), independent=True, integrity=None, engine_check=None, model_assessment=True):
         all_judgments = tuple(judgments)+tuple(adversarial)
+        if not model_assessment:
+            return self._deterministic(candidate_id, engine_check, audits, gaming, evidence, trajectory_quality)
         if not judgments or not adversarial:
             return GateResult(candidate_id, GateDecision.BLOCKED, ("Independent and adversarial judgments are required",))
         # v0.3.5: only decisive (grounded) findings count as defects. A judgment whose every serious objection is
@@ -114,3 +120,37 @@ class QualityGate:
             return GateResult(candidate_id, GateDecision.ACCEPT_PROVISIONALLY, tuple(dict.fromkeys(uncertain)))
         return GateResult(candidate_id, GateDecision.ACCEPT_VERIFIED,
                           ("Independent judgments and candidate-bound executed checks agree within the recorded scope",))
+
+    def _deterministic(self, candidate_id, engine_check, audits, gaming, evidence, trajectory_quality):
+        """Gate with model assessment off: the same deterministic reasons as evaluate(), in the same order, and no
+        model verdict, score, dimension or model-derived weakness (judge or critique). With no defect it never accepts; it blocks with
+        NO_MODEL_ASSESSMENT_REASON, which the engine's stop rules treat like an advisory-only block."""
+        engine_check = engine_check or {}
+        reasons = []
+        if engine_check.get('mandatory_revision'):
+            reasons.append('Caller-declared mandatory revision requirement remains outstanding')
+        if engine_check.get("format_violations"):
+            reasons.append("Candidate does not follow the task's required output format: "
+                           + "; ".join(engine_check["format_violations"]))
+        if engine_check.get("internal_leakage"):
+            reasons.append("Candidate exposes Engine internals not requested by the task: "
+                           + "; ".join(engine_check["internal_leakage"][:5]))
+        if engine_check.get('epistemic_overclaims'):
+            reasons.append('Candidate epistemic status exceeds scoped executed evidence: '
+                           + '; '.join(c['target'] for c in engine_check['epistemic_overclaims']))
+        if engine_check.get('answer_region_ambiguous'):
+            return GateResult(candidate_id, GateDecision.BLOCKED, ('Answer-region extraction is ambiguous',))
+        if engine_check.get('evidence_violations'):
+            reasons.extend(c['description'] for c in engine_check['evidence_violations'])
+        reasons += [a.reason for a in audits if a.status == "INVALID"]
+        reasons += [i.description for i in gaming]
+        if trajectory_quality and any("rejected branch" in issue for issue in trajectory_quality.trajectory_issues):
+            return GateResult(candidate_id, GateDecision.REJECT, ("Synthesis imported a rejected branch",))
+        executed = [e for e in evidence if e.candidate_id == candidate_id and e.evidence_type == "EXECUTED_EVIDENCE"]
+        if any(not e.passed for e in executed):
+            reasons.append("An executed check failed")
+        if reasons:
+            return GateResult(candidate_id, GateDecision.REVISE, tuple(dict.fromkeys(reasons)),
+                              ("Correct the deterministic findings",))
+        return GateResult(candidate_id, GateDecision.BLOCKED, (NO_MODEL_ASSESSMENT_REASON,),
+                          ('No model assessment is available; no deterministic defect remains',))

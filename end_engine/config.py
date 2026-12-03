@@ -40,6 +40,13 @@ class EngineConfig:
     # Withhold the whole answer when its only unsupported status is its own certainty or confidence label (finding
     # 21). False (default) returns it, labelled INCONCLUSIVE with the label recorded as a known uncertainty.
     withhold_on_certainty_label: bool = False
+    # Experimental. False skips every model assessment of a candidate: the LLM verifier, adversarial test generation,
+    # the primary/secondary/adversarial judges and the pairwise comparisons. The gate then decides from the
+    # deterministic engine checks alone, and critique, planning and revision are unchanged. Offline, on 475 recorded
+    # drafts, the qwen3:4b verifier and judges separated wrong from correct drafts at chance (AUC 0.40-0.53) while the
+    # deterministic gate reasons caught 79% of wrong drafts at a 5% false-alarm rate
+    # (gate_classifier_analysis_v1/REPORT.md). The default keeps the model assessments.
+    model_assessment: bool = True
     # v0.3.5. Targeted repair calls per failing structured stage (0 disables repair).
     protocol_repair_attempts: int = 1
     repair_failure_limit: int = 2

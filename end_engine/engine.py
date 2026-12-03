@@ -37,7 +37,7 @@ from .cognition.state import TargetType
 from .quality.session import QualitySession
 from .quality.mock import MockJudgeProvider
 from .quality.state import GateDecision
-from .quality.gate import ADVISORY_EVIDENCE_REASON
+from .quality.gate import ADVISORY_EVIDENCE_REASON, NO_MODEL_ASSESSMENT_REASON
 from .decisions.routing import DecisionRoutingSession
 
 
@@ -45,8 +45,18 @@ logger = logging.getLogger("end_engine")
 
 
 def advisory_only(gate):
-    """BLOCKED solely because a negative model assessment has no grounded defect basis (needs evidence)."""
-    return gate.decision is GateDecision.BLOCKED and tuple(gate.reasons) == (ADVISORY_EVIDENCE_REASON,)
+    """BLOCKED with no grounded defect: a negative model assessment needs evidence, or (model assessment off) no
+    deterministic check found a defect."""
+    return gate.decision is GateDecision.BLOCKED and tuple(gate.reasons) in (
+        (ADVISORY_EVIDENCE_REASON,), (NO_MODEL_ASSESSMENT_REASON,))
+
+
+class SkippedVerifier:
+    """Stands in for the LLM verifier when EngineConfig.model_assessment is False. It makes no call and asserts
+    nothing: not passed, not decisive, no issues, no weakness updates."""
+
+    def verify(self, task, candidate, trajectory):
+        return VerificationResult(False, 0.0, (("not_assessed", 0.0),), (), (), "none", False, (), False)
 
 
 # Continuation blockers that concern only the current draft. They do not hold back a stop that returns another
@@ -174,7 +184,8 @@ class EndEngine:
         self._last_trajectory = trajectory
         repairs = self.config.protocol_repair_attempts
         provider = RecordingProvider(self.provider, trajectory, repairs)
-        verifier = self.verifier if self.verifier is not None else LLMVerifier(provider)
+        verifier = self.verifier if self.verifier is not None else (
+            LLMVerifier(provider) if self.config.model_assessment else SkippedVerifier())
         if isinstance(verifier, LLMVerifier):
             judge_provider = verifier.provider
             recorded_judge = provider if judge_provider is None or judge_provider is provider or judge_provider is self.provider else RecordingProvider(judge_provider, trajectory, repairs)
@@ -224,7 +235,8 @@ class EndEngine:
                     parent = next((c for c in candidates if c.candidate_id == current.parent_candidate_id), None)
                     evaluated, rollback = quality.evaluate(task, current, parent, verification, cognitive, registry,
                                                            branch_controller.snapshot(), scores)
-                    self._log(f"[JUDGE] {evaluated.judgments[0].verdict.value}; [QUALITY] {evaluated.gate.decision.value}")
+                    self._log(f"[JUDGE] {evaluated.judgments[0].verdict.value if evaluated.judgments else 'not run'}; "
+                              f"[QUALITY] {evaluated.gate.decision.value}")
                     if rollback:
                         self._log(f"[ROLLBACK] {current.candidate_id} -> {rollback}")
                         current = next(c for c in candidates if c.candidate_id == rollback)
@@ -317,6 +329,13 @@ class EndEngine:
                             "is skipped: " + "; ".join(gate.reasons))
                         trajectory.record("clean_first_stop", {"candidate_id": current.candidate_id,
                             "decision": gate.decision.value})
+                    elif (not self.config.model_assessment and self.tool_verifier is None and not blockers
+                            and isinstance(self.termination, TerminationController) and advisory_only(gate)):
+                        # Model assessment off: the minimum cycles are done and no deterministic check finds a defect
+                        # in the current draft. Nothing a further revision could be judged on remains.
+                        decision = TerminationDecision(StopReason.INCONCLUSIVE, "No deterministic check finds a defect "
+                            "and model assessment is off: " + NO_MODEL_ASSESSMENT_REASON)
+                        trajectory.record("deterministic_clean_stop", {"candidate_id": current.candidate_id})
                     elif (self.config.stop_on_advisory_blocks and self.tool_verifier is None and not blockers
                             and advisory_only(gate) and previous_gate is not None and (
                             advisory_only(previous_gate) or previous_gate.decision in
@@ -833,7 +852,7 @@ class EndEngine:
         return replace(result, weakness_updates=tuple(valid))
 
     def _verify(self, verifier, task, candidate, trajectory, registry):
-        if not isinstance(verifier, LLMVerifier):
+        if not isinstance(verifier, (LLMVerifier, SkippedVerifier)):
             trajectory.reserve_call("verifier_tool")
         checked_candidate = replace(candidate, content=candidate_answer(candidate))
         result = verifier.verify(task, checked_candidate, trajectory.snapshot())
@@ -857,7 +876,8 @@ class EndEngine:
                           'raw': raw, 'effective': result.as_dict(), 'source_origin':
                           'MODEL_JUDGMENT' if isinstance(verifier, LLMVerifier) else 'ENGINE_DERIVED'})
         trajectory.record("verification", {"candidate_id": candidate.candidate_id, **result.as_dict(),
-            "evidence_type": "EXECUTED_EVIDENCE" if result.verifier == "basic_rules" else "MODEL_JUDGMENT"}, "verification")
+            "evidence_type": "EXECUTED_EVIDENCE" if result.verifier == "basic_rules" else
+            "NOT_ASSESSED" if result.verifier == "none" else "MODEL_JUDGMENT"}, "verification")
         for transition in registry.apply_updates(result.weakness_updates):
             trajectory.record("weakness_status_change", transition)
         trajectory.set("weaknesses", registry.snapshot())

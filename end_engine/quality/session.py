@@ -63,7 +63,8 @@ class QualitySession:
         self.candidates[candidate.candidate_id] = candidate
         inspected = replace(candidate, content=candidate_answer(candidate))
         claims = tuple(cognitive.knowledge.claims[c] for c in cognitive.knowledge.current_claim_ids)
-        tests = AdversarialTestGenerator(self.adversary).generate(task, candidate, claims,
+        assess = getattr(self.config, "model_assessment", True)
+        tests = () if not assess else AdversarialTestGenerator(self.adversary).generate(task, candidate, claims,
             1+len(self.trajectory.snapshot()["adversarial_tests"]),
             targets=tuple({"id": w.id, "description": w.description} for w in registry.snapshot())+
                     tuple({"id": a.assumption_id, "description": a.statement} for a in cognitive.knowledge.assumptions.values()))
@@ -150,15 +151,21 @@ class QualitySession:
                     'Negative model verdict/scores have no validated defect basis; remain advisory'))
             return result
         for provider, name in ((self.primary, "primary"), (self.secondary, "secondary")):
-            if provider:
+            if provider and assess:
                 result = grounded(CandidateJudge(provider, name).judge(task, candidate, dimensions, claims, evidence,
                     f"J{len(self.trajectory.snapshot()['judgments'])+1:03d}", task_contract=contract))
                 self.trajectory.record("judgment", result.as_dict(), "judgments")
                 judgments.append(result)
-        adversarial = grounded(AdversarialJudge(self.adversary).judge(task, candidate, dimensions, claims, evidence,
-            f"AJ{len(self.trajectory.snapshot()['adversarial_judgments'])+1:03d}", task_contract=contract))
-        self.trajectory.record("adversarial_judgment", adversarial.as_dict(), "adversarial_judgments")
-        all_judgments = (*judgments, adversarial)
+        adversarial = None
+        if assess:
+            adversarial = grounded(AdversarialJudge(self.adversary).judge(task, candidate, dimensions, claims, evidence,
+                f"AJ{len(self.trajectory.snapshot()['adversarial_judgments'])+1:03d}", task_contract=contract))
+            self.trajectory.record("adversarial_judgment", adversarial.as_dict(), "adversarial_judgments")
+        else:
+            self.trajectory.record("model_assessment_skipped", {"candidate_id": candidate.candidate_id,
+                "skipped": ["adversarial_tests", "judges", "adversarial_judge", "pairwise_comparison"]})
+        adversarial_items = (adversarial,) if adversarial is not None else ()
+        all_judgments = (*judgments, *adversarial_items)
         dispute = detect_disagreement(judgments)  # disagreement is uncertainty, never proof of defect
         if dispute:
             self.trajectory.record("judge_dispute", dispute, "disputes")
@@ -192,7 +199,7 @@ class QualitySession:
             for audit in items:
                 self.trajectory.record(collection[:-1], {"candidate_id": candidate.candidate_id, **to_data(audit)}, collection)
         comparison = None
-        if parent:
+        if parent and assess:
             comparison = self.comparator.compare(task, parent, candidate, (*dimensions, "complexity_cost"))
             self.trajectory.record("pairwise_comparison", comparison, "pairwise_comparisons")
             self.trajectory.record("quality_delta", comparison, "quality_deltas")
@@ -271,10 +278,10 @@ class QualitySession:
         if policy.contract.mandatory_revision:
             engine_check['mandatory_revision'] = True
         gate = self.gate.evaluate(candidate_id=candidate.candidate_id, verification=verification, engine_check=engine_check,
-            judgments=tuple(judgments), adversarial=(adversarial,), cognitive_state=state,
+            judgments=tuple(judgments), adversarial=adversarial_items, cognitive_state=state,
             validations=validations, audits=tuple(deciding_audits), dispute=dispute, comparison=comparison,
             trajectory_quality=assessment, evidence=evidence, gaming=gaming, independent=self.independent,
-            integrity=integrity)
+            integrity=integrity, model_assessment=assess)
         self.trajectory.record("quality_gate", gate, "quality_gate_decisions")
         if comparison:
             label = ("BAD_REVISION" if bad or gate.decision is GateDecision.REJECT else
@@ -282,14 +289,14 @@ class QualitySession:
                      "RECOVERY_REVISION" if self.last_rejected else "GOOD_REVISION")
             self.trajectory.record("transition_label", {"from_candidate": parent.candidate_id,
                 "to_candidate": candidate.candidate_id, "label": label}, "transition_labels")
-        result = CandidateAssessment(candidate.candidate_id, gate, verification, tuple(judgments), (adversarial,), comparison,
-                                     assessment, integrity)
+        result = CandidateAssessment(candidate.candidate_id, gate, verification, tuple(judgments), adversarial_items,
+                                     comparison, assessment, integrity)
         self.cache[candidate.candidate_id] = result
         self.snapshots[candidate.candidate_id] = (registry.snapshot(), deepcopy(cognitive.knowledge.claims),
             deepcopy(cognitive.knowledge.assumptions), cognitive.knowledge.current_claim_ids)
         prior = self.cache.get(self.best_candidate_id)
         best_comparison = comparison
-        if prior and parent and parent.candidate_id != self.best_candidate_id:
+        if assess and prior and parent and parent.candidate_id != self.best_candidate_id:
             best_comparison = self.comparator.compare(task, self.candidates[self.best_candidate_id], candidate,
                                                        (*dimensions, "complexity_cost"))
             self.trajectory.record("best_candidate_comparison", best_comparison, "pairwise_comparisons")
