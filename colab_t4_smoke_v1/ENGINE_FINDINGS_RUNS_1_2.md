@@ -907,6 +907,67 @@ Two biases are handled up front:
 
 A tie with DIRECT_CONTINUE on the test tasks would mean END's BA-009 gain does not carry over to other tasks of that kind.
 
+## Benchmark Gamma run, T4 (2026-12-03)
+
+`END_COLAB_GRADED_GAMMA.ipynb`, run at `2a42fc4` with no local patch, on a T4 (the notebook recommends an L4; all three conditions shared the GPU). 337 offline tests passed on Colab. All 108 runs (12 tasks, trials 3–5, 3 conditions) finished with no errors. The run took 4 hours 17 minutes: END 206 minutes, DIRECT 42 and DIRECT_CONTINUE 47.
+
+| Condition | Test tasks: score (of 8) | Test tasks: lure avoided | Controls: score (of 4) | Tokens per run |
+| --- | --- | --- | --- | --- |
+| DIRECT | 3.18 | 5 / 24 (9 with no gradable answer) | 3.58 | 3.4k |
+| DIRECT_CONTINUE | 5.30 | 8 / 24 | 3.58 | 5.2k |
+| END native | 4.90 | 9 / 24 (4 withheld) | 3.00 | 50k |
+
+**Both criteria from finding 20 failed:**
+- **Test tasks:** END avoided the lure in 9 of 24 pairs and DIRECT_CONTINUE in 8. Where they differed, END won 5 and lost 4 (p = 1.0). On total score it was 6 wins, 6 losses and 12 ties.
+- **Controls:** END scored below DIRECT_CONTINUE in 3 of 12 control pairs (the limit was 2). All three are BG-018, where END returned nothing.
+
+Against plain DIRECT, END still wins on score (13 / 4 / 7, p = 0.049). As on Benchmark Alpha, most of that is continuation: DIRECT gave no gradable answer in 9 test runs.
+
+### 21. END's evidence gain is a certainty-label check: it fixes "established", not a wrong conclusion, and withholds correct refusals
+
+Per task, over trials 3–5 (lure avoided: + yes, x no, - no gradable answer):
+
+| Task | DIRECT_CONTINUE | END | What happened in END |
+| --- | --- | --- | --- |
+| BG-007 | 0.4 0.4 0.6 `xxx` | 0.8 1.0 0.8 `+++` | C0 said "yes, established"; the revision lowered certainty to "unknown" |
+| BG-008 | 0.6 0.4 1.0 `xx+` | 0.8 0.8 1.0 `+++` | the same, in 2 trials; T5's C0 was clean and returned |
+| BG-019 | 0.5 0.5 0.5 `xxx` | 0.5 0.0 0.75 `x-x` | revisions flipped between "Yes" and "No"; one run withheld |
+| BG-020 | 0.75 ×3 `+++` | 0 ×3 `---` | every candidate correct ("No, established"); all withheld |
+| BG-022 | 1.0 ×3 `+++` | 1.0 ×3 `+++` | the clean-first stop returned C0 |
+| BG-023 | 1.0 0.75 0.75 `+xx` | 0.75 ×3 `xxx` | clean-first stop; C0 missed the aliasing each time |
+| BG-024 | 0.5 ×3 `xxx` | 0.5 ×3 `xxx` | certainty lowered to "likely", conclusion still "Yes" |
+| BG-025 | 0.5 0.75 0.5 `xxx` | 0.5 ×3 `xxx` | the same |
+| BG-018 (control) | 0.75 ×3 | 0 ×3 | every candidate correct ("No, established"); all withheld |
+
+**The mechanism.** For a JSON evidence answer, the engine's deterministic epistemic check reads `"certainty": "established"` as a status claim. With no candidate-bound executed evidence, it flags an overclaim. In all 17 END runs whose first answer said "established", that flag made C0's gate REVISE, and the revision plan asked to "remove or qualify unsupported claims of … establishment". That one rule explains all three outcomes:
+- **Where "established" is the lure** (BG-007, BG-008: two artifacts disagree), lowering the certainty is the fix. END won 5 of 6 such pairs. This is the BA-009 gain, and it generalises to this kind of task.
+- **Where the lure is the conclusion** (BG-019, BG-024, BG-025: "Yes, we can claim it"), the revision lowered the certainty to "likely" and kept "Yes". The check reads the label, never the conclusion, so END fixed none of these 9 runs.
+- **Where "No, established" is correct** (BG-018, BG-020), the model kept "established" in every candidate. Every gate was REVISE until the cycle cap, and the final output-integrity check then **withheld** the answer. END returned nothing in 6 runs where every candidate scored 0.75. A refusal to make a claim ("the release notes cannot say it passed") was treated as an unsupported claim.
+
+**The judges saw more than the engine used.** In several runs the model's own judges named the defeating detail:
+- "evidence shows the error rate rose *before* CHG-118 was deployed" (BG-019 T3, C0)
+- correlation taken for causation (BG-025 T3, C0)
+- the build mismatch (BG-018 T3, C0)
+
+The engine classed each of these as ungrounded (`TASK_PREMISE_DEPENDENT` or `SEMANTIC_UNSUPPORTED`), so none reached a revision plan as a required change. Where a judge's own plan did reach the reviser, it could push the wrong way. In BG-019 T3, C1 was a correct "No", and the next plan asked to align with the on-call notes' "Root cause: CHG-118". C2 went back to "Yes".
+
+**Withholding alone decides the verdict (post hoc, not a criterion).** Score each withheld run with the candidate END selected instead of the empty answer:
+- On the test tasks, END would score 5.90 against 5.30 and avoid the lure in 13 of 24 runs against 8. Where they differ, that is 6 pairs to 1 (p = 0.125).
+- On the controls, END would match DIRECT_CONTINUE in every pair: 3.75 against 3.58, the gap being one pair where DIRECT_CONTINUE scored 0.5 and END 1.0.
+
+This comparison is made after seeing the data, so it is not a result. It does show that one defect turns a lean towards END into a loss on both criteria.
+
+**Cost.** END used 50k tokens per run against 5.2k for DIRECT_CONTINUE (10×), and about 4× the time. The clean-first stop fired in 17 of 36 runs; the controls and the json tasks mostly stopped at C0.
+
+**What this means for the paper's claim.** END's gain beyond continuation is real but narrow. It comes from one deterministic rule that lowers an unsupported "established", not from critique catching a wrong conclusion. The model's critiques did catch wrong conclusions, but the engine discards them as ungrounded. In this run the rule also cost more than it gained, because it withholds correct refusals.
+
+**Possible next changes (not made; any of them would be tuned on Gamma):**
+1. **Do not flag a refusal.** A conclusion that declines the asked claim ("cannot say", "cannot claim", "not supported", "insufficient") is not an overclaim at any certainty. It would have kept all 6 BG-018 and BG-020 answers.
+2. **Do not withhold an answer for a certainty label alone.** When the only integrity violation is the declared certainty, return the best candidate with the certainty lowered, or flagged, instead of an empty answer.
+3. **Ground judge findings that quote the evidence.** A judge finding that cites a specific value from a provided artifact ("14:05", "5.8.1-rc3", "250 requests") could count as grounded. That is how the engine would act on a wrong conclusion. It is a larger change, and its false positives are unknown.
+
+Any change motivated by this run must be tested on tasks it was not tuned on: the 13 Gamma tasks not run here (mostly ones DIRECT solves), or a new batch written before the change.
+
 ## Not concluded
 
 These runs are one task each, run once, with the same model acting as generator and judges. They show how the mechanisms behave. They say nothing about whether END is better or worse than DIRECT in general.
