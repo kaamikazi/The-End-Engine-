@@ -109,6 +109,11 @@ a sound DIRECT answer, so no task was replaced. One limit is recorded there: in 
 checked, so a hedged "likely" lure on BG-035 scores 1.0.
 `analyse_run.py` checks a finished run against them.
 
+**Result (2026-12-04, finding 24).** All three criteria were met on an L4: END avoided the lure in 8 pairs where
+DIRECT_CONTINUE did not, against 1, withheld no scope answer, and scored 24.65 against 19.85. Most of the gain is a
+lowered certainty rather than a corrected conclusion, and 6 of the 8 lure wins come from BG-033 and BG-034.
+Batch 3 is now used: it is no longer held out.
+
 ## Grading
 
 Every answer is scored by the pilot's deterministic evaluator, `v0351_core_regression_pilot/bench/evaluators.py`

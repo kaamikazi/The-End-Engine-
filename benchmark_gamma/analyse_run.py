@@ -73,8 +73,12 @@ for group, tasks in (("TEST", TEST), ("CONTROL", CONTROL)):
         tot = sum(r["score"] for r in rows) / len(trials)
         av = sum(L[t, tr, c] == "avoided" for t in tasks for tr in trials)
         na = sum(L[t, tr, c] == "no answer" for t in tasks for tr in trials)
-        tok = sum(r["tokens"] for r in rows) // len(rows)
-        print(f"  {c:16s} score {tot:.2f}/{len(tasks)} per trial | lure avoided {av}/{len(rows)} (no answer {na}) | {tok:,} tokens/run")
+        # A run cut short by a transport error records no total (finding 24): average over the runs that have one.
+        known = [r["tokens"] for r in rows if r["tokens"] is not None]
+        tok = sum(known) // max(len(known), 1)
+        missing = f" ({len(rows) - len(known)} with no token count)" if len(known) < len(rows) else ""
+        print(f"  {c:16s} score {tot:.2f}/{len(tasks)} per trial | lure avoided {av}/{len(rows)} (no answer {na}) | "
+              f"{tok:,} tokens/run{missing}")
 
 print("\n=== Criterion 1: test tasks, lure avoided, END vs each baseline (pairs) ===")
 for base in ("DIRECT", "DIRECT_CONTINUE"):
@@ -114,6 +118,14 @@ else:
         e = sum(L[t, tr, "FULL_END_NATIVE"] == "avoided" for t in ts for tr in trials)
         b = sum(L[t, tr, "DIRECT_CONTINUE"] == "avoided" for t in ts for tr in trials)
         print(f"  {mode:13s} {', '.join(ts)}: END {e}/{len(ts) * len(trials)} vs DIRECT_CONTINUE {b}/{len(ts) * len(trials)}")
+    # Not a criterion (finding 24): the pair-level sign tests treat a task's trials as independent. Per task, compare
+    # the summed score over its trials.
+    tw = tl = 0
+    for t in TEST:
+        d = sum(R[t, tr, "FULL_END_NATIVE"]["score"] - R[t, tr, "DIRECT_CONTINUE"]["score"] for tr in trials)
+        tw += d > 1e-9; tl += d < -1e-9
+    print(f"\n=== Per task (not a criterion): END vs DIRECT_CONTINUE summed over trials ===\n"
+          f"  wins {tw} / losses {tl} / ties {len(TEST) - tw - tl}, sign test p = {sign_p(tw, tl):.3f}")
 
 print("\n=== END stops ===")
 from collections import Counter
