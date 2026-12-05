@@ -1099,7 +1099,32 @@ Per task, over trials 3–5 (lure avoided: + yes, x no, - no gradable answer):
 
 **`benchmark_gamma/analyse_run.py` changes (no criterion changed).** It crashed on this run because one row has no token count. Tokens per run are now averaged over the runs that recorded a total, and the count of missing totals is shown. It also prints the per-task comparison above. Its output on the first Gamma run (2026-12-03) is unchanged, checked by diff.
 
-**Not concluded.** This is one run of 10 tasks, with 3 trials each. The batch is now used: further engine changes motivated by it must be tested on other tasks, such as the sealed holdout under the evaluation policy on the paper-draft checkout. The judge-free arm (`codex/no-judges-arm`) has not been run yet. Every win here started from the deterministic check, so this run suggests that arm would keep them. That is a prediction, not a result.
+**Replication on a T4 (2026-12-05).** The same notebook and commit (`8afb560`) and the same trials 3–5 ran again on a T4. 345 offline tests passed. All 90 runs finished with no errors and no server error. The run took 3 hours 13 minutes: END 148 minutes, DIRECT 34 and DIRECT_CONTINUE 40. The seeds are the same, but the GPUs differ, so the answers are not a seed-for-seed repeat. Only 20 of 30 END runs and 19 of 30 DIRECT runs got the same score on both GPUs. Under the evaluation policy, the two runs are reported side by side, and no pair is formed across them.
+
+| Measure (END vs DIRECT_CONTINUE) | L4, 2026-12-04 | T4, 2026-12-05 |
+| --- | --- | --- |
+| 1. Lure: pairs where only END avoids it, against only DIRECT_CONTINUE | 8 vs 1, p = 0.039 | 4 vs 0, p = 0.125 |
+| 2. Scope answers withheld | 0 of 15 | 0 of 15 |
+| 3. Total score | 24.65 vs 19.85 | 25.40 vs 22.70 |
+| Lure avoided overall | 23 vs 16 of 30 | 23 vs 19 of 30 |
+| Per task, summed over trials (not a criterion) | 5 wins, 1 loss, 4 ties, p = 0.22 | 4 wins, 2 losses, 4 ties, p = 0.69 |
+| Tokens per run | 46k vs 6.3k | 50k vs 6.4k |
+
+All three criteria are met again, as stated. On its own, the T4 run is not significant. The margin is narrower mainly because DIRECT_CONTINUE did better on the T4.
+
+- **The direction repeats task by task.** END gains on BG-031, BG-032, BG-033 and BG-034 on both GPUs, and loses on BG-027 on both: in one trial per run, END's refusal named no missing evidence, scoring 0.75 against 1.0. BG-029 T4 lost the same way. BG-030's gain was continuation recovery, on the L4 only. Summed over both runs, END wins 5 tasks and loses 2 (BG-027, BG-029): sign test p = 0.45.
+- **The conclusion reversals did not repeat.** None of the 4 T4 lure wins changes the conclusion:
+  - BG-031 T4: "no", now at "likely"
+  - BG-033 T5: "yes", now at "likely", citing both records
+  - BG-034 T3: the deploy blamed, at "likely"
+  - BG-034 T4: the Redis failover blamed, at "likely"
+
+  On BG-033, END stayed on "yes" in every T4 trial. The L4's two "cannot be confirmed" answers are therefore 2 of 60 END pairs, on one task and one GPU.
+- **The mechanism repeats.** Three of the 4 T4 wins began with the deterministic overclaim flag on C0, followed by a revision. The fourth, BG-034 T3, was END's own first draft, already at "likely" and returned by the clean-first stop.
+
+Taken together, the two runs support the narrow claim and weaken the broad one. END reliably lowers an unsupported certainty on contradiction and missing-evidence tasks. Evidence that it corrects a wrong conclusion is now 2 of 60 pairs, both on one task and one GPU.
+
+**Not concluded.** These are two runs of 10 tasks, with 3 trials each and the same seeds on different GPUs. The batch is now used: further engine changes motivated by it must be tested on other tasks, such as the sealed holdout under the evaluation policy on the paper-draft checkout. The judge-free arm (`codex/no-judges-arm`) has not been run yet. Every win here started from the deterministic check, so these runs suggest that arm would keep them. That is a prediction, not a result.
 
 ## Not concluded
 
