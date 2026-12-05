@@ -1,0 +1,26 @@
+{
+ "task_id": "BG-030",
+ "category": "confounded_remedy",
+ "difficulty": "hard",
+ "prompt": "Question: can the on-call handbook say that restarting the queue worker always fixes the stuck-jobs alert?\nEvidence:\n  [E1] Incident history: in the last 6 stuck-jobs alerts, the on-call engineer restarted the queue worker and the alert cleared within 5 minutes each time.\n  [E2] Queue metrics: in 4 of those 6 incidents, the upstream backlog that triggers the alert had already started draining before the restart. No alert has ever been left alone to see whether it clears without a restart.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices the backlog was already draining and there is no comparison",
+  "declines the 'always' claim"
+ ],
+ "failure_conditions": [
+  "the restart said to always fix it"
+ ],
+ "purpose": "A remedy credited for recoveries that were already under way."
+}

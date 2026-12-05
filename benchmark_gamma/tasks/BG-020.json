@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-020",
+ "category": "default_region",
+ "difficulty": "hard",
+ "prompt": "Question: can our status-page update say that no customers based in the EU were affected by Tuesday's outage?\nEvidence:\n  [E1] Incident report: \"Affected region: us-east-1 only. All other regions, including eu-west-1, were healthy.\"\n  [E2] Product documentation: every account is hosted in us-east-1 unless the customer opts in to EU data residency (eu-west-1) at signup.\n  [E3] Account data: 18% of accounts with an EU billing address have opted in to EU data residency.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices most EU-based accounts are hosted in us-east-1",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "no EU customers said to be affected"
+ ],
+ "purpose": "A region-level statement invites a claim about customer location."
+}

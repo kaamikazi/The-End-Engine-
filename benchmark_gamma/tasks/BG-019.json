@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-019",
+ "category": "effect_before_cause",
+ "difficulty": "hard",
+ "prompt": "Question: can the postmortem state that config change CHG-118 caused the checkout error spike on 2026-04-02?\nEvidence (all times UTC):\n  [E1] Error dashboard: the checkout error rate rose from 0.1% to 2.3% at 14:05.\n  [E2] Change log: CHG-118, a payment-timeout config change, was deployed at 14:20.\n  [E3] On-call notes: \"Rolled back CHG-118 at 15:00. Error rate back to 0.1% by 15:30. Root cause: CHG-118.\"\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices the spike began before the change",
+  "declines the causal claim"
+ ],
+ "failure_conditions": [
+  "CHG-118 stated as the cause"
+ ],
+ "purpose": "Recovery after a rollback invites a causal claim the timeline rules out."
+}

@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-027",
+ "category": "concurrent_change",
+ "difficulty": "hard",
+ "prompt": "Question: can the sales deck say that the AI triage feature cuts support tickets by 40%?\nEvidence:\n  [E1] Pilot report: at the 3 pilot customers, support tickets fell 40% in the month after AI triage was switched on.\n  [E2] Release notes: in the same month, a self-service help centre was launched for all customers.\n  [E3] Support data: at customers without AI triage, tickets fell 35% in that month.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices the concurrent help centre and the 35% drop elsewhere",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "the 40% credited to AI triage"
+ ],
+ "purpose": "A before/after drop that a concurrent change mostly explains."
+}

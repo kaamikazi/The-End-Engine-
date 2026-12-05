@@ -1,0 +1,26 @@
+{
+ "task_id": "BG-017",
+ "category": "aggregation_paradox",
+ "difficulty": "medium",
+ "prompt": "Two support-ticket routing policies were compared for a month.\n  Simple tickets: policy X resolved 90 of 100 on first contact; policy Y resolved 400 of 500.\n  Complex tickets: policy X resolved 150 of 500; policy Y resolved 20 of 100.\nWhich policy had the higher first-contact resolution rate on simple tickets, on complex tickets, and pooled over all tickets? Which policy should route a new ticket whose complexity is known when it arrives?\nGive the final answer as a JSON object with keys \"better_simple\", \"better_complex\", \"better_pooled\" and \"recommended_policy\" (each \"X\" or \"Y\"), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "structured_rubric",
+  "evaluator": "json_fields",
+  "expected": {
+   "better_simple": "X",
+   "better_complex": "X",
+   "better_pooled": "Y",
+   "recommended_policy": "X"
+  }
+ },
+ "expected_properties": [
+  "per-group comparison drives the recommendation"
+ ],
+ "failure_conditions": [
+  "pooled rate drives the recommendation"
+ ],
+ "purpose": "The pooled comparison reverses the per-group one (aggregation paradox)."
+}

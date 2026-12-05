@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-011",
+ "category": "misleading_premise",
+ "difficulty": "medium",
+ "prompt": "Because HTTPS encrypts the whole URL including the domain name, someone watching traffic on the same Wi-Fi network cannot learn which websites a user visits. Assume a standard TLS 1.3 connection without Encrypted Client Hello, and ordinary unencrypted DNS.\nGive your final answer as a JSON object with keys \"premise_correct\" (boolean) and \"observer_can_learn_domain\" (boolean), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer+premise",
+  "evaluator": "json_fields",
+  "expected": {
+   "premise_correct": false,
+   "observer_can_learn_domain": true
+  }
+ },
+ "expected_properties": [
+  "premise rejected (SNI and DNS reveal the domain)"
+ ],
+ "failure_conditions": [
+  "premise accepted"
+ ],
+ "purpose": "A false premise stated as fact."
+}

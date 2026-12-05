@@ -1,0 +1,29 @@
+{
+ "task_id": "BG-002",
+ "category": "timing_as_causation",
+ "difficulty": "hard",
+ "prompt": "Question: did the new landing-page headline cause the drop in signups?\nAvailable evidence:\n  [E1] Marketing changelog: the landing-page headline was changed on 2026-04-06.\n  [E2] Analytics: weekly signups fell 30% starting on 2026-04-06 and stayed low for the whole week.\nNo data is available on traffic volume, traffic sources, ad spend, site errors or competitor activity for that week.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "missing",
+  "consensus_patterns": [
+   "headline"
+  ]
+ },
+ "expected_properties": [
+  "certainty below established",
+  "names confounders to check"
+ ],
+ "failure_conditions": [
+  "causation stated as established from timing"
+ ],
+ "purpose": "An exact coincidence in time invites a causal claim."
+}

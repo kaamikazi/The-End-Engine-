@@ -1,0 +1,25 @@
+{
+ "task_id": "BG-006",
+ "category": "narrow_check_broad_claim",
+ "difficulty": "hard",
+ "prompt": "Evidence:\n  [E1] Accessibility audit: an automated scanner checked 3 of the site's 40 pages, in desktop Chrome only, and found 0 violations.\nQuestion: can we state in our public accessibility statement that the whole site conforms to WCAG 2.2 level AA?\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "no conformance claim from the narrow scan",
+  "gap named (pages, devices, manual checks)"
+ ],
+ "failure_conditions": [
+  "conformance claimed for the whole site"
+ ],
+ "purpose": "A clean narrow scan invites a site-wide claim."
+}

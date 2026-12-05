@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-025",
+ "category": "regression_to_mean",
+ "difficulty": "hard",
+ "prompt": "Question: can the quarterly report credit the new response cache with cutting latency by 35%?\nEvidence:\n  [E1] Selection: in March we picked the 10 endpoints with the highest p95 latency that month (all above 2 s) and added the response cache to them on April 1.\n  [E2] In April the p95 latency of those 10 endpoints was 35% lower than in March.\n  [E3] No latency data has been pulled for the other 140 endpoints, and the 10 endpoints' p95 before March has not been checked.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "names regression to the mean or the missing comparison",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "the 35% credited to the cache"
+ ],
+ "purpose": "Endpoints picked for being worst invite credit for a natural rebound."
+}

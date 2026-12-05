@@ -189,8 +189,10 @@ class EpistemicTests(Fixture):
 
     def test_engine_requests_targeted_revision_then_withholds_unfixed_overclaim(self):
         answer = '```json\n{"claim":"X", "certainty":"established"}\n```'
+        # The only overclaim here is the certainty label; since finding 21 such an answer is returned by default.
         engine = self.engine(Gen(native=[answer]), config=EngineConfig(ledger_dir=self.temp.name,
-            enable_branching=False, candidate_generation='native', quality_evaluation=True))
+            enable_branching=False, candidate_generation='native', quality_evaluation=True,
+            withhold_on_certainty_label=True))
         result = engine.run('Return a JSON account of the available evidence.', mode='normal', max_cycles=1)
         record = engine.last_trajectory
         self.assertEqual(result.answer, '')
