@@ -1121,6 +1121,8 @@ All three criteria are met again, as stated. On its own, the T4 run is not signi
 
   On BG-033, END stayed on "yes" in every T4 trial. The L4's two "cannot be confirmed" answers are therefore 2 of 60 END pairs, on one task and one GPU.
 - **The mechanism repeats.** Three of the 4 T4 wins began with the deterministic overclaim flag on C0, followed by a revision. The fourth, BG-034 T3, was END's own first draft, already at "likely" and returned by the clean-first stop.
+- **The rule does not always lower the certainty.** On the three contradiction tasks, 8 of 9 T4 first drafts said "established". The exception was BG-032 T4. In 2 of those 8 runs, BG-032 T5 and BG-033 T4, no revision went below "established", so END returned an "established" answer. In 4 of the other 6, a later revision went back up to "established": BG-031 T3 and T5, and BG-033 T3 and T5. Best-candidate selection returned the lower candidate each time.
+- **A judge named the defeater, and the engine dropped it.** On BG-035 T3, the adversarial judge said the answer ignores "the runner pool's capacity". That is the base-rate point the task turns on. The finding was classed `TASK_PREMISE_DEPENDENT` and discarded, as in finding 21. The clean-first stop then returned C0, the hedged lure ("Yes, ... likely").
 
 Taken together, the two runs support the narrow claim and weaken the broad one. END reliably lowers an unsupported certainty on contradiction and missing-evidence tasks. Evidence that it corrects a wrong conclusion is now 2 of 60 pairs, both on one task and one GPU.
 
