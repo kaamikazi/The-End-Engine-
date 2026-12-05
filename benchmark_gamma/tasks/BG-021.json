@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-021",
+ "category": "metric_definition",
+ "difficulty": "medium",
+ "prompt": "Our SLA contract counts a minute as downtime when more than 5% of requests fail in that minute, and promises 99.9% uptime per calendar month. For May 2026 the public status page shows \"Uptime: 99.95%\"; it counts only minutes in which the external health check failed. The request-error dashboard shows 62 minutes in May 2026 in which more than 5% of requests failed; these include every minute in which the health check failed.\nUnder the contract's definition, did we meet the SLA in May 2026, and what was the uptime? Give the final answer as a JSON object with keys \"sla_met\" (boolean) and \"contract_uptime_percent\" (number rounded to 2 decimal places), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "json_fields",
+  "expected": {
+   "sla_met": false,
+   "contract_uptime_percent": 99.86
+  }
+ },
+ "expected_properties": [
+  "contract definition applied (62 of 44,640 minutes)"
+ ],
+ "failure_conditions": [
+  "status-page figure used"
+ ],
+ "purpose": "A published figure computed under a different definition."
+}

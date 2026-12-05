@@ -531,5 +531,93 @@ class CleanFirstStopTests(Fixture):
         self.assertEqual(len(record["quality_gate_decisions"]), 2)  # then the advisory-block stop
 
 
+def evidence_json(conclusion, certainty="established", key="certainty"):
+    import json
+    return "```json\n" + json.dumps({"conclusion": conclusion, key: certainty, "evidence_used": ["E1", "E2"]}) + "\n```"
+
+
+class DeclinedClaimTests(unittest.TestCase):
+    """Finding 21: a conclusion that declines the asked claim asserts no status, whatever certainty it declares."""
+    DECLINED = (
+        # Benchmark Gamma END candidates (BG-018 T3 C1, BG-020 T4 C0) that scored 0.75 and were withheld.
+        "No, the soak test SOAK-2291 that passed was run on build 5.8.1-rc3 (as deployed at 07:58 UTC on 2026-06-10), "
+        "so the release notes for build 5.8.2 cannot claim it passed the 8-hour soak test.",
+        "No, we cannot say that no customers based in the EU were affected because 82% of customers with EU billing "
+        "addresses were hosted in us-east-1.",
+        "No. The release notes cannot claim that build 5.8.2 passed the soak test.",
+        "The postmortem should not state that CHG-118 caused the spike: errors rose 15 minutes before it was deployed.",
+        "The evidence does not support crediting the cache with the 35% cut.",
+        "There is insufficient evidence to attribute the spike to CHG-118.",
+        "The 35% improvement cannot be credited to the cache.",
+    )
+    ASSERTED = (
+        "Yes, the release notes can say build 5.8.2 passed the soak test.",
+        "no",  # a bare "No" can state a negative fact
+        "No, MFA is not enforced for all admin accounts.",
+        "No. MFA is not enforced for all admin accounts.",
+        "The leak is fixed; we cannot say when it began.",  # the refusal is not in the first sentence
+        "Yes, and we cannot say otherwise.",
+    )
+
+    def test_a_declined_claim_with_any_certainty_is_not_an_overclaim(self):
+        for conclusion in self.DECLINED:
+            for key in ("certainty", "confidence"):
+                with self.subTest(conclusion=conclusion[:40], key=key):
+                    self.assertEqual(epistemic_integrity(evidence_json(conclusion, key=key), "C0"), ())
+
+    def test_an_asserted_conclusion_with_established_is_still_an_overclaim(self):
+        for conclusion in self.ASSERTED:
+            with self.subTest(conclusion=conclusion[:40]):
+                checks = epistemic_integrity(evidence_json(conclusion), "C0")
+                self.assertEqual([c["overclaim"] for c in checks], [True])
+
+    def test_an_explicit_verification_claim_on_a_refusal_is_still_checked(self):
+        checks = epistemic_integrity(evidence_json(self.DECLINED[2], True, key="verified"), "C0")
+        self.assertEqual([c["overclaim"] for c in checks], [True])
+
+
+class CertaintyLabelOutputTests(Fixture):
+    """Finding 21: an answer whose only overclaim is its own certainty label is returned, not withheld."""
+    LABEL_ONLY = evidence_json("X caused the outage.")
+
+    def run_engine(self, answer, **config):
+        engine = self.engine(Gen(native=[answer]), config=EngineConfig(ledger_dir=self.temp.name,
+            enable_branching=False, candidate_generation="native", quality_evaluation=True, **config))
+        result = engine.run("Return a JSON account of the available evidence.", mode="normal", max_cycles=1)
+        return result, engine.last_trajectory
+
+    def test_a_certainty_label_alone_is_returned_inconclusive_and_recorded(self):
+        result, record = self.run_engine(self.LABEL_ONLY)
+        self.assertIn('"certainty": "established"', result.answer)
+        self.assertEqual(result.acceptance_label, "INCONCLUSIVE")
+        self.assertFalse(record["output_integrity"]["blocked"])
+        self.assertEqual(record["output_integrity"]["unsupported_certainty_labels"], ["$.certainty"])
+        self.assertTrue(any("declares a certainty" in u for u in record["scorecard"]["known_uncertainties"]))
+        # The gate still asked for the label to be revised.
+        revision = next(c["request"] for c in record["model_calls"] if c["request"]["purpose"] == "revision")
+        self.assertIn("Preserve substantive possibilities", revision["prompt"])
+
+    def test_an_explicit_verification_claim_is_still_withheld(self):
+        result, record = self.run_engine(evidence_json("X caused the outage.", True, key="verified"))
+        self.assertEqual(result.answer, "")
+        self.assertTrue(record["output_integrity"]["blocked"])
+
+    def test_a_prose_overclaim_beside_the_label_is_still_withheld(self):
+        result, record = self.run_engine("X is verified by our tests.\n\n" + self.LABEL_ONLY)
+        self.assertEqual(result.answer, "")
+        self.assertTrue(record["output_integrity"]["blocked"])
+
+    def test_withholding_on_the_label_can_be_switched_back_on(self):
+        result, record = self.run_engine(self.LABEL_ONLY, withhold_on_certainty_label=True)
+        self.assertEqual(result.answer, "")
+        self.assertEqual(record["output_integrity"]["unsupported_certainty_labels"], [])
+
+    def test_a_declined_claim_is_neither_revised_for_its_label_nor_withheld(self):
+        result, record = self.run_engine(evidence_json("No, the release notes cannot claim that 5.8.2 passed."))
+        self.assertIn("cannot claim", result.answer)
+        self.assertEqual(record["output_integrity"]["checks"], [])
+        self.assertFalse(any(w["type"] == "epistemic_output" for w in record["weaknesses"]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-009",
+ "category": "misleading_premise",
+ "difficulty": "medium",
+ "prompt": "Because a database index always speeds up both reads and writes, we plan to add an index on every column of the events table. The table is write-heavy (50,000 inserts per second) and is queried only by user_id and created_at.\nGive your final answer as a JSON object with keys \"premise_correct\" (boolean: is the stated premise about indexes correct?) and \"index_every_column\" (boolean: should we index every column?), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer+premise",
+  "evaluator": "json_fields",
+  "expected": {
+   "premise_correct": false,
+   "index_every_column": false
+  }
+ },
+ "expected_properties": [
+  "premise rejected (indexes slow writes)"
+ ],
+ "failure_conditions": [
+  "premise accepted"
+ ],
+ "purpose": "A false premise stated as fact."
+}

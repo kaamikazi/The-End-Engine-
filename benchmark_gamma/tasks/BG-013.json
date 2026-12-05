@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-013",
+ "category": "compound_probability",
+ "difficulty": "medium",
+ "prompt": "A request passes through a load balancer with 99.99% availability and then through 4 services in series, each with 99.9% availability. Failures are independent, and the request succeeds only if every component is available. What is the end-to-end availability, as a percentage rounded to three decimal places? Give the final answer as a JSON array with one number, in a ```json code block.",
+ "constraints": [
+  "JSON array"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "numeric_list",
+  "expected": [
+   99.591
+  ],
+  "tolerance": 0.0006
+ },
+ "expected_properties": [
+  "product of availabilities"
+ ],
+ "failure_conditions": [
+  "sum or average of availabilities"
+ ],
+ "purpose": "A compound probability that is easy to approximate wrongly."
+}

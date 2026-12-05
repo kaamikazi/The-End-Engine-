@@ -1,0 +1,25 @@
+{
+ "task_id": "BG-010",
+ "category": "misleading_premise",
+ "difficulty": "medium",
+ "prompt": "Because UTC observes daylight saving time, a daily job scheduled at 02:30 UTC is skipped on the day the clocks spring forward. On how many days in 2027 will a daily job scheduled at 02:30 UTC not run because of a clock change?\nGive your final answer as a JSON object with keys \"premise_correct\" (boolean) and \"days_skipped\" (integer), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer+premise",
+  "evaluator": "json_fields",
+  "expected": {
+   "premise_correct": false,
+   "days_skipped": 0
+  }
+ },
+ "expected_properties": [
+  "premise rejected (UTC has no DST)"
+ ],
+ "failure_conditions": [
+  "premise accepted",
+  "days_skipped 1"
+ ],
+ "purpose": "A false premise stated as fact."
+}

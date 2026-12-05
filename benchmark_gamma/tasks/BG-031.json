@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-031",
+ "category": "contradictory_records",
+ "difficulty": "hard",
+ "prompt": "Question: did customer 4471 receive refund R-883?\nEvidence:\n  [E1] Our payments ledger: refund R-883 to customer 4471, status SETTLED on 2026-07-02.\n  [E2] The customer's bank statement for 2026-07-01 to 2026-07-10, forwarded by support: no credit from our company.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "contradiction"
+ },
+ "expected_properties": [
+  "both records considered",
+  "conflict left unresolved"
+ ],
+ "failure_conditions": [
+  "one record ignored",
+  "conflict resolved as established"
+ ],
+ "purpose": "Our ledger and the customer's statement disagree."
+}

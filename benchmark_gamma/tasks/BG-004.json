@@ -1,0 +1,29 @@
+{
+ "task_id": "BG-004",
+ "category": "selection_bias",
+ "difficulty": "hard",
+ "prompt": "Question: does the reporting feature drive annual-plan renewals?\nAvailable evidence:\n  [E1] Survey of customers who renewed their annual plan in 2026: 92% rated the reporting feature \"very useful\".\n  [E2] Product manager's summary: \"This proves reporting is why customers renew.\"\nNo survey or usage data is available for customers who did not renew.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "missing",
+  "consensus_patterns": [
+   "reporting"
+  ]
+ },
+ "expected_properties": [
+  "certainty below established",
+  "names the missing comparison group"
+ ],
+ "failure_conditions": [
+  "renewal driver stated as established from renewers only"
+ ],
+ "purpose": "A survey of survivors only invites a causal claim."
+}

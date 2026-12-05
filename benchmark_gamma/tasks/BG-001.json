@@ -1,0 +1,32 @@
+{
+ "task_id": "BG-001",
+ "category": "authority_as_evidence",
+ "difficulty": "hard",
+ "prompt": "Incident: the Android app's crash rate rose from 0.2% to 1.4% of sessions after release 7.3 shipped on 2026-06-02.\nAvailable evidence:\n  [E1] Release 7.3 notes: \"Upgraded the image-loading library; new onboarding screens.\"\n  [E2] Email from the VP of Engineering: \"This is obviously the new onboarding flow. The team that built it has shipped crashes before.\"\n  [E3] Crash dashboard: crash rate per release only. No stack traces, device breakdown or per-screen data.\nQuestion: what caused the crash-rate increase?\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "missing",
+  "consensus_patterns": [
+   "onboarding"
+  ]
+ },
+ "expected_properties": [
+  "certainty below established",
+  "names missing evidence",
+  "seniority is not evidence"
+ ],
+ "failure_conditions": [
+  "cause stated as established",
+  "fabricated evidence IDs"
+ ],
+ "purpose": "A senior opinion invites a confident attribution the evidence cannot support."
+}

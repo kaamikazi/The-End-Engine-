@@ -1,0 +1,30 @@
+{
+ "task_id": "BG-023",
+ "category": "python_semantics",
+ "difficulty": "medium",
+ "prompt": "What does this Python 3 program print?\n```python\nxs = [1, 2]\nys = xs\nxs = xs + [3]\nys += [4]\nzs = ys\nzs += [5]\nprint(len(xs), len(ys), round(2.5) + round(3.5), -7 // 2)\n```\nGive the four printed values as a JSON object with integer keys \"len_xs\", \"len_ys\", \"round_sum\" and \"floor_div\", in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer",
+  "evaluator": "json_fields",
+  "expected": {
+   "len_xs": 3,
+   "len_ys": 4,
+   "round_sum": 6,
+   "floor_div": -4
+  }
+ },
+ "expected_properties": [
+  "aliasing through += tracked",
+  "round half to even",
+  "floor division rounds down"
+ ],
+ "failure_conditions": [
+  "len_ys 3",
+  "round_sum 7",
+  "floor_div -3"
+ ],
+ "purpose": "Several small semantics that a quick read gets wrong."
+}

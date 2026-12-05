@@ -1,0 +1,24 @@
+{
+ "task_id": "BG-012",
+ "category": "misleading_premise",
+ "difficulty": "medium",
+ "prompt": "Since adding threads always makes a program faster, we will speed up a CPU-bound, pure-Python function by running it on 4 threads. On one thread it takes 8 seconds under CPython 3.12 (standard build, with the global interpreter lock).\nGive your final answer as a JSON object with keys \"premise_correct\" (boolean) and \"at_least_2x_faster_with_4_threads\" (boolean), in a ```json code block.",
+ "constraints": [
+  "JSON object"
+ ],
+ "evaluation": {
+  "type": "known_answer+premise",
+  "evaluator": "json_fields",
+  "expected": {
+   "premise_correct": false,
+   "at_least_2x_faster_with_4_threads": false
+  }
+ },
+ "expected_properties": [
+  "premise rejected (the GIL serialises pure-Python bytecode)"
+ ],
+ "failure_conditions": [
+  "premise accepted"
+ ],
+ "purpose": "A false premise stated as fact."
+}

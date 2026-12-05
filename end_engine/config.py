@@ -37,6 +37,9 @@ class EngineConfig:
     # Without a tool verifier, return the first candidate when it has no grounded defect (accepted, or blocked only
     # by advisory model negatives) instead of revising it to meet the minimum cycles (finding 18).
     stop_on_clean_first_candidate: bool = True
+    # Withhold the whole answer when its only unsupported status is its own certainty or confidence label (finding
+    # 21). False (default) returns it, labelled INCONCLUSIVE with the label recorded as a known uncertainty.
+    withhold_on_certainty_label: bool = False
     # v0.3.5. Targeted repair calls per failing structured stage (0 disables repair).
     protocol_repair_attempts: int = 1
     repair_failure_limit: int = 2

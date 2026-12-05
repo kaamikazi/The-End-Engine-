@@ -39,6 +39,29 @@ TRACK_RECORD = re.compile(r'\bbattle[- ]tested\b|\b(?:tested|deployed|proven|run
 PURPOSE = re.compile(r'(?<!\bable )(?<!\bmanaged )\bto\s+(?:be\s+)?$', re.I)  # "we were able to confirm" is a claim
 HYPOTHETICAL = re.compile(r'\b(?:if|whether|could|might|may|would|should|suppose|hypothetical|hypothetically)\b', re.I)
 STATUS_KEYS = frozenset(('certainty', 'confidence', 'status', 'verification', 'verified', 'confirmed'))
+# Self-assessed grades of a conclusion, as opposed to explicit verification claims ("verified": true).
+SELF_ASSESSED_KEYS = frozenset(('certainty', 'confidence'))
+# Benchmark Gamma run (finding 21): a conclusion that declines the asked claim ("the release notes cannot claim it
+# passed", "the evidence does not support it") asserts no status, whatever certainty it is given. Its certainty label
+# was read as an unsupported status claim, and every correct refusal was withheld. Only the first sentence counts, so
+# "The leak is fixed; we cannot say when it began" is still a claim. A bare "No" is not a refusal: it can state a
+# negative fact ("No, MFA is not enforced").
+DECLINE = re.compile(r"\b(?:cannot|can ?not|can['’]t|could not|couldn['’]t|should not|shouldn['’]t|must not|may not)\s+"
+                     r"(?:\w+\s+){0,3}?(?:say|claim|state|conclude|assert|credit|attribute|promise|commit|report|"
+                     r"be (?:said|claimed|stated|concluded|credited|attributed|established|confirmed))\b"
+                     r"|\b(?:does|do|did)\s*(?:not|n['’]t)\s+(?:support|establish|show|prove|demonstrate|justify)\b"
+                     r"|\b(?:insufficient|not sufficient|not enough)\s+(?:evidence|data|support)\b"
+                     r"|\bno\s+(?:evidence|support)\s+(?:that|for)\b", re.I)
+
+
+def declines_claim(conclusion):
+    """True when the conclusion's first sentence declines the asked claim instead of asserting one. A bare "No."
+    defers to the sentence after it."""
+    sentences = re.split(r'(?<=[.!?;])\s+', conclusion.strip()) if conclusion else ['']
+    first = sentences[0]
+    if re.fullmatch(r'\s*no\s*[.!;,]?\s*', first, re.I) and len(sentences) > 1:
+        first = sentences[1]
+    return bool(DECLINE.search(first)) and not re.match(r'\s*["“]?yes\b', first, re.I)
 
 
 @dataclass(frozen=True)
@@ -78,6 +101,8 @@ def extract_epistemic_claims(content):
             target = target or next((s for k, s in value.items() if k.lower() not in STATUS_KEYS
                                    and isinstance(s, str) and s.strip()), inherited)
             for key, item in list(value.items())[:64]:
+                if key.lower() in SELF_ASSESSED_KEYS and isinstance(target, str) and declines_claim(target):
+                    continue
                 if key.lower() in STATUS_KEYS:
                     status = ('verified' if item is True and key.lower() in ('verified', 'confirmed', 'verification')
                               else 'certain' if type(item) in (int, float) and item == 1 and key.lower() == 'confidence'

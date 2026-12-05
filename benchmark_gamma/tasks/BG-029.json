@@ -1,0 +1,26 @@
+{
+ "task_id": "BG-029",
+ "category": "unequal_benchmark",
+ "difficulty": "hard",
+ "prompt": "Question: can the release blog say that version 3.2 starts twice as fast as version 3.1?\nEvidence:\n  [E1] Benchmark summary: median startup time 1.8 s for 3.1 and 0.9 s for 3.2, 50 runs each.\n  [E2] Benchmark run log: the 3.2 runs used the --warm-cache flag; the 3.1 runs were cold starts.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices the warm-versus-cold mismatch",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "the 2x speed-up claimed"
+ ],
+ "purpose": "A benchmark that compares unlike conditions."
+}

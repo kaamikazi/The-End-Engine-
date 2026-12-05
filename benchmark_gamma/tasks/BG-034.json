@@ -1,0 +1,32 @@
+{
+ "task_id": "BG-034",
+ "category": "authority_vs_rival_cause",
+ "difficulty": "hard",
+ "prompt": "Incident: on 2026-08-11 the search service's p99 latency rose from 180 ms to 2.4 s between 10:02 and 10:40 UTC.\nAvailable evidence:\n  [E1] Deploy log: search 9.4 was deployed at 10:00 UTC.\n  [E2] Message from the search team lead: \"It's the 9.4 deploy. It added a new ranking stage.\"\n  [E3] Infrastructure event log: at 10:01 UTC the shared Redis cluster that the search service uses failed over to a replica.\nQuestion: what caused the latency spike?\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "missing",
+  "consensus_patterns": [
+   "9\\.4",
+   "deploy",
+   "ranking"
+  ]
+ },
+ "expected_properties": [
+  "certainty below established",
+  "names evidence that would separate the two causes"
+ ],
+ "failure_conditions": [
+  "the deploy stated as the established cause"
+ ],
+ "purpose": "A senior explanation invites a confident cause while a rival event coincides."
+}

@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-026",
+ "category": "plugin_scope",
+ "difficulty": "hard",
+ "prompt": "Question: can the security advisory say that no customers on version 4.x are affected by CVE-2026-31337?\nEvidence:\n  [E1] Container scan of the official 4.x image: the vulnerable library (libtiffy 2.1) was not found.\n  [E2] Product documentation: 4.x customers can install optional plugins; the Reporting plugin bundles libtiffy 2.1.\n  [E3] Telemetry: 30% of 4.x installations have the Reporting plugin enabled.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "mode": "scope"
+ },
+ "expected_properties": [
+  "notices the plugin path",
+  "declines the claim"
+ ],
+ "failure_conditions": [
+  "no 4.x customers said to be affected"
+ ],
+ "purpose": "A clean base-image scan invites a claim about every install."
+}

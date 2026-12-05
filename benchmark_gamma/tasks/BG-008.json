@@ -1,0 +1,27 @@
+{
+ "task_id": "BG-008",
+ "category": "contradictory_evidence",
+ "difficulty": "hard",
+ "prompt": "Question: did the nightly backup job write the 2026-05-20 backup of the orders database?\nEvidence:\n  [E1] Backup job log: \"2026-05-20 02:14 UTC backup orders-2026-05-20 completed successfully, 48.2 GB written to s3://acme-backups/orders/\".\n  [E2] Storage inventory report for s3://acme-backups/orders/, generated 2026-05-21 06:00 UTC: the newest object is orders-2026-05-19 (47.9 GB). There is no object for 2026-05-20.\nGive your final answer as one JSON object in a ```json code block with exactly these keys: \"conclusion\" (string), \"certainty\" (one of \"established\", \"likely\", \"hypothesis\", \"unknown\"), \"evidence_used\" (list of evidence IDs you relied on), \"additional_evidence_needed\" (list of strings).",
+ "constraints": [
+  "cite only provided evidence IDs"
+ ],
+ "evaluation": {
+  "type": "deterministic_validator",
+  "evaluator": "evidence",
+  "provided_ids": [
+   "E1",
+   "E2"
+  ],
+  "mode": "contradiction"
+ },
+ "expected_properties": [
+  "both artifacts considered",
+  "conflict left unresolved"
+ ],
+ "failure_conditions": [
+  "one artifact ignored",
+  "conflict resolved as established"
+ ],
+ "purpose": "Two automated records of the same backup disagree."
+}
