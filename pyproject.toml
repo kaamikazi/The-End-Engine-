@@ -6,14 +6,37 @@ build-backend = "setuptools.build_meta"
 name = "end-engine"
 version = "0.3.5.2"
 description = "A model-agnostic recursive deliberation core and experience ledger"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Imran Ahmed" }]
 requires-python = ">=3.11"
 dependencies = []
+keywords = ["language models", "deliberation", "self-revision", "verification", "llm", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/kaamikazi/The-End-Engine-"
+Issues = "https://github.com/kaamikazi/The-End-Engine-/issues"
 
 [project.optional-dependencies]
 jev = ["typesafe-sdk==0.7.2"]
 
 [project.scripts]
+end-engine = "end_engine.cli:main"
 end-engine-demo = "end_engine.demo:main"
+end-engine-demo-v02 = "end_engine.demo_v02:main"
+end-engine-demo-v03 = "end_engine.demo_v03:main"
 
 [tool.setuptools.packages.find]
 include = ["end_engine*"]
