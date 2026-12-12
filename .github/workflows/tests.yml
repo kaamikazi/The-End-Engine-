@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # The core has no runtime dependencies; the suite runs on the standard library alone.
+      - name: Unit tests
+        run: python -B -m unittest discover -s tests -t . -v
+
+  package:
+    name: Install and offline demos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package into a clean environment
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/python -m pip install --upgrade pip
+          /tmp/venv/bin/python -m pip install .
+      - name: Run the offline demos and CLI from the installed package
+        working-directory: /tmp
+        run: |
+          /tmp/venv/bin/end-engine-demo --output-dir /tmp/demo > /dev/null
+          /tmp/venv/bin/end-engine-demo-v02 --output-dir /tmp/demo_v02 > /dev/null
+          /tmp/venv/bin/end-engine-demo-v03 --output-dir /tmp/demo_v03 > /dev/null
+          /tmp/venv/bin/end-engine --mock --mode fast --output-dir /tmp/cli "uppercase installed"
