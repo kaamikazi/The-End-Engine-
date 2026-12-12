@@ -1,5 +1,45 @@
 # END Engine v0.3.5.2 — Unified Assessment Integrity + Revision Provenance
 
+## Quick start
+
+END Engine needs Python 3.11+ and has no required dependencies.
+
+```sh
+pip install .                       # or: pip install -e . while developing
+end-engine-demo                     # deterministic offline demo (also: end-engine-demo-v02, end-engine-demo-v03)
+python -B -m unittest discover -s tests -t .
+```
+
+Run a task against any OpenAI-compatible server. The default base URL is a local
+[Ollama](https://ollama.com) server, so with Ollama running this is enough:
+
+```sh
+end-engine --model qwen3:8b "Summarise the tradeoffs of write-ahead logging."
+end-engine --model qwen3:8b --native --mode normal "..."     # generate the answer as free text
+end-engine --mock "Design a bounded memory store for an agent."   # offline fixture, no model
+```
+
+For a hosted endpoint, pass `--base-url` and the *name* of the environment variable
+that holds the key, for example `--base-url https://api.openai.com/v1 --api-key-env
+OPENAI_API_KEY`. The answer is printed to stdout; the quality gate, stop reason and
+JSONL trajectory path go to stderr. `--json` prints the whole result.
+
+From Python:
+
+```python
+from end_engine import EndEngine, EngineConfig, OpenAICompatibleProvider
+
+provider = OpenAICompatibleProvider("qwen3:8b", timeout_seconds=300, temperature=0.2)
+result = EndEngine(EngineConfig(ledger_dir="trajectories"), provider=provider).run(
+    "Design a persistent memory architecture for an AI agent.", mode="normal")
+print(result.answer, result.quality_gate, result.trajectory_path)
+```
+
+Live runs are not covered by the offline validation described below; their answers and
+gate decisions depend on the model. See [CONTRIBUTING.md](CONTRIBUTING.md) to work on the Engine.
+
+## Release notes: v0.3.5.2
+
 This is an offline corrective release following the frozen v0.3.5.1 pilot. It does
 not redesign cognition or demonstrate reasoning improvement. The pilot improved
 none of eight FULL_END C0 scores and had an unknown-time Ollama version change.
@@ -52,7 +92,7 @@ inference, not automatically repeat the pilot. Nothing was committed or publishe
 
 ## Previous v0.3.5.1 behavior and historical context
 
-# END Engine v0.3.5.1 â€” Semantic Grounding + Epistemic Output Integrity
+# END Engine v0.3.5.1 — Semantic Grounding + Epistemic Output Integrity
 
 v0.3.5.1 is a narrow correction based on the completed
 [Core Regression Pilot](v035_core_regression_pilot/REPORT.md). None of that pilot's
@@ -301,13 +341,13 @@ result is recorded as an `evidence_integrity` step and collection entry. The ret
     task input."
 - **A PASS must cover something (v0.3.4).** A PASS counts toward verified acceptance only if it targets a recorded
   claim, weakness or assumption. A receipt that covers nothing adds "Executed checks cover no recorded claim or
-  concernâ€¦".
+  concern…".
 - **Everything else is model-reported:** `MODEL_JUDGMENT` artifacts, judge verdicts, scores, confidences and
   uncertainties; statuses the model sets through critique `claims`/`claim_updates` (`SUPPORTED`, `NOT_APPLICABLE`);
   risk acceptance; and transition rationales.
 - **Provenance comes from the writer, not the wording (v0.3.4).** A status counts as Engine-written only when this
   session wrote that exact `(claim, status, evidence)` update. Evidence text that imitates the Engine's
-  "Executed evidence references: â€¦" wording is still model-asserted, and its references are resolved.
+  "Executed evidence references: …" wording is still model-asserted, and its references are resolved.
 
 **Claim and statement states** (`history` records the path; the last entry is the status):
 
@@ -327,7 +367,7 @@ result is recorded as an `evidence_integrity` step and collection entry. The ret
 - model-authored claim evidence;
 - transition rationales made on this candidate.
 
-It recognises bounded forms: execution UUIDs, `receipts/â€¦.json` sources, content or artifact hashes of 12 or more hex
+It recognises bounded forms: execution UUIDs, `receipts/….json` sources, content or artifact hashes of 12 or more hex
 characters, END IDs (`E-C0-1`, `AT001`, `J001`, `AJ001`, `CL001`, `W001`, `A001`) and `step N`. Each one is `valid`,
 `nonexistent`, `wrong_candidate` (it exists but belongs to another candidate, even with byte-identical content) or
 `wrong_artifact`. A judge citing unknown evidence no longer aborts the run (0.3.2 raised, and the run ended as
@@ -370,8 +410,8 @@ merely because the bytes match.
 | Finding on a sibling | Treatment |
 |---|---|
 | A contradiction about a claim or concern, or a trusted check of that claim that failed | Kept unresolved and visible, and caps acceptance at `ACCEPT_PROVISIONALLY`. Never a failure. |
-| â€” whose failed check binds this exact content (`artifact_sha256`) | Applicability `demonstrated`. |
-| â€” otherwise | Applicability `undetermined`. |
+| — whose failed check binds this exact content (`artifact_sha256`) | Applicability `demonstrated`. |
+| — otherwise | Applicability `undetermined`. |
 | The same, but the concern was later resolved on that content by a transition audited `VALID` | `resolved_later`; no cap. |
 | Citation errors (`nonexistent`, `wrong_candidate`), another judge's out-of-scope statements, checks bound to a different artifact, and claim statuses or mappings in that candidate's scope | Listed in `not_transferred` (kind `evidence_integrity`), not applied. |
 
@@ -410,11 +450,11 @@ When a strict run ends, END still returns its selected best candidate. Selection
 **Not applied:**
 - Transitions on different content.
 - Invalid or unaudited transitions. Unaudited ones add an uncertainty.
-- Judge feedback and audit failures of other candidates. These are candidate-scoped: audit failures are only listed, and judge feedback on identical content is reported as "Applicability undeterminedâ€¦", which caps acceptance at provisional.
+- Judge feedback and audit failures of other candidates. These are candidate-scoped: audit failures are only listed, and judge feedback on identical content is reported as "Applicability undetermined…", which caps acceptance at provisional.
 
 **Effects:**
 - A later unresolved high or critical concern makes the final `quality_gate` `REVISE`.
-- An applicable accepted risk caps it at `ACCEPT_PROVISIONALLY` ("Accepted risks remain unverifiedâ€¦").
+- An applicable accepted risk caps it at `ACCEPT_PROVISIONALLY` ("Accepted risks remain unverified…").
 
 **Field meanings:**
 - `best_candidate_id` / `final_candidate_id` is the returned answer.
@@ -436,7 +476,7 @@ When a strict run ends, END still returns its selected best candidate. Selection
   - both independent and adversarial judgments of the same candidate are `PASS` / `ACCEPT`, with no fatal or major issues.
 
   Otherwise the audit is `INVALID` and lists its `criteria_gaps`. Corroborating judgment IDs are kept in the audit.
-- **An accepted risk never counts as verification.** The gate adds "Accepted risks remain unverified: â€¦", so the best outcome is `ACCEPT_PROVISIONALLY`.
+- **An accepted risk never counts as verification.** The gate adds "Accepted risks remain unverified: …", so the best outcome is `ACCEPT_PROVISIONALLY`.
 - Claiming `resolved` without a revision or evidence remains `INVALID`, exactly as before.
 
 For backward compatibility, unconfigured runs keep the v0.2 path, schema 2.0 and
@@ -584,7 +624,7 @@ signals. Optional LLM classification uses a separate structured call. Explicit
 | DEEP | 2 | 4 | 6 |
 | CRITICAL | 3 | 5 | 8 |
 
-A cycle is one critique â†’ plan â†’ revision â†’ verification. C0 is generated and
+A cycle is one critique → plan → revision → verification. C0 is generated and
 verified before cycle 1. FAST uses one candidate and verification without recursion.
 An explicit `max_cycles` replaces the cap and clamps the minimum and target to it;
 zero permits only C0. FAST remains zero-cycle even with a larger cap. The target
@@ -664,7 +704,7 @@ followups. The taxonomy and priors live in `operators/metadata.py`.
 `UtilitySelectionPolicy` uses:
 
 ```text
-utility = relevance Ã— information_gain Ã— issue_value Ã— novelty Ã— task_importance
+utility = relevance × information_gain × issue_value × novelty × task_importance
           - repetition_penalty - cost_penalty + meta_adjustment
 ```
 
@@ -787,7 +827,7 @@ change its effective result.
 forbidden terms. Its score means **rule compliance**, not semantic correctness.
 
 After minimum scrutiny, quality termination requires a passing result, no remaining
-verifier issues, no open high/critical weakness, and score â‰¥0.90 (â‰¥0.95 for CRITICAL).
+verifier issues, no open high/critical weakness, and score ≥0.90 (≥0.95 for CRITICAL).
 Noncritical work can also stop with `VERIFIER_PASSED` below the quality threshold.
 Scores that improve by at most 0.01 for two consecutive revisions trigger
 `NO_MATERIAL_IMPROVEMENT`; CRITICAL requires three. Repeated nonempty findings with
@@ -893,6 +933,12 @@ records. Structured requests carry a JSON schema, explicit stage purpose, prompt
 and context. Adapters must send that context to the model and honor the schema.
 Do not silently discard `request.context`. Return a JSON object or a JSON string;
 malformed output is recorded and fails the run without hidden retries.
+
+`OpenAICompatibleProvider` (in `end_engine/models/openai_compat.py`) is a ready-made,
+stdlib-only adapter for OpenAI-compatible Chat Completions servers such as Ollama,
+LM Studio, llama.cpp and vLLM. It sends `request.context` and the schema, asks for JSON
+mode on structured calls, reports `finish_reason`, and never retries: invalid JSON is
+left to the Engine's recorded protocol repair. Read it as a reference for your own adapter.
 
 Pass the adapter using `EndEngine(provider=adapter)`. No provider-specific SDK is
 required by the core. API credentials and transport timeouts belong in the adapter.

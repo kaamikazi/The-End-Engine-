@@ -80,9 +80,10 @@ class JevDecisionProvider(DecisionProvider):
             validate_result(result, request)
             return result
         except Exception as exc:
-            def is_sdk(name):
+            def is_sdk(name, error=exc):
+                # Bind the exception explicitly: Python deletes an ``except ... as`` name when the block ends.
                 cls = getattr(sdk, name, None)
-                return isinstance(cls, type) and isinstance(exc, cls)
+                return isinstance(cls, type) and isinstance(error, cls)
             status = getattr(exc, "status", None)
             if isinstance(exc, TimeoutError) or is_sdk("TypeSafeAPITimeoutError"):
                 state = DecisionStatus.TIMEOUT

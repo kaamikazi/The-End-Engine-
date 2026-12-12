@@ -1,4 +1,4 @@
-from dataclasses import FrozenInstanceError, replace
+from dataclasses import replace
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,7 +7,6 @@ import unittest
 from end_engine import EndEngine, EngineConfig, MockProvider
 from end_engine.cognition.branches import BranchController, SynthesisPlanner, CognitiveBranch
 from end_engine.cognition.deduplication import TokenFindingDeduplicator
-from end_engine.cognition.knowledge import KnowledgeRegister
 from end_engine.cognition.policy import UtilitySelectionPolicy
 from end_engine.cognition.questions import QuestionGenerator
 from end_engine.cognition.session import CognitiveSession, MetaController

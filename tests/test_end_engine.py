@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from end_engine import EndEngine, EngineConfig, MockProvider, ModelResponse
-from end_engine.core.state import StopReason, VerificationResult, WeaknessStatus
+from end_engine.core.state import StopReason, VerificationResult
 from end_engine.demo import TASK
 from end_engine.experience import JsonLedger
 from end_engine.verification import BasicRuleVerifier

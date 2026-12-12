@@ -6,20 +6,19 @@ import unittest
 
 from end_engine import EndEngine, EngineConfig, MockProvider, ModelResponse
 from end_engine.cognition.state import Claim, EvidenceStatus
-from end_engine.core.state import Candidate, VerificationResult, Weakness, now, to_data
+from end_engine.core.state import Candidate, VerificationResult, now, to_data
 from end_engine.core.weaknesses import WeaknessRegistry
 from end_engine.experience import JsonLedger
 from end_engine.experience.serializer import dumps, loads
-from end_engine.models.base import ModelRequest
 from end_engine.models.deployment_mock import (DEPLOYMENT_TASK, CANDIDATES, DeploymentMockProvider,
                                               DeploymentJudgeProvider, deployment_tool_verifier, rollback_model)
 from end_engine.quality.audits import ClaimValidator, ResolutionAuditor, TrajectoryJudge, VerifierGamingDetector
 from end_engine.quality.comparison import RevisionComparator
 from end_engine.quality.gate import QualityGate
-from end_engine.quality.judges import CandidateJudge, AdversarialJudge, AdversarialTestGenerator, detect_disagreement
+from end_engine.quality.judges import CandidateJudge, AdversarialTestGenerator, detect_disagreement
 from end_engine.quality.mock import MockJudgeProvider, judgment_fixture
-from end_engine.quality.providers import _JudgeBridge, ModelJudgeProvider
-from end_engine.quality.state import (AdversarialTest, ClaimValidationResult, DimensionJudgment, EvidenceArtifact,
+from end_engine.quality.providers import _JudgeBridge
+from end_engine.quality.state import (AdversarialTest, DimensionJudgment, EvidenceArtifact,
     GateDecision, JudgeIssue, Judgment, Verdict)
 from end_engine.verification import CallableToolVerifier, ToolCheck
 

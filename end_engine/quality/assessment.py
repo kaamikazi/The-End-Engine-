@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 from types import SimpleNamespace
 import re
 from ..core.output_format import candidate_answer, final_answer_region, format_violations, task_requirements
-from ..core.task_contract import TaskContract, assertion_kind
+from ..core.task_contract import TaskContract
 from ..core.state import to_data
 from .state import Provenance, JudgeIssue
 from .revision_integrity import evidence_violations

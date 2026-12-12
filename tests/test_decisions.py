@@ -1,9 +1,6 @@
 from dataclasses import replace
-import importlib
 import json
-import math
 import os
-from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -11,17 +8,15 @@ from unittest.mock import patch
 
 from end_engine import EndEngine, EngineConfig, MockProvider, ModelResponse
 from end_engine.cognition.policy import UtilitySelectionPolicy
-from end_engine.cognition.state import Claim, CognitiveState, EvidenceStatus, CoverageLevel
-from end_engine.core.state import Weakness, VerificationResult
+from end_engine.cognition.state import Claim, CognitiveState, CoverageLevel
+from end_engine.core.state import Weakness
 from end_engine.decisions import (DecisionConfig, DecisionRequest, DecisionResult, DecisionStatus,
     ChoiceDecision, BinaryDecision, ScoreDecision, ScriptedDecisionProvider, ReplayDecisionProvider)
 from end_engine.decisions.context import DecisionContextBuilder
 from end_engine.decisions.jev import JevDecisionProvider
-from end_engine.decisions.providers import DecisionProvider
 from end_engine.decisions.routing import DecisionRoutingSession, RoutingConstraints
-from end_engine.decisions.types import DecisionProvenance, result_from_data, validate_result
+from end_engine.decisions.types import DecisionProvenance, result_from_data
 from end_engine.experience import Trajectory, JsonLedger
-from end_engine.models.budget import RunBudgetExceeded, RunCallBudget
 from end_engine.operators import default_operators
 from end_engine.quality.mock import MockJudgeProvider
 from end_engine.verification import BasicRuleVerifier

@@ -4,7 +4,7 @@ import json
 from tempfile import TemporaryDirectory
 import unittest
 
-from end_engine import EndEngine, EngineConfig, TaskContract
+from end_engine import EndEngine, EngineConfig
 from end_engine.core.state import Candidate, Change, RevisionPlan, VerificationResult, WeaknessStatus
 from end_engine.core.output_format import extract_answer_region, candidate_answer, check_candidate
 from end_engine.core.task_contract import assertion_kind
@@ -22,7 +22,6 @@ from end_engine.cognition.state import Claim
 from end_engine.cognition.session import CognitiveSession
 from end_engine.core.task_analyzer import TaskAnalyzer
 from end_engine.models import MockProvider, ModelResponse
-from end_engine.quality.mock import MockJudgeProvider
 
 
 def candidate(text, identity='C0', parent=None):

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from end_engine import EndEngine, EngineConfig, MockProvider, ModelResponse
-from end_engine.core.state import Candidate, VerificationResult, now, to_data
+from end_engine.core.state import Candidate, VerificationResult, now
 from end_engine.quality.audits import ResolutionAuditor
 from end_engine.quality.gate import QualityGate
 from end_engine.quality.mock import MockJudgeProvider, judgment_fixture

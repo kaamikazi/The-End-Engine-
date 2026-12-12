@@ -1,11 +1,11 @@
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from time import perf_counter
 
 from ..cognition.policy import UtilitySelectionPolicy
 from ..core.state import now, to_data
 from ..models.budget import RunBudgetExceeded
-from .context import DecisionContextBuilder, redact
-from .types import ChoiceDecision, DecisionRequest, DecisionResult, DecisionProvenance, DecisionStatus, validate_result
+from .context import DecisionContextBuilder
+from .types import DecisionRequest, DecisionResult, DecisionProvenance, DecisionStatus, validate_result
 
 
 @dataclass(frozen=True)
