@@ -2,9 +2,8 @@ from collections import Counter
 from dataclasses import replace
 
 from .knowledge import KnowledgeRegister
-from .state import (AssumptionStatus, CognitiveState, CoverageLevel, EvidenceStatus,
+from .state import (CognitiveState, CoverageLevel, EvidenceStatus,
                     InformationGain, OperatorOutcome, OutcomeStats)
-from ..core.state import to_data
 
 
 class CognitiveSession:

@@ -49,7 +49,9 @@ def main():
     (directory/"cognitive_trace.txt").write_text(format_trace(record), encoding="utf-8")
     serialized = dumps(record, pretty=True)
     (directory/"demo_trajectory.json").write_text(serialized+"\n", encoding="utf-8")
-    assert loads(serialized) == loads(Path(result.trajectory_path).read_text(encoding="utf-8"))
+    if loads(serialized) != loads(Path(result.trajectory_path).read_text(encoding="utf-8")):
+        # An explicit check, not ``assert``: it must still run under ``python -O``.
+        raise SystemExit("Saved JSONL trajectory does not match the in-memory record")
     print(trace)
     print("\nCOMPLETE TRAJECTORY JSON\n"+serialized)
     return 0 if result.best_candidate_id == "C3" and result.latest_candidate_id == "C4" and result.quality_gate == "ACCEPT_VERIFIED" else 1

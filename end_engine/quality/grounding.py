@@ -21,7 +21,7 @@ from dataclasses import dataclass, replace
 import re
 
 from .state import Provenance
-from ..core.task_contract import TaskContract, assertion_kind
+from ..core.task_contract import assertion_kind
 from .integrity import content_sha256
 
 DECISIVE = ("GROUNDED", "UNQUOTED", "TASK_CONSTRAINT", "SEMANTIC_SUPPORTED")

@@ -6,7 +6,6 @@ from ..core.state import to_data, Weakness, WeaknessStatus, WeaknessUpdate
 from .audits import ClaimValidator, ResolutionAuditor, TrajectoryJudge, VerifierGamingDetector
 from .comparison import RevisionComparator
 from .gate import QualityGate
-from .grounding import ground_judgment
 from .epistemic import epistemic_integrity
 from ..core.task_contract import TaskContract
 from ..core.output_format import candidate_answer
@@ -118,7 +117,7 @@ class QualitySession:
                                 contract_data.get('mandatory_revision', False), tuple(contract_data.get('reference_ids', ())))
         dimensions = tuple(dict.fromkeys((*cognitive.analysis.dimensions, "constraint_adherence")))
         judgments = []
-        executed = {e.artifact_id for e in evidence if e.evidence_type == "EXECUTED_EVIDENCE"}
+        {e.artifact_id for e in evidence if e.evidence_type == "EXECUTED_EVIDENCE"}
 
         def grounded(judgment):
             policy.record(judgment.judge_id, 'MODEL_JUDGMENT', 'judgment_summary', candidate.candidate_id,
