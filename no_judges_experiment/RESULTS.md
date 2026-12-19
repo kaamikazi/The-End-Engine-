@@ -130,7 +130,7 @@ Sampling on the L4 is not reproducible from the seed alone. This adds noise that
 
 - **Keep `model_assessment=True` as the default.** The preregistered criterion failed, and selecting the best draft is
   a measured benefit.
-- **Test the pairwise comparisons offline before any live run.** This run's NATIVE trajectories record 62 pairwise
+- **Done 2026-12-19; see the addendum below.** Test the pairwise comparisons offline before any live run. This run's NATIVE trajectories record 62 pairwise
   comparisons in 17 runs, each with per-draft scores. The 9 runs behind `gate_classifier_analysis_v1`, and the
   2026-12-04 and 2026-12-05 archives on `D:\`, probably record them too, but that is not checked yet. Measure how often
   each comparison prefers the draft the evaluator scored higher.
@@ -147,3 +147,24 @@ Sampling on the L4 is not reproducible from the seed alone. This adds noise that
   The autoresearch keep threshold has to be measured, not assumed from seed pairing.
 - **Still true against the baseline.** Both END arms beat DIRECT_CONTINUE with no losses: NATIVE 9–0, p = 0.004;
   NO_JUDGES 6–0, p = 0.031. This is development tier, so it is a reason for a confirmation run, not a claim.
+
+## Addendum (2026-12-19): the pairwise comparisons do not explain the selection gap
+
+The offline check is `pairwise_selection_analysis_v1/REPORT.md`, in the main checkout and uncommitted. It covers 13
+archives: 324 trajectories and 634 comparisons.
+
+- **Raw accuracy is at chance.** `preferred` names the higher-scoring draft in 0.50 of 184 pairs [0.41, 0.60]. On
+  BG tasks it is 0.45, below the trivial "newer is better" rule at 0.69.
+- **The deterministic defect rules carry selection.** Replaying `session.py`'s selection rule reproduces the recorded
+  best draft in 320 of 324 trajectories. The deterministic rules made 103 correct decisions and 1 wrong one. The
+  pairwise tie-break made 27 correct and 7 wrong, worth +1.9 points over "keep the older draft" across 324 runs.
+- **In this run, the comparisons were decisive once.** NATIVE's 14 correct decisions came from 12 deterministic rules,
+  1 gate-rank change and 1 comparison. NO_JUDGES's 3 wrong decisions were equal-rank steps where it has **no
+  tie-break** and keeps the older draft.
+
+The "candidate mechanism" above is therefore withdrawn. The selection gap comes from NO_JUDGES lacking a tie-break,
+not from judge accuracy.
+
+The decision does not change: criterion 1 failed, so `model_assessment` stays on. The judges' measured value is
+small everywhere it has been looked for. A no-judges confirmation with seeds keyed by call purpose and cycle, on other
+tasks, would settle the default.
