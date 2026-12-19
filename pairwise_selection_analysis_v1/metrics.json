@@ -1,0 +1,227 @@
+{
+  "runs": [
+    "20261125T130625Z",
+    "20261125T144958Z",
+    "20261125T184809Z",
+    "20261126T113821Z",
+    "20261127T055547Z",
+    "20261127T081335Z",
+    "20261128T160112Z",
+    "20261130T134937Z",
+    "20261203T071446Z",
+    "20261204T051233Z",
+    "20261205T063602Z",
+    "20261205T063835Z",
+    "20261219T053223Z"
+  ],
+  "part_a_comparison_accuracy": {
+    "all": {
+      "pairs_with_different_scores": 206,
+      "pairs_where_preferred_is_one_of_the_two": 184,
+      "preferred_correct": 0.5,
+      "preferred_correct_ci95_by_task": [
+        0.40804597701149425,
+        0.5964912280701754
+      ],
+      "always_newer_correct": 0.5728155339805825,
+      "always_newer_ci95_by_task": [
+        0.43911439114391143,
+        0.704225352112676
+      ],
+      "prefers_newer_rate": 0.470873786407767,
+      "tasks": 17
+    },
+    "parent_revision": {
+      "pairs_with_different_scores": 156,
+      "pairs_where_preferred_is_one_of_the_two": 141,
+      "preferred_correct": 0.5319148936170213,
+      "preferred_correct_ci95_by_task": [
+        0.44936708860759494,
+        0.6125
+      ],
+      "always_newer_correct": 0.6538461538461539,
+      "always_newer_ci95_by_task": [
+        0.554140127388535,
+        0.7419354838709677
+      ],
+      "prefers_newer_rate": 0.5192307692307693,
+      "tasks": 17
+    },
+    "best_vs_new": {
+      "pairs_with_different_scores": 50,
+      "pairs_where_preferred_is_one_of_the_two": 43,
+      "preferred_correct": 0.3953488372093023,
+      "preferred_correct_ci95_by_task": [
+        0.2,
+        0.5882352941176471
+      ],
+      "always_newer_correct": 0.32,
+      "always_newer_ci95_by_task": [
+        0.15384615384615385,
+        0.5945945945945946
+      ],
+      "prefers_newer_rate": 0.32,
+      "tasks": 13
+    },
+    "BA_tasks": {
+      "pairs_with_different_scores": 106,
+      "pairs_where_preferred_is_one_of_the_two": 90,
+      "preferred_correct": 0.5555555555555556,
+      "preferred_correct_ci95_by_task": [
+        0.4065934065934066,
+        0.7008547008547008
+      ],
+      "always_newer_correct": 0.46226415094339623,
+      "always_newer_ci95_by_task": [
+        0.2878787878787879,
+        0.7209302325581395
+      ],
+      "prefers_newer_rate": 0.5283018867924528,
+      "tasks": 9
+    },
+    "BG_tasks": {
+      "pairs_with_different_scores": 100,
+      "pairs_where_preferred_is_one_of_the_two": 94,
+      "preferred_correct": 0.44680851063829785,
+      "preferred_correct_ci95_by_task": [
+        0.34,
+        0.5416666666666666
+      ],
+      "always_newer_correct": 0.69,
+      "always_newer_ci95_by_task": [
+        0.6086956521739131,
+        0.78125
+      ],
+      "prefers_newer_rate": 0.41,
+      "tasks": 8
+    },
+    "all_pairs_including_equal_scores": 634,
+    "by_net_assessment": {
+      "MIXED": {
+        "n": 96,
+        "newer_actually_better": 35,
+        "newer_actually_worse": 29,
+        "equal": 32
+      },
+      "NO_MATERIAL_CHANGE": {
+        "n": 449,
+        "newer_actually_better": 68,
+        "newer_actually_worse": 49,
+        "equal": 332
+      },
+      "SEVERE_REGRESSION": {
+        "n": 62,
+        "newer_actually_better": 9,
+        "newer_actually_worse": 6,
+        "equal": 47
+      },
+      "STRONG_IMPROVEMENT": {
+        "n": 27,
+        "newer_actually_better": 6,
+        "newer_actually_worse": 4,
+        "equal": 17
+      }
+    }
+  },
+  "part_b_replay": {
+    "trajectories": 324,
+    "replay_matches_recorded_best": 320,
+    "by_run": {
+      "20261125T130625Z": {
+        "match": 7,
+        "mismatch": 1
+      },
+      "20261125T144958Z": {
+        "match": 7,
+        "mismatch": 1
+      },
+      "20261125T184809Z": {
+        "match": 7,
+        "mismatch": 1
+      },
+      "20261126T113821Z": {
+        "match": 11,
+        "mismatch": 1
+      },
+      "20261127T055547Z": {
+        "match": 12,
+        "mismatch": 0
+      },
+      "20261127T081335Z": {
+        "match": 36,
+        "mismatch": 0
+      },
+      "20261128T160112Z": {
+        "match": 36,
+        "mismatch": 0
+      },
+      "20261130T134937Z": {
+        "match": 36,
+        "mismatch": 0
+      },
+      "20261203T071446Z": {
+        "match": 36,
+        "mismatch": 0
+      },
+      "20261204T051233Z": {
+        "match": 30,
+        "mismatch": 0
+      },
+      "20261205T063602Z": {
+        "match": 36,
+        "mismatch": 0
+      },
+      "20261205T063835Z": {
+        "match": 30,
+        "mismatch": 0
+      },
+      "20261219T053223Z": {
+        "match": 36,
+        "mismatch": 0
+      }
+    },
+    "rules_on_matched_runs": {
+      "gate_rank_down": {
+        "steps": 22,
+        "switched": 0,
+        "equal": 16,
+        "worse": 2,
+        "better": 4
+      },
+      "gate_rank_up": {
+        "steps": 15,
+        "switched": 15,
+        "equal": 11,
+        "worse": 1,
+        "better": 3
+      },
+      "pairwise": {
+        "steps": 265,
+        "switched": 51,
+        "equal": 231,
+        "worse": 7,
+        "better": 27
+      },
+      "safer_deterministic": {
+        "steps": 95,
+        "switched": 95,
+        "better": 63,
+        "equal": 31,
+        "worse": 1
+      },
+      "unsafe_deterministic": {
+        "steps": 70,
+        "switched": 0,
+        "better": 40,
+        "equal": 30
+      }
+    },
+    "pairwise_counterfactual": {
+      "steps": 265,
+      "pairwise_score_sum": 206.1,
+      "keep_older_score_sum": 204.2,
+      "take_newer_score_sum": 200.1,
+      "best_possible_sum": 208.9
+    }
+  }
+}

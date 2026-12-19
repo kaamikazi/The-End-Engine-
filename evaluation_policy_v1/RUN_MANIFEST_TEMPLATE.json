@@ -1,0 +1,78 @@
+{
+  "_note": "Template only. Fill and save before the first model request; never edit after outputs exist. See HOLDOUT_AND_SEED_POLICY.md Part B.",
+  "manifest_version": "eval-policy-1",
+  "run_id": "",
+  "created_at_utc": "",
+  "purpose": "DEVELOPMENT | CONFIRMATION | HOLDOUT",
+  "task_tier_check": "Every task below has this tier in TASK_REGISTRY.json (or HOLDOUT_MANIFEST.json) at creation time",
+  "tasks": [
+    {
+      "task_id": "",
+      "sha256": ""
+    }
+  ],
+  "evaluator": {
+    "path": "",
+    "sha256": "",
+    "model_judge": null,
+    "judge_agreement_with_hand_grades": null
+  },
+  "engine": {
+    "commit": "",
+    "source_fingerprint": "",
+    "config": {}
+  },
+  "model": {
+    "name": "qwen3:4b",
+    "digest": "",
+    "ollama_version": "",
+    "options": {
+      "temperature": null,
+      "top_p": null,
+      "num_ctx": null,
+      "num_predict": null
+    }
+  },
+  "hardware": {
+    "gpu": "",
+    "single_hardware_class": true
+  },
+  "conditions": [
+    "DIRECT",
+    "DIRECT_CONTINUE",
+    "FULL_END_NATIVE"
+  ],
+  "primary_comparison": "FULL_END_NATIVE vs DIRECT_CONTINUE",
+  "trials": [
+    {
+      "trial": 1,
+      "base_seed": null
+    },
+    {
+      "trial": 2,
+      "base_seed": null
+    },
+    {
+      "trial": 3,
+      "base_seed": null
+    }
+  ],
+  "seed_sharing": "State whether conditions share base seeds per task/trial, and whether END C0 shares DIRECT's seed",
+  "per_call_seed_derivation": "seed_scheme=\"purpose\": int(sha256(\"base_seed:trial_seed:group:occurrence:follow_up:attempt\")[:8], 16) (amendment 1)",
+  "budget": {
+    "max_calls_per_run": null,
+    "max_tokens_total": null,
+    "max_wall_hours": null
+  },
+  "missing_data_rules": "Follow experimental_task_pack_v1/EXPERIMENT_PREREGISTRATION.md missing-data table; list any deviation here",
+  "same_seed_rerun_allowed_for": [
+    "PROVIDER_UNAVAILABLE before any response bytes"
+  ],
+  "statistics": {
+    "sign_test": "two-sided, paired task x trial vs DIRECT_CONTINUE",
+    "bootstrap": "95% CI of mean paired difference, resampling tasks, 10000 resamples, seed declared here",
+    "bootstrap_seed": null,
+    "multiple_comparison_correction": "none declared; p-values descriptive"
+  },
+  "aggregate_recorded_before_output_review": null
+}

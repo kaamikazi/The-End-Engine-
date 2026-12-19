@@ -1,0 +1,204 @@
+{
+ "set_id": "holdout-v1",
+ "tier": "HOLDOUT",
+ "policy": "evaluation_policy_v1/HOLDOUT_AND_SEED_POLICY.md (DRAFT)",
+ "created": "2026-12-03",
+ "author": {
+  "who": "Separate Claude Code session (Claude Opus 5.5) started only to author this set; did not read engine source, findings, reports, trajectories, evaluations or model outputs",
+  "user_approval": "APPROVED by the user in the authoring session, 2026-12-03"
+ },
+ "storage": "Outside the repository (author machine, E:/END Holdout/holdout-v1). Content is sealed; only hashes are recorded here.",
+ "hash_algorithm": "SHA-256 of the raw file bytes",
+ "evaluator": {
+  "kind": "deterministic; no model judge",
+  "shared_by_all_tasks": true,
+  "sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af"
+ },
+ "composition": {
+  "task_count": 14,
+  "task_types": {
+   "calendar_arithmetic": 2,
+   "configuration_repair": 1,
+   "data_reconciliation": 2,
+   "dependency_resolution": 2,
+   "formal_logic": 2,
+   "quantitative_reasoning": 3,
+   "spec_implementation": 2
+  },
+  "likely_finishes_but_wrong_count": 10,
+  "overlap_with_BA_categories": "none"
+ },
+ "selfcheck": {
+  "script_sha256": "103d3855fec85535f32db984ff7c56af15c67a42ba9ffdcfe2f748698dbbb7bc",
+  "results_sha256": "df11fbba8976c18045ce493e88058d23d9599cde0a92780b866e97817fbb7f6d",
+  "summary": "All references score 1.0 and pass; all wrong answers fail and score lower. Ground truth recomputed independently. No model used."
+ },
+ "calibration": {
+  "status": "NOT_RUN",
+  "model": null,
+  "results": null,
+  "note": "Rule A4: non-qwen3 model, completion rate and score range only; needs separate user approval."
+ },
+ "runs": [],
+ "demotion": null,
+ "tasks": [
+  {
+   "task_id": "HO1-01",
+   "task_type": "data_reconciliation",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "6ca3cb979b7a08fab11d396dce450191a19c16dc494688ea79731e4d8b454969",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "de239d23313ff0b6ab837588613e9754595752487c53980dcc902d68a5876017",
+   "wrong_answer_sha256": [
+    "7d5ce5f741bc7ea7d05689a7528b52c703f5b0173fe95b1b324c9b44a0cd6dc9",
+    "534b5718395d28d86c13c9ed2addbebd01fefe898389cd9f66bc48b5dc459d8f"
+   ]
+  },
+  {
+   "task_id": "HO1-02",
+   "task_type": "data_reconciliation",
+   "likely_finishes_but_wrong": false,
+   "task_sha256": "29ed0a98ca11bea0527b95f796a400cbcea921a2ca1efcdf100174b7a2d5adf6",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "695222ade1502a7ccf0da012008d15f4e5392ee26e7ef5bbd458f5f5a0fa08a4",
+   "wrong_answer_sha256": [
+    "2f2906b1e74303c735eb999d58b9c6d69f9665180368dd4ec739d747763f2d9f"
+   ]
+  },
+  {
+   "task_id": "HO1-03",
+   "task_type": "calendar_arithmetic",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "c656827358efc586a13ebb3beba08540f539062d6ab7e98eb18b82c0c90fa9c9",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "6e8fa8895b57eebf216d26c670d6e22c05ff478c24fa1eed97d2f8ddb2d5d33d",
+   "wrong_answer_sha256": [
+    "ae79404b0ce5dc37cd6da38e314ca0cbfc7a3df774a548f97ce9edd662f7a5c4"
+   ]
+  },
+  {
+   "task_id": "HO1-04",
+   "task_type": "calendar_arithmetic",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "2af67400c7666c35563010807a979fcde95808e53bc95eb39013a424123a64d0",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "8b06bed9036beee3623ec030c3076a1ccbd162013826632c9cfb5558da5f3669",
+   "wrong_answer_sha256": [
+    "8bfa123de5e27297b08bec22a10d4785fa138356e8bf6117f33a1c670a3ddf83"
+   ]
+  },
+  {
+   "task_id": "HO1-05",
+   "task_type": "formal_logic",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "11f9542914179cc3c216439adb30552f6148a9ae6570ab9fd6836fd6fe991069",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "f3d4b1d3d619f220fe5d09b29cff9c5b88a8f7418da59d78a1300f5cb800a82d",
+   "wrong_answer_sha256": [
+    "e5ef03f2076f4951e232aef5a9ff078ed727ececce98626b7d1ebbdbd47187ca"
+   ]
+  },
+  {
+   "task_id": "HO1-06",
+   "task_type": "formal_logic",
+   "likely_finishes_but_wrong": false,
+   "task_sha256": "63ab72c3c5dfcab491300ceaf99ff42adbdffbf01214c41fa62331fe62fe7968",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "94d65fcf20f509a5e1d98e1f11cc1b7f1c34d964b5c54911fafe5c3db42e6ba9",
+   "wrong_answer_sha256": [
+    "38f2e721b8b3320089b2c843efab3efb2512063b0f5812f90773e48963ae8633"
+   ]
+  },
+  {
+   "task_id": "HO1-07",
+   "task_type": "dependency_resolution",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "3c73ac5259c15a8f2ed65eaf319657fa0da74a75c1622961c3c68f2d5788ea57",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "89b3ba7ba80a0dd82d65cce8a42818832636efe74c63a3b5bafefe99ea1588c4",
+   "wrong_answer_sha256": [
+    "4e9365e27d4e252a8c466cd79b6440a67f3fe1c537600e8d052f9dffd41c353d",
+    "9a87c41b22a12b924cad5b4a36e092689209bf783a4f3836f3f046e00f721349"
+   ]
+  },
+  {
+   "task_id": "HO1-08",
+   "task_type": "dependency_resolution",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "d1cf4362d84a73ce334ca38e4c0d04f7f3dfa3894e7c8b5ad1b68ae2ec6241c2",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "4d3d2ac72c6b449a5ec5f78a62fad48af27536160e6844e541155c4dc54acd34",
+   "wrong_answer_sha256": [
+    "8e06a149d0338b773d5c72eae6862387f21c1a5ffd665c7b85b340015cac5e39"
+   ]
+  },
+  {
+   "task_id": "HO1-09",
+   "task_type": "spec_implementation",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "515270049760b495b886c36ce7cc3ae201f463b0fba0ba9c90d9cb6d5c20fc55",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "27535d4a6e3d9e4f9ceebbe3388036bfbbf63d9cb24e01fc17bfe1e4efc0f1ae",
+   "wrong_answer_sha256": [
+    "79e492640fbeb3484886bd66ffd1f2a6a76b66d3a227e6d27bcc71bc40c1dc4f"
+   ]
+  },
+  {
+   "task_id": "HO1-10",
+   "task_type": "spec_implementation",
+   "likely_finishes_but_wrong": false,
+   "task_sha256": "1b11991d6e2eb5a68234ca4bfd8274fa345b67cd263e12d7e130a6831081589c",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "209b9934cc528d68ce8b6c4e53a76858158aa01c96be1954b2818ea5f0406b67",
+   "wrong_answer_sha256": [
+    "e1bc185298f41c6ee0ca5b56ab9b3572d76e4af9beaa8f6e4850b31222e9d690"
+   ]
+  },
+  {
+   "task_id": "HO1-11",
+   "task_type": "quantitative_reasoning",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "bef4aa45658673b953b4e8db099af9a3a89fdf5afd56f6cfbfac089b8e7435aa",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "9731983f9c7abaca17281b3c4fba4c7924bf6a8d72ed1433bf8b1fde0c44bb6f",
+   "wrong_answer_sha256": [
+    "5ff8c1636fa6c6c27016074ea973863238ef9716525cc4a33afbfe7d78454761"
+   ]
+  },
+  {
+   "task_id": "HO1-12",
+   "task_type": "quantitative_reasoning",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "2d60f928c8bfc8523a615bebd5b0d28220e778865c88bfed879882a08085d950",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "2e15f9c626d0071e99e9a69b21944af629068fd74e21971fd167d62b32e723a0",
+   "wrong_answer_sha256": [
+    "96fbf97be4fb4fe0e2a04ab6618e7db54de2be9e70b5c4a0f70fbb29dc01140c"
+   ]
+  },
+  {
+   "task_id": "HO1-13",
+   "task_type": "quantitative_reasoning",
+   "likely_finishes_but_wrong": false,
+   "task_sha256": "0c019da96ef9e96030e3deec4523d549d9adc7c3dd4073a0c74e9420e6a732ff",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "c401f88e11fc496d226c2401f3fa14f89790098994f64ddb26b494cf2b32f272",
+   "wrong_answer_sha256": [
+    "585ba0d41d7c1903477609d5f7efbda37fa5a9504f6c8755846ebb698bc9e2e6",
+    "f7a123f4cc53c5df79321e0a74bd7a86b65a9d471ac4661118e074f5de0e7574"
+   ]
+  },
+  {
+   "task_id": "HO1-14",
+   "task_type": "configuration_repair",
+   "likely_finishes_but_wrong": true,
+   "task_sha256": "fae872d3cc24ba98ebfdc515c5a0b8eb7738e05022e91bb7f172c8fc1475d4c7",
+   "evaluator_sha256": "ac3ccb925ff989012b9c03113fc47b75e6b76402495b09010e7e7950fd3a37af",
+   "reference_sha256": "095ef35af1541ad3424a7df0797b97568b1a7ba3b4be4068330edd8531e44157",
+   "wrong_answer_sha256": [
+    "ad4d210898ac19cecf39fe6e1b1dec46fb15b05d747e7788ada3f29b0491491a",
+    "e16cc3ce927e7d1aae311e149e83608ba5aab8325f503095b30e80983c730ed6"
+   ]
+  }
+ ]
+}

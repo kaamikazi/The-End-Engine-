@@ -1,0 +1,435 @@
+{
+  "policy": "evaluation_policy_v1/HOLDOUT_AND_SEED_POLICY.md",
+  "status": "ADOPTED 2026-12-19",
+  "tiers": [
+    "DEVELOPMENT",
+    "CONFIRMATION",
+    "HOLDOUT",
+    "RETIRED"
+  ],
+  "tasks": [
+    {
+      "task_id": "BA-001",
+      "path": "benchmark_alpha/tasks/BA-001.json",
+      "sha256": "778aa162b7e1cd9109a0d4ee5c30372de07c1e0e7ed5a556f05b88a75c447d97",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Used to derive engine fixes: findings 6-14 (graded runs 1-3, trials runs)"
+    },
+    {
+      "task_id": "BA-002",
+      "path": "benchmark_alpha/tasks/BA-002.json",
+      "sha256": "9d6cb82a77b770de82e65eac9573efda48f117b0c72c57db239a01a14d0a729e",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Used to derive engine fixes: findings 6-14, 10 (cut-off revisions)"
+    },
+    {
+      "task_id": "BA-003",
+      "path": "benchmark_alpha/tasks/BA-003.json",
+      "sha256": "55c5b56db3cbb75f88f7be22c98d7df8b1f7571805111ee106e8f8bc2b384708",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-004",
+      "path": "benchmark_alpha/tasks/BA-004.json",
+      "sha256": "eb7dad53927f198f9ef62466f159434d00a663764b8cd6af9de253982367b709",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-005",
+      "path": "benchmark_alpha/tasks/BA-005.json",
+      "sha256": "3e593cbe9dbd89401eed90028a5bb30e4b506815593ed5abbdff77eeb5e91474",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-006",
+      "path": "benchmark_alpha/tasks/BA-006.json",
+      "sha256": "046dcd18169064e199cb9a63f7d6527a98bb215ec494ca728498ddee292db215",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-007",
+      "path": "benchmark_alpha/tasks/BA-007.json",
+      "sha256": "8f2e3c3f2b969b7494766725586d66f9a2bce1aaf879ec81819e95285e4f5468",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-008",
+      "path": "benchmark_alpha/tasks/BA-008.json",
+      "sha256": "a050ea4a29c8e302279a27d9a0939a81cded3ed825276a053a7cc9c024ba3953",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Used to derive engine fixes: findings 6-14, 12, 19"
+    },
+    {
+      "task_id": "BA-009",
+      "path": "benchmark_alpha/tasks/BA-009.json",
+      "sha256": "3f6156dc1ca273bd9cf6d87db413a5abbfe6dffdf005cf2b7ef263a9f4719a9c",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Used to derive engine fixes: findings 6-14, 7 (format)"
+    },
+    {
+      "task_id": "BA-010",
+      "path": "benchmark_alpha/tasks/BA-010.json",
+      "sha256": "872026d63cd0b19df0355d1034b9c997cf66074f3bbc10fa1ceb1b1cf9960603",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-011",
+      "path": "benchmark_alpha/tasks/BA-011.json",
+      "sha256": "b0465e67cb794680a65c21c560a74c9913fcbe33f540ae8d2fd009cb59b73e77",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "BA-012",
+      "path": "benchmark_alpha/tasks/BA-012.json",
+      "sha256": "a5bb717a6cd5d7d34a72d4eabbc4c4de3481250d486f077d20a26896d149082f",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-03",
+      "reason": "Graded in the 12-task Colab runs (2026-11-27 to 2026-11-30); findings 15-19 were derived from behaviour across all 12 tasks"
+    },
+    {
+      "task_id": "EXP-001",
+      "path": "experimental_task_pack_v1/tasks/EXP-001.json",
+      "sha256": "0bdb69571e7fb51e3613e7d6050d01ace7837e1c2b628429dc527ccb69f9f169",
+      "tier": "CONFIRMATION",
+      "since": "2026-12-03",
+      "reason": "Frozen and preregistered, never run. Demote to DEVELOPMENT once its screen runs and its outputs are used for debugging."
+    },
+    {
+      "task_id": "EXP-002",
+      "path": "experimental_task_pack_v1/tasks/EXP-002.json",
+      "sha256": "2118740fd19bb3144d06702e129eb881863c18783efdd801d792b406b5a7f3ff",
+      "tier": "CONFIRMATION",
+      "since": "2026-12-03",
+      "reason": "Frozen and preregistered, never run. Demote to DEVELOPMENT once its screen runs and its outputs are used for debugging."
+    },
+    {
+      "task_id": "BG-001",
+      "path": "benchmark_gamma/tasks/BG-001.json",
+      "sha256": "7f1c81e80a4837dde7d4224d33d6e97ad0add9f6071a5ddb090c94bfe16728f9",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-002",
+      "path": "benchmark_gamma/tasks/BG-002.json",
+      "sha256": "5fea97678f961717e6ea164ccbe6337e8248b3739c3080be1e4b73823785d7d3",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-003",
+      "path": "benchmark_gamma/tasks/BG-003.json",
+      "sha256": "dfaa2cfa6aca857751ae2cb95c4fb4fbe6229e7d8c6024e03533bcefc6f23e52",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-004",
+      "path": "benchmark_gamma/tasks/BG-004.json",
+      "sha256": "55cdb1a92f2fbae2d3dc12ced282a67851959b629dd82f5c8f1db8f85cae25c7",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-005",
+      "path": "benchmark_gamma/tasks/BG-005.json",
+      "sha256": "745f58a634a8395e35070d695aa6e40309e2e3a8505a2c310e7dde7eeb6a181e",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-006",
+      "path": "benchmark_gamma/tasks/BG-006.json",
+      "sha256": "86ba718259fc80f3321506b04a34ee807f8d3583a9fee7813e41a86c5c8de9d6",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-007",
+      "path": "benchmark_gamma/tasks/BG-007.json",
+      "sha256": "8ca4a267029556ef4fb0dc50eeb9a338c6ddf6f6b9545990fc15980a5cfa04b7",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-008",
+      "path": "benchmark_gamma/tasks/BG-008.json",
+      "sha256": "1a5d3ab069c202fba58421381baf0c15a9bd3753cea02b41bd5160b628dc52d5",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-009",
+      "path": "benchmark_gamma/tasks/BG-009.json",
+      "sha256": "70dfd194ec365e2ffd001807eeee8a9722a02cef88718c3eb45b92adf81d1b65",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-010",
+      "path": "benchmark_gamma/tasks/BG-010.json",
+      "sha256": "609ef48fad14e822b168bd2466e42ed373ee2fcd3a0c8c8b2c83849586b4fe14",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-011",
+      "path": "benchmark_gamma/tasks/BG-011.json",
+      "sha256": "b61901e4c01b276092bd9faffec952efcc5db2db89302a835f158cb4302b944d",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-012",
+      "path": "benchmark_gamma/tasks/BG-012.json",
+      "sha256": "733db0bcfa0fcea29b13c96b79bbff48d8beed67eca2dc775ab769214b6e384e",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-013",
+      "path": "benchmark_gamma/tasks/BG-013.json",
+      "sha256": "2bd4dbb575eb06c9e6ade68937746dbc6630d242daf71b6cec0b4f4c487f5c7f",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-014",
+      "path": "benchmark_gamma/tasks/BG-014.json",
+      "sha256": "8d491a986b79ade58f287cc9ded7802d5f39f4d5a5b594a354b8577819dbb39a",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-015",
+      "path": "benchmark_gamma/tasks/BG-015.json",
+      "sha256": "795fb4eca53eeb1af8b6d659fc2f49b5a045c038ef1244886d46fa7a5f6123a5",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-016",
+      "path": "benchmark_gamma/tasks/BG-016.json",
+      "sha256": "ba6464b84ecc9a2d101bae4ac01acb98d35b7701a482264f6e73ef05563cf58c",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-017",
+      "path": "benchmark_gamma/tasks/BG-017.json",
+      "sha256": "a97490b3991354304f5549df2ae5f1fee090099cd42f0996e6d0325343db8cf3",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 1: DIRECT calibration outputs were read and used to choose the Colab selection (benchmark_gamma/calibration). Not run with END."
+    },
+    {
+      "task_id": "BG-018",
+      "path": "benchmark_gamma/tasks/BG-018.json",
+      "sha256": "d8f4e18fc73a81b380d9629a8962c17caa6b04ed10cf5cc9fbb9293f00264c9c",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-019",
+      "path": "benchmark_gamma/tasks/BG-019.json",
+      "sha256": "a334acb493afff4f02195aadecf64a5e9226dd43c811aeac1d7acf9a007cde7c",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-020",
+      "path": "benchmark_gamma/tasks/BG-020.json",
+      "sha256": "dace28ffc55cc5847bc0ee17a6aecc47f9a5bb18cae248b50c357d3e17319c73",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-021",
+      "path": "benchmark_gamma/tasks/BG-021.json",
+      "sha256": "6efd099a9e01dd75544f194058aee7b8b595190ad30fbbf75a7a905052efab93",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-022",
+      "path": "benchmark_gamma/tasks/BG-022.json",
+      "sha256": "e33f97b8856610280e8d07dfbe2d3ade5c88b44836bc06c4fede18575190acbe",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-023",
+      "path": "benchmark_gamma/tasks/BG-023.json",
+      "sha256": "9130cb4468082fe6852a160627039acf0ae4178234ad965c7cd91256574f60f3",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-024",
+      "path": "benchmark_gamma/tasks/BG-024.json",
+      "sha256": "eb86c1b85136ac0c1d8a313012b2fa2e7c5e6545334a4ae9cf891fb5e7eb4980",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-025",
+      "path": "benchmark_gamma/tasks/BG-025.json",
+      "sha256": "dd05c9b3c133953a33518c7851727621003890968c4401be77d2a150736ffcd4",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Selected from DIRECT calibration outputs (benchmark_gamma/README.md); run in the Colab Gamma runs and used to derive engine fixes and findings 20-26. Autoresearch inner set (autoresearch/LOCK_MANIFEST.json)."
+    },
+    {
+      "task_id": "BG-026",
+      "path": "benchmark_gamma/tasks/BG-026.json",
+      "sha256": "46dc1af09dd6128d22dbd1935609ba4df45a74a9763c6a8de483b009a8389450",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-027",
+      "path": "benchmark_gamma/tasks/BG-027.json",
+      "sha256": "a1be7ec743961c5f88763ddcff9996b63a2885f02af3a1de843afd534ba42a75",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-028",
+      "path": "benchmark_gamma/tasks/BG-028.json",
+      "sha256": "b06c224d98b5b75acedaff55d15c5b86cb67e148b76571bab5ab382e5f319802",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-029",
+      "path": "benchmark_gamma/tasks/BG-029.json",
+      "sha256": "43d50244b3ed4f954bf3ea9036f84258b3a93c758d731afad275c74607ef460e",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-030",
+      "path": "benchmark_gamma/tasks/BG-030.json",
+      "sha256": "0055ca46d655b941bdb888bbd750260546138d011695c935eb67cb2eabd9d331",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-031",
+      "path": "benchmark_gamma/tasks/BG-031.json",
+      "sha256": "b5b7f297eec61dd12cda65e2719936dc243218b033ec962dae10e80bc1e1d683",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-032",
+      "path": "benchmark_gamma/tasks/BG-032.json",
+      "sha256": "d136d32cf491f78d513408a40fe82a452f12ed42b5d0d46fe995251f25c25894",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-033",
+      "path": "benchmark_gamma/tasks/BG-033.json",
+      "sha256": "9c6ad9afceefacf5b668cbc6a50a3f477dac4181633f98c9f7d1462ab4ada725",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-034",
+      "path": "benchmark_gamma/tasks/BG-034.json",
+      "sha256": "66c78cbe3cd2fa89e4b109e6e4c6efc1d089e6f19a26c4231332b2630ce0e945",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    },
+    {
+      "task_id": "BG-035",
+      "path": "benchmark_gamma/tasks/BG-035.json",
+      "sha256": "5cf4f4c567842ed81974c3039ce0297b05d4a871d7d602b0932ddbed5e17f312",
+      "tier": "DEVELOPMENT",
+      "since": "2026-12-19",
+      "reason": "Batch 3: run as the held-out test of finding 23 (2026-12-04) and again in finding 24 (2026-12-05); outputs were read, so it is no longer held out."
+    }
+  ],
+  "external_sets": [
+    {
+      "set_id": "end-harness-heldout-compact-tasks-1",
+      "location": "E:/The End Harness (controlled-evaluation/1.2, compact-tasks/1)",
+      "cases": "seeds 1000-1005 in each of the 2 families (12 cases)",
+      "tier": "CONFIRMATION",
+      "since": "2026-12-03",
+      "reason": "No held-out score ever observed, but generated from the same two public templates as the development cases; tests instance generalisation only."
+    }
+  ],
+  "holdout_sets": [
+    {
+      "set_id": "holdout-v1",
+      "manifest": "evaluation_policy_v1/HOLDOUT_MANIFEST.json",
+      "location": "Outside the repository (sealed; content not recorded here)",
+      "tasks": "14 tasks (HO1-01 to HO1-14), 7 task types, 10 flagged likely_finishes_but_wrong",
+      "tier": "HOLDOUT",
+      "since": "2026-12-03",
+      "reason": "Written by a separate authoring session that did not read engine source, findings or outputs; never run; no calibration yet. Approved by the user 2026-12-03.",
+      "releases_used": 0
+    }
+  ],
+  "demotions": [
+    {
+      "set": "Benchmark Gamma batch 3 (BG-026-BG-035)",
+      "from": "held-out test (informal, finding 23)",
+      "to": "DEVELOPMENT",
+      "date": "2026-12-19",
+      "reason": "Outputs read in findings 23 and 24; recorded when Gamma was registered."
+    }
+  ]
+}

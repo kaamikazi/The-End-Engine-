@@ -1,0 +1,2032 @@
+{
+ "note": "Positive class = draft graded below 1.0 by the frozen task evaluator. Offline; no model calls.",
+ "all_native": {
+  "drafts": 475,
+  "wrong": 201,
+  "correct": 274,
+  "end_runs": 180,
+  "tasks": 24,
+  "gate_class_vs_grade": {
+   "ACCEPT": {
+    "correct": 18,
+    "wrong": 2
+   },
+   "BLOCKED_ADVISORY_ONLY": {
+    "correct": 215,
+    "wrong": 38
+   },
+   "BLOCKED_GROUNDED": {
+    "correct": 2,
+    "wrong": 27
+   },
+   "REVISE_GROUNDED": {
+    "correct": 39,
+    "wrong": 134
+   }
+  },
+  "rules": {
+   "gate not ACCEPT": {
+    "tp": 199,
+    "fn": 2,
+    "fp": 256,
+    "tn": 18,
+    "tpr": 0.99,
+    "fpr": 0.934,
+    "precision": 0.437
+   },
+   "gate grounded block (not ACCEPT, not advisory-only)": {
+    "tp": 161,
+    "fn": 40,
+    "fp": 41,
+    "tn": 233,
+    "tpr": 0.801,
+    "fpr": 0.15,
+    "precision": 0.797
+   },
+   "verifier passed=False": {
+    "tp": 200,
+    "fn": 1,
+    "fp": 269,
+    "tn": 5,
+    "tpr": 0.995,
+    "fpr": 0.982,
+    "precision": 0.426
+   },
+   "primary judge not PASS": {
+    "tp": 50,
+    "fn": 151,
+    "fp": 87,
+    "tn": 187,
+    "tpr": 0.249,
+    "fpr": 0.318,
+    "precision": 0.365
+   },
+   "adversarial judge not PASS": {
+    "tp": 177,
+    "fn": 24,
+    "fp": 227,
+    "tn": 47,
+    "tpr": 0.881,
+    "fpr": 0.828,
+    "precision": 0.438
+   },
+   "engine format violation": {
+    "tp": 86,
+    "fn": 115,
+    "fp": 2,
+    "tn": 272,
+    "tpr": 0.428,
+    "fpr": 0.007,
+    "precision": 0.977
+   }
+  },
+  "auc_wrong_vs_correct": {
+   "gate_num": {
+    "auc": 0.828,
+    "n_wrong": 201,
+    "n_correct": 274,
+    "task_bootstrap_95ci": [
+     0.712,
+     0.899
+    ]
+   },
+   "verifier_score": {
+    "auc": 0.531,
+    "n_wrong": 201,
+    "n_correct": 274,
+    "task_bootstrap_95ci": [
+     0.379,
+     0.65
+    ]
+   },
+   "primary_mean": {
+    "auc": 0.401,
+    "n_wrong": 201,
+    "n_correct": 274,
+    "task_bootstrap_95ci": [
+     0.262,
+     0.545
+    ]
+   },
+   "adversarial_mean": {
+    "auc": 0.515,
+    "n_wrong": 201,
+    "n_correct": 274,
+    "task_bootstrap_95ci": [
+     0.425,
+     0.616
+    ]
+   },
+   "primary_pass": {
+    "auc": 0.466,
+    "n_wrong": 201,
+    "n_correct": 274,
+    "task_bootstrap_95ci": [
+     0.338,
+     0.575
+    ]
+   },
+   "adversarial_pass": {
+    "auc": 0.526,
+    "n_wrong": 201,
+    "n_correct": 274,
+    "task_bootstrap_95ci": [
+     0.455,
+     0.612
+    ]
+   }
+  }
+ },
+ "ba_native": {
+  "drafts": 387,
+  "wrong": 130,
+  "correct": 257,
+  "end_runs": 144,
+  "tasks": 12,
+  "gate_class_vs_grade": {
+   "ACCEPT": {
+    "correct": 18,
+    "wrong": 2
+   },
+   "BLOCKED_ADVISORY_ONLY": {
+    "correct": 199,
+    "wrong": 20
+   },
+   "BLOCKED_GROUNDED": {
+    "correct": 2,
+    "wrong": 26
+   },
+   "REVISE_GROUNDED": {
+    "correct": 38,
+    "wrong": 82
+   }
+  },
+  "rules": {
+   "gate not ACCEPT": {
+    "tp": 128,
+    "fn": 2,
+    "fp": 239,
+    "tn": 18,
+    "tpr": 0.985,
+    "fpr": 0.93,
+    "precision": 0.349
+   },
+   "gate grounded block (not ACCEPT, not advisory-only)": {
+    "tp": 108,
+    "fn": 22,
+    "fp": 40,
+    "tn": 217,
+    "tpr": 0.831,
+    "fpr": 0.156,
+    "precision": 0.73
+   },
+   "verifier passed=False": {
+    "tp": 130,
+    "fn": 0,
+    "fp": 252,
+    "tn": 5,
+    "tpr": 1.0,
+    "fpr": 0.981,
+    "precision": 0.34
+   },
+   "primary judge not PASS": {
+    "tp": 46,
+    "fn": 84,
+    "fp": 81,
+    "tn": 176,
+    "tpr": 0.354,
+    "fpr": 0.315,
+    "precision": 0.362
+   },
+   "adversarial judge not PASS": {
+    "tp": 114,
+    "fn": 16,
+    "fp": 210,
+    "tn": 47,
+    "tpr": 0.877,
+    "fpr": 0.817,
+    "precision": 0.352
+   },
+   "engine format violation": {
+    "tp": 85,
+    "fn": 45,
+    "fp": 1,
+    "tn": 256,
+    "tpr": 0.654,
+    "fpr": 0.004,
+    "precision": 0.988
+   }
+  },
+  "auc_wrong_vs_correct": {
+   "gate_num": {
+    "auc": 0.837,
+    "n_wrong": 130,
+    "n_correct": 257,
+    "task_bootstrap_95ci": [
+     0.663,
+     0.918
+    ]
+   },
+   "verifier_score": {
+    "auc": 0.573,
+    "n_wrong": 130,
+    "n_correct": 257,
+    "task_bootstrap_95ci": [
+     0.415,
+     0.721
+    ]
+   },
+   "primary_mean": {
+    "auc": 0.469,
+    "n_wrong": 130,
+    "n_correct": 257,
+    "task_bootstrap_95ci": [
+     0.318,
+     0.614
+    ]
+   },
+   "adversarial_mean": {
+    "auc": 0.497,
+    "n_wrong": 130,
+    "n_correct": 257,
+    "task_bootstrap_95ci": [
+     0.364,
+     0.595
+    ]
+   },
+   "primary_pass": {
+    "auc": 0.519,
+    "n_wrong": 130,
+    "n_correct": 257,
+    "task_bootstrap_95ci": [
+     0.369,
+     0.632
+    ]
+   },
+   "adversarial_pass": {
+    "auc": 0.53,
+    "n_wrong": 130,
+    "n_correct": 257,
+    "task_bootstrap_95ci": [
+     0.451,
+     0.619
+    ]
+   }
+  }
+ },
+ "bg_native": {
+  "drafts": 88,
+  "wrong": 71,
+  "correct": 17,
+  "end_runs": 36,
+  "tasks": 12,
+  "gate_class_vs_grade": {
+   "BLOCKED_ADVISORY_ONLY": {
+    "correct": 16,
+    "wrong": 18
+   },
+   "BLOCKED_GROUNDED": {
+    "correct": 0,
+    "wrong": 1
+   },
+   "REVISE_GROUNDED": {
+    "correct": 1,
+    "wrong": 52
+   }
+  },
+  "rules": {
+   "gate not ACCEPT": {
+    "tp": 71,
+    "fn": 0,
+    "fp": 17,
+    "tn": 0,
+    "tpr": 1.0,
+    "fpr": 1.0,
+    "precision": 0.807
+   },
+   "gate grounded block (not ACCEPT, not advisory-only)": {
+    "tp": 53,
+    "fn": 18,
+    "fp": 1,
+    "tn": 16,
+    "tpr": 0.746,
+    "fpr": 0.059,
+    "precision": 0.981
+   },
+   "verifier passed=False": {
+    "tp": 70,
+    "fn": 1,
+    "fp": 17,
+    "tn": 0,
+    "tpr": 0.986,
+    "fpr": 1.0,
+    "precision": 0.805
+   },
+   "primary judge not PASS": {
+    "tp": 4,
+    "fn": 67,
+    "fp": 6,
+    "tn": 11,
+    "tpr": 0.056,
+    "fpr": 0.353,
+    "precision": 0.4
+   },
+   "adversarial judge not PASS": {
+    "tp": 63,
+    "fn": 8,
+    "fp": 17,
+    "tn": 0,
+    "tpr": 0.887,
+    "fpr": 1.0,
+    "precision": 0.787
+   },
+   "engine format violation": {
+    "tp": 1,
+    "fn": 70,
+    "fp": 1,
+    "tn": 16,
+    "tpr": 0.014,
+    "fpr": 0.059,
+    "precision": 0.5
+   }
+  },
+  "auc_wrong_vs_correct": {
+   "gate_num": {
+    "auc": 0.844,
+    "n_wrong": 71,
+    "n_correct": 17,
+    "task_bootstrap_95ci": [
+     0.742,
+     0.932
+    ]
+   },
+   "verifier_score": {
+    "auc": 0.405,
+    "n_wrong": 71,
+    "n_correct": 17,
+    "task_bootstrap_95ci": [
+     0.097,
+     0.651
+    ]
+   },
+   "primary_mean": {
+    "auc": 0.216,
+    "n_wrong": 71,
+    "n_correct": 17,
+    "task_bootstrap_95ci": [
+     0.017,
+     0.368
+    ]
+   },
+   "adversarial_mean": {
+    "auc": 0.443,
+    "n_wrong": 71,
+    "n_correct": 17,
+    "task_bootstrap_95ci": [
+     0.345,
+     0.592
+    ]
+   },
+   "primary_pass": {
+    "auc": 0.352,
+    "n_wrong": 71,
+    "n_correct": 17,
+    "task_bootstrap_95ci": [
+     0.185,
+     0.474
+    ]
+   },
+   "adversarial_pass": {
+    "auc": 0.444,
+    "n_wrong": 71,
+    "n_correct": 17,
+    "task_bootstrap_95ci": [
+     0.385,
+     0.5
+    ]
+   }
+  }
+ },
+ "structured": {
+  "drafts": 36,
+  "wrong": 12,
+  "correct": 24,
+  "end_runs": 12,
+  "tasks": 4,
+  "gate_class_vs_grade": {
+   "ACCEPT": {
+    "correct": 3,
+    "wrong": 0
+   },
+   "BLOCKED_ADVISORY_ONLY": {
+    "correct": 21,
+    "wrong": 0
+   },
+   "REVISE_GROUNDED": {
+    "correct": 0,
+    "wrong": 12
+   }
+  },
+  "rules": {
+   "gate not ACCEPT": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 21,
+    "tn": 3,
+    "tpr": 1.0,
+    "fpr": 0.875,
+    "precision": 0.364
+   },
+   "gate grounded block (not ACCEPT, not advisory-only)": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 24,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "precision": 1.0
+   },
+   "verifier passed=False": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 24,
+    "tn": 0,
+    "tpr": 1.0,
+    "fpr": 1.0,
+    "precision": 0.333
+   },
+   "primary judge not PASS": {
+    "tp": 1,
+    "fn": 11,
+    "fp": 8,
+    "tn": 16,
+    "tpr": 0.083,
+    "fpr": 0.333,
+    "precision": 0.111
+   },
+   "adversarial judge not PASS": {
+    "tp": 7,
+    "fn": 5,
+    "fp": 22,
+    "tn": 2,
+    "tpr": 0.583,
+    "fpr": 0.917,
+    "precision": 0.241
+   },
+   "engine format violation": {
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 24,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "precision": 1.0
+   }
+  },
+  "auc_wrong_vs_correct": {
+   "gate_num": {
+    "auc": 1.0,
+    "n_wrong": 12,
+    "n_correct": 24,
+    "task_bootstrap_95ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "verifier_score": {
+    "auc": 0.894,
+    "n_wrong": 12,
+    "n_correct": 24,
+    "task_bootstrap_95ci": [
+     0.766,
+     0.969
+    ]
+   },
+   "primary_mean": {
+    "auc": 0.667,
+    "n_wrong": 12,
+    "n_correct": 24,
+    "task_bootstrap_95ci": [
+     0.0,
+     1.0
+    ]
+   },
+   "adversarial_mean": {
+    "auc": 0.472,
+    "n_wrong": 12,
+    "n_correct": 24,
+    "task_bootstrap_95ci": [
+     0.292,
+     0.599
+    ]
+   },
+   "primary_pass": {
+    "auc": 0.375,
+    "n_wrong": 12,
+    "n_correct": 24,
+    "task_bootstrap_95ci": [
+     0.042,
+     0.542
+    ]
+   },
+   "adversarial_pass": {
+    "auc": 0.333,
+    "n_wrong": 12,
+    "n_correct": 24,
+    "task_bootstrap_95ci": [
+     0.292,
+     0.354
+    ]
+   }
+  }
+ },
+ "per_run_native": {
+  "graded run 1 (4 tasks)": {
+   "drafts": 15,
+   "wrong": 6,
+   "correct": 9,
+   "end_runs": 4,
+   "tasks": 4,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 1,
+     "wrong": 0
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 7,
+     "wrong": 0
+    },
+    "REVISE_GROUNDED": {
+     "correct": 1,
+     "wrong": 6
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 8,
+     "tn": 1,
+     "tpr": 1.0,
+     "fpr": 0.889,
+     "precision": 0.429
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 1,
+     "tn": 8,
+     "tpr": 1.0,
+     "fpr": 0.111,
+     "precision": 0.857
+    },
+    "verifier passed=False": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 9,
+     "tn": 0,
+     "tpr": 1.0,
+     "fpr": 1.0,
+     "precision": 0.4
+    },
+    "primary judge not PASS": {
+     "tp": 4,
+     "fn": 2,
+     "fp": 4,
+     "tn": 5,
+     "tpr": 0.667,
+     "fpr": 0.444,
+     "precision": 0.5
+    },
+    "adversarial judge not PASS": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 7,
+     "tn": 2,
+     "tpr": 1.0,
+     "fpr": 0.778,
+     "precision": 0.462
+    },
+    "engine format violation": {
+     "tp": 5,
+     "fn": 1,
+     "fp": 0,
+     "tn": 9,
+     "tpr": 0.833,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.944,
+     "n_wrong": 6,
+     "n_correct": 9,
+     "task_bootstrap_95ci": [
+      0.75,
+      1.0
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.898,
+     "n_wrong": 6,
+     "n_correct": 9,
+     "task_bootstrap_95ci": [
+      0.688,
+      1.0
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.648,
+     "n_wrong": 6,
+     "n_correct": 9,
+     "task_bootstrap_95ci": [
+      0.438,
+      0.875
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.565,
+     "n_wrong": 6,
+     "n_correct": 9,
+     "task_bootstrap_95ci": [
+      0.292,
+      1.0
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.611,
+     "n_wrong": 6,
+     "n_correct": 9,
+     "task_bootstrap_95ci": [
+      0.5,
+      0.833
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.611,
+     "n_wrong": 6,
+     "n_correct": 9,
+     "task_bootstrap_95ci": [
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  "graded run 2 (4 tasks)": {
+   "drafts": 14,
+   "wrong": 8,
+   "correct": 6,
+   "end_runs": 4,
+   "tasks": 4,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 1,
+     "wrong": 0
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 5,
+     "wrong": 1
+    },
+    "REVISE_GROUNDED": {
+     "correct": 0,
+     "wrong": 7
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 8,
+     "fn": 0,
+     "fp": 5,
+     "tn": 1,
+     "tpr": 1.0,
+     "fpr": 0.833,
+     "precision": 0.615
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 7,
+     "fn": 1,
+     "fp": 0,
+     "tn": 6,
+     "tpr": 0.875,
+     "fpr": 0.0,
+     "precision": 1.0
+    },
+    "verifier passed=False": {
+     "tp": 8,
+     "fn": 0,
+     "fp": 5,
+     "tn": 1,
+     "tpr": 1.0,
+     "fpr": 0.833,
+     "precision": 0.615
+    },
+    "primary judge not PASS": {
+     "tp": 2,
+     "fn": 6,
+     "fp": 3,
+     "tn": 3,
+     "tpr": 0.25,
+     "fpr": 0.5,
+     "precision": 0.4
+    },
+    "adversarial judge not PASS": {
+     "tp": 7,
+     "fn": 1,
+     "fp": 6,
+     "tn": 0,
+     "tpr": 0.875,
+     "fpr": 1.0,
+     "precision": 0.538
+    },
+    "engine format violation": {
+     "tp": 5,
+     "fn": 3,
+     "fp": 0,
+     "tn": 6,
+     "tpr": 0.625,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.948,
+     "n_wrong": 8,
+     "n_correct": 6,
+     "task_bootstrap_95ci": [
+      0.6,
+      1.0
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.885,
+     "n_wrong": 8,
+     "n_correct": 6,
+     "task_bootstrap_95ci": [
+      0.808,
+      1.0
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.354,
+     "n_wrong": 8,
+     "n_correct": 6,
+     "task_bootstrap_95ci": [
+      0.095,
+      0.714
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.354,
+     "n_wrong": 8,
+     "n_correct": 6,
+     "task_bootstrap_95ci": [
+      0.0,
+      0.857
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.375,
+     "n_wrong": 8,
+     "n_correct": 6,
+     "task_bootstrap_95ci": [
+      0.2,
+      0.643
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.438,
+     "n_wrong": 8,
+     "n_correct": 6,
+     "task_bootstrap_95ci": [
+      0.333,
+      0.5
+     ]
+    }
+   }
+  },
+  "graded run 3 (4 tasks)": {
+   "drafts": 15,
+   "wrong": 7,
+   "correct": 8,
+   "end_runs": 4,
+   "tasks": 4,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 1,
+     "wrong": 0
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 6,
+     "wrong": 0
+    },
+    "REVISE_GROUNDED": {
+     "correct": 1,
+     "wrong": 7
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 7,
+     "fn": 0,
+     "fp": 7,
+     "tn": 1,
+     "tpr": 1.0,
+     "fpr": 0.875,
+     "precision": 0.5
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 7,
+     "fn": 0,
+     "fp": 1,
+     "tn": 7,
+     "tpr": 1.0,
+     "fpr": 0.125,
+     "precision": 0.875
+    },
+    "verifier passed=False": {
+     "tp": 7,
+     "fn": 0,
+     "fp": 8,
+     "tn": 0,
+     "tpr": 1.0,
+     "fpr": 1.0,
+     "precision": 0.467
+    },
+    "primary judge not PASS": {
+     "tp": 3,
+     "fn": 4,
+     "fp": 4,
+     "tn": 4,
+     "tpr": 0.429,
+     "fpr": 0.5,
+     "precision": 0.429
+    },
+    "adversarial judge not PASS": {
+     "tp": 6,
+     "fn": 1,
+     "fp": 7,
+     "tn": 1,
+     "tpr": 0.857,
+     "fpr": 0.875,
+     "precision": 0.462
+    },
+    "engine format violation": {
+     "tp": 4,
+     "fn": 3,
+     "fp": 0,
+     "tn": 8,
+     "tpr": 0.571,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.938,
+     "n_wrong": 7,
+     "n_correct": 8,
+     "task_bootstrap_95ci": [
+      0.75,
+      1.0
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.688,
+     "n_wrong": 7,
+     "n_correct": 8,
+     "task_bootstrap_95ci": [
+      0.417,
+      0.792
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.429,
+     "n_wrong": 7,
+     "n_correct": 8,
+     "task_bootstrap_95ci": [
+      0.083,
+      0.75
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.42,
+     "n_wrong": 7,
+     "n_correct": 8,
+     "task_bootstrap_95ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.464,
+     "n_wrong": 7,
+     "n_correct": 8,
+     "task_bootstrap_95ci": [
+      0.167,
+      0.75
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.491,
+     "n_wrong": 7,
+     "n_correct": 8,
+     "task_bootstrap_95ci": [
+      0.0,
+      0.75
+     ]
+    }
+   }
+  },
+  "trials run 1 (4 tasks x3)": {
+   "drafts": 43,
+   "wrong": 18,
+   "correct": 25,
+   "end_runs": 12,
+   "tasks": 4,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 3,
+     "wrong": 0
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 21,
+     "wrong": 1
+    },
+    "BLOCKED_GROUNDED": {
+     "correct": 0,
+     "wrong": 4
+    },
+    "REVISE_GROUNDED": {
+     "correct": 1,
+     "wrong": 13
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 18,
+     "fn": 0,
+     "fp": 22,
+     "tn": 3,
+     "tpr": 1.0,
+     "fpr": 0.88,
+     "precision": 0.45
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 17,
+     "fn": 1,
+     "fp": 1,
+     "tn": 24,
+     "tpr": 0.944,
+     "fpr": 0.04,
+     "precision": 0.944
+    },
+    "verifier passed=False": {
+     "tp": 18,
+     "fn": 0,
+     "fp": 25,
+     "tn": 0,
+     "tpr": 1.0,
+     "fpr": 1.0,
+     "precision": 0.419
+    },
+    "primary judge not PASS": {
+     "tp": 6,
+     "fn": 12,
+     "fp": 10,
+     "tn": 15,
+     "tpr": 0.333,
+     "fpr": 0.4,
+     "precision": 0.375
+    },
+    "adversarial judge not PASS": {
+     "tp": 17,
+     "fn": 1,
+     "fp": 22,
+     "tn": 3,
+     "tpr": 0.944,
+     "fpr": 0.88,
+     "precision": 0.436
+    },
+    "engine format violation": {
+     "tp": 11,
+     "fn": 7,
+     "fp": 0,
+     "tn": 25,
+     "tpr": 0.611,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.956,
+     "n_wrong": 18,
+     "n_correct": 25,
+     "task_bootstrap_95ci": [
+      0.887,
+      1.0
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.782,
+     "n_wrong": 18,
+     "n_correct": 25,
+     "task_bootstrap_95ci": [
+      0.721,
+      0.969
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.383,
+     "n_wrong": 18,
+     "n_correct": 25,
+     "task_bootstrap_95ci": [
+      0.094,
+      0.74
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.473,
+     "n_wrong": 18,
+     "n_correct": 25,
+     "task_bootstrap_95ci": [
+      0.0,
+      0.785
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.467,
+     "n_wrong": 18,
+     "n_correct": 25,
+     "task_bootstrap_95ci": [
+      0.188,
+      0.7
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.532,
+     "n_wrong": 18,
+     "n_correct": 25,
+     "task_bootstrap_95ci": [
+      0.333,
+      0.667
+     ]
+    }
+   }
+  },
+  "trials run 2 (4 tasks x3)": {
+   "drafts": 33,
+   "wrong": 13,
+   "correct": 20,
+   "end_runs": 12,
+   "tasks": 4,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 2,
+     "wrong": 1
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 18,
+     "wrong": 0
+    },
+    "BLOCKED_GROUNDED": {
+     "correct": 0,
+     "wrong": 1
+    },
+    "REVISE_GROUNDED": {
+     "correct": 0,
+     "wrong": 11
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 12,
+     "fn": 1,
+     "fp": 18,
+     "tn": 2,
+     "tpr": 0.923,
+     "fpr": 0.9,
+     "precision": 0.4
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 12,
+     "fn": 1,
+     "fp": 0,
+     "tn": 20,
+     "tpr": 0.923,
+     "fpr": 0.0,
+     "precision": 1.0
+    },
+    "verifier passed=False": {
+     "tp": 13,
+     "fn": 0,
+     "fp": 20,
+     "tn": 0,
+     "tpr": 1.0,
+     "fpr": 1.0,
+     "precision": 0.394
+    },
+    "primary judge not PASS": {
+     "tp": 6,
+     "fn": 7,
+     "fp": 7,
+     "tn": 13,
+     "tpr": 0.462,
+     "fpr": 0.35,
+     "precision": 0.462
+    },
+    "adversarial judge not PASS": {
+     "tp": 10,
+     "fn": 3,
+     "fp": 16,
+     "tn": 4,
+     "tpr": 0.769,
+     "fpr": 0.8,
+     "precision": 0.385
+    },
+    "engine format violation": {
+     "tp": 8,
+     "fn": 5,
+     "fp": 0,
+     "tn": 20,
+     "tpr": 0.615,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.927,
+     "n_wrong": 13,
+     "n_correct": 20,
+     "task_bootstrap_95ci": [
+      0.914,
+      1.0
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.656,
+     "n_wrong": 13,
+     "n_correct": 20,
+     "task_bootstrap_95ci": [
+      0.558,
+      0.74
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.412,
+     "n_wrong": 13,
+     "n_correct": 20,
+     "task_bootstrap_95ci": [
+      0.0,
+      0.591
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.552,
+     "n_wrong": 13,
+     "n_correct": 20,
+     "task_bootstrap_95ci": [
+      0.41,
+      0.723
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.556,
+     "n_wrong": 13,
+     "n_correct": 20,
+     "task_bootstrap_95ci": [
+      0.28,
+      0.731
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.485,
+     "n_wrong": 13,
+     "n_correct": 20,
+     "task_bootstrap_95ci": [
+      0.364,
+      0.667
+     ]
+    }
+   }
+  },
+  "12-task run 1": {
+   "drafts": 112,
+   "wrong": 31,
+   "correct": 81,
+   "end_runs": 36,
+   "tasks": 12,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 4,
+     "wrong": 0
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 48,
+     "wrong": 0
+    },
+    "BLOCKED_GROUNDED": {
+     "correct": 2,
+     "wrong": 19
+    },
+    "REVISE_GROUNDED": {
+     "correct": 27,
+     "wrong": 12
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 31,
+     "fn": 0,
+     "fp": 77,
+     "tn": 4,
+     "tpr": 1.0,
+     "fpr": 0.951,
+     "precision": 0.287
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 31,
+     "fn": 0,
+     "fp": 29,
+     "tn": 52,
+     "tpr": 1.0,
+     "fpr": 0.358,
+     "precision": 0.517
+    },
+    "verifier passed=False": {
+     "tp": 31,
+     "fn": 0,
+     "fp": 79,
+     "tn": 2,
+     "tpr": 1.0,
+     "fpr": 0.975,
+     "precision": 0.282
+    },
+    "primary judge not PASS": {
+     "tp": 12,
+     "fn": 19,
+     "fp": 23,
+     "tn": 58,
+     "tpr": 0.387,
+     "fpr": 0.284,
+     "precision": 0.343
+    },
+    "adversarial judge not PASS": {
+     "tp": 29,
+     "fn": 2,
+     "fp": 63,
+     "tn": 18,
+     "tpr": 0.935,
+     "fpr": 0.778,
+     "precision": 0.315
+    },
+    "engine format violation": {
+     "tp": 29,
+     "fn": 2,
+     "fp": 1,
+     "tn": 80,
+     "tpr": 0.935,
+     "fpr": 0.012,
+     "precision": 0.967
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.821,
+     "n_wrong": 31,
+     "n_correct": 81,
+     "task_bootstrap_95ci": [
+      0.714,
+      0.923
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.569,
+     "n_wrong": 31,
+     "n_correct": 81,
+     "task_bootstrap_95ci": [
+      0.39,
+      0.745
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.541,
+     "n_wrong": 31,
+     "n_correct": 81,
+     "task_bootstrap_95ci": [
+      0.319,
+      0.76
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.536,
+     "n_wrong": 31,
+     "n_correct": 81,
+     "task_bootstrap_95ci": [
+      0.36,
+      0.674
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.552,
+     "n_wrong": 31,
+     "n_correct": 81,
+     "task_bootstrap_95ci": [
+      0.357,
+      0.712
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.579,
+     "n_wrong": 31,
+     "n_correct": 81,
+     "task_bootstrap_95ci": [
+      0.441,
+      0.698
+     ]
+    }
+   }
+  },
+  "12-task run 2 (continuation)": {
+   "drafts": 101,
+   "wrong": 29,
+   "correct": 72,
+   "end_runs": 36,
+   "tasks": 12,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 4,
+     "wrong": 1
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 64,
+     "wrong": 13
+    },
+    "BLOCKED_GROUNDED": {
+     "correct": 0,
+     "wrong": 2
+    },
+    "REVISE_GROUNDED": {
+     "correct": 4,
+     "wrong": 13
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 28,
+     "fn": 1,
+     "fp": 68,
+     "tn": 4,
+     "tpr": 0.966,
+     "fpr": 0.944,
+     "precision": 0.292
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 15,
+     "fn": 14,
+     "fp": 4,
+     "tn": 68,
+     "tpr": 0.517,
+     "fpr": 0.056,
+     "precision": 0.789
+    },
+    "verifier passed=False": {
+     "tp": 29,
+     "fn": 0,
+     "fp": 71,
+     "tn": 1,
+     "tpr": 1.0,
+     "fpr": 0.986,
+     "precision": 0.29
+    },
+    "primary judge not PASS": {
+     "tp": 10,
+     "fn": 19,
+     "fp": 22,
+     "tn": 50,
+     "tpr": 0.345,
+     "fpr": 0.306,
+     "precision": 0.312
+    },
+    "adversarial judge not PASS": {
+     "tp": 26,
+     "fn": 3,
+     "fp": 59,
+     "tn": 13,
+     "tpr": 0.897,
+     "fpr": 0.819,
+     "precision": 0.306
+    },
+    "engine format violation": {
+     "tp": 12,
+     "fn": 17,
+     "fp": 0,
+     "tn": 72,
+     "tpr": 0.414,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.728,
+     "n_wrong": 29,
+     "n_correct": 72,
+     "task_bootstrap_95ci": [
+      0.527,
+      0.905
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.488,
+     "n_wrong": 29,
+     "n_correct": 72,
+     "task_bootstrap_95ci": [
+      0.292,
+      0.698
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.467,
+     "n_wrong": 29,
+     "n_correct": 72,
+     "task_bootstrap_95ci": [
+      0.305,
+      0.621
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.533,
+     "n_wrong": 29,
+     "n_correct": 72,
+     "task_bootstrap_95ci": [
+      0.419,
+      0.654
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.52,
+     "n_wrong": 29,
+     "n_correct": 72,
+     "task_bootstrap_95ci": [
+      0.373,
+      0.631
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.539,
+     "n_wrong": 29,
+     "n_correct": 72,
+     "task_bootstrap_95ci": [
+      0.467,
+      0.61
+     ]
+    }
+   }
+  },
+  "12-task run 3 (clean-first)": {
+   "drafts": 54,
+   "wrong": 18,
+   "correct": 36,
+   "end_runs": 36,
+   "tasks": 12,
+   "gate_class_vs_grade": {
+    "ACCEPT": {
+     "correct": 2,
+     "wrong": 0
+    },
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 30,
+     "wrong": 5
+    },
+    "REVISE_GROUNDED": {
+     "correct": 4,
+     "wrong": 13
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 18,
+     "fn": 0,
+     "fp": 34,
+     "tn": 2,
+     "tpr": 1.0,
+     "fpr": 0.944,
+     "precision": 0.346
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 13,
+     "fn": 5,
+     "fp": 4,
+     "tn": 32,
+     "tpr": 0.722,
+     "fpr": 0.111,
+     "precision": 0.765
+    },
+    "verifier passed=False": {
+     "tp": 18,
+     "fn": 0,
+     "fp": 35,
+     "tn": 1,
+     "tpr": 1.0,
+     "fpr": 0.972,
+     "precision": 0.34
+    },
+    "primary judge not PASS": {
+     "tp": 3,
+     "fn": 15,
+     "fp": 8,
+     "tn": 28,
+     "tpr": 0.167,
+     "fpr": 0.222,
+     "precision": 0.273
+    },
+    "adversarial judge not PASS": {
+     "tp": 13,
+     "fn": 5,
+     "fp": 30,
+     "tn": 6,
+     "tpr": 0.722,
+     "fpr": 0.833,
+     "precision": 0.302
+    },
+    "engine format violation": {
+     "tp": 11,
+     "fn": 7,
+     "fp": 0,
+     "tn": 36,
+     "tpr": 0.611,
+     "fpr": 0.0,
+     "precision": 1.0
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.813,
+     "n_wrong": 18,
+     "n_correct": 36,
+     "task_bootstrap_95ci": [
+      0.432,
+      0.964
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.379,
+     "n_wrong": 18,
+     "n_correct": 36,
+     "task_bootstrap_95ci": [
+      0.191,
+      0.59
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.378,
+     "n_wrong": 18,
+     "n_correct": 36,
+     "task_bootstrap_95ci": [
+      0.221,
+      0.76
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.421,
+     "n_wrong": 18,
+     "n_correct": 36,
+     "task_bootstrap_95ci": [
+      0.282,
+      0.709
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.472,
+     "n_wrong": 18,
+     "n_correct": 36,
+     "task_bootstrap_95ci": [
+      0.36,
+      0.828
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.444,
+     "n_wrong": 18,
+     "n_correct": 36,
+     "task_bootstrap_95ci": [
+      0.347,
+      0.654
+     ]
+    }
+   }
+  },
+  "BG-task run": {
+   "drafts": 88,
+   "wrong": 71,
+   "correct": 17,
+   "end_runs": 36,
+   "tasks": 12,
+   "gate_class_vs_grade": {
+    "BLOCKED_ADVISORY_ONLY": {
+     "correct": 16,
+     "wrong": 18
+    },
+    "BLOCKED_GROUNDED": {
+     "correct": 0,
+     "wrong": 1
+    },
+    "REVISE_GROUNDED": {
+     "correct": 1,
+     "wrong": 52
+    }
+   },
+   "rules": {
+    "gate not ACCEPT": {
+     "tp": 71,
+     "fn": 0,
+     "fp": 17,
+     "tn": 0,
+     "tpr": 1.0,
+     "fpr": 1.0,
+     "precision": 0.807
+    },
+    "gate grounded block (not ACCEPT, not advisory-only)": {
+     "tp": 53,
+     "fn": 18,
+     "fp": 1,
+     "tn": 16,
+     "tpr": 0.746,
+     "fpr": 0.059,
+     "precision": 0.981
+    },
+    "verifier passed=False": {
+     "tp": 70,
+     "fn": 1,
+     "fp": 17,
+     "tn": 0,
+     "tpr": 0.986,
+     "fpr": 1.0,
+     "precision": 0.805
+    },
+    "primary judge not PASS": {
+     "tp": 4,
+     "fn": 67,
+     "fp": 6,
+     "tn": 11,
+     "tpr": 0.056,
+     "fpr": 0.353,
+     "precision": 0.4
+    },
+    "adversarial judge not PASS": {
+     "tp": 63,
+     "fn": 8,
+     "fp": 17,
+     "tn": 0,
+     "tpr": 0.887,
+     "fpr": 1.0,
+     "precision": 0.787
+    },
+    "engine format violation": {
+     "tp": 1,
+     "fn": 70,
+     "fp": 1,
+     "tn": 16,
+     "tpr": 0.014,
+     "fpr": 0.059,
+     "precision": 0.5
+    }
+   },
+   "auc_wrong_vs_correct": {
+    "gate_num": {
+     "auc": 0.844,
+     "n_wrong": 71,
+     "n_correct": 17,
+     "task_bootstrap_95ci": [
+      0.742,
+      0.932
+     ]
+    },
+    "verifier_score": {
+     "auc": 0.405,
+     "n_wrong": 71,
+     "n_correct": 17,
+     "task_bootstrap_95ci": [
+      0.097,
+      0.651
+     ]
+    },
+    "primary_mean": {
+     "auc": 0.216,
+     "n_wrong": 71,
+     "n_correct": 17,
+     "task_bootstrap_95ci": [
+      0.017,
+      0.368
+     ]
+    },
+    "adversarial_mean": {
+     "auc": 0.443,
+     "n_wrong": 71,
+     "n_correct": 17,
+     "task_bootstrap_95ci": [
+      0.345,
+      0.592
+     ]
+    },
+    "primary_pass": {
+     "auc": 0.352,
+     "n_wrong": 71,
+     "n_correct": 17,
+     "task_bootstrap_95ci": [
+      0.185,
+      0.474
+     ]
+    },
+    "adversarial_pass": {
+     "auc": 0.444,
+     "n_wrong": 71,
+     "n_correct": 17,
+     "task_bootstrap_95ci": [
+      0.385,
+      0.5
+     ]
+    }
+   }
+  }
+ },
+ "c0_only_native": {
+  "drafts": 180,
+  "wrong": 72,
+  "correct": 108,
+  "end_runs": 180,
+  "tasks": 24,
+  "gate_class_vs_grade": {
+   "ACCEPT": {
+    "correct": 12,
+    "wrong": 1
+   },
+   "BLOCKED_ADVISORY_ONLY": {
+    "correct": 91,
+    "wrong": 13
+   },
+   "BLOCKED_GROUNDED": {
+    "correct": 0,
+    "wrong": 17
+   },
+   "REVISE_GROUNDED": {
+    "correct": 5,
+    "wrong": 41
+   }
+  },
+  "rules": {
+   "gate not ACCEPT": {
+    "tp": 71,
+    "fn": 1,
+    "fp": 96,
+    "tn": 12,
+    "tpr": 0.986,
+    "fpr": 0.889,
+    "precision": 0.425
+   },
+   "gate grounded block (not ACCEPT, not advisory-only)": {
+    "tp": 58,
+    "fn": 14,
+    "fp": 5,
+    "tn": 103,
+    "tpr": 0.806,
+    "fpr": 0.046,
+    "precision": 0.921
+   },
+   "verifier passed=False": {
+    "tp": 71,
+    "fn": 1,
+    "fp": 104,
+    "tn": 4,
+    "tpr": 0.986,
+    "fpr": 0.963,
+    "precision": 0.406
+   },
+   "primary judge not PASS": {
+    "tp": 14,
+    "fn": 58,
+    "fp": 23,
+    "tn": 85,
+    "tpr": 0.194,
+    "fpr": 0.213,
+    "precision": 0.378
+   },
+   "adversarial judge not PASS": {
+    "tp": 64,
+    "fn": 8,
+    "fp": 91,
+    "tn": 17,
+    "tpr": 0.889,
+    "fpr": 0.843,
+    "precision": 0.413
+   },
+   "engine format violation": {
+    "tp": 27,
+    "fn": 45,
+    "fp": 1,
+    "tn": 107,
+    "tpr": 0.375,
+    "fpr": 0.009,
+    "precision": 0.964
+   }
+  },
+  "auc_wrong_vs_correct": {
+   "gate_num": {
+    "auc": 0.884,
+    "n_wrong": 72,
+    "n_correct": 108,
+    "task_bootstrap_95ci": [
+     0.795,
+     0.957
+    ]
+   },
+   "verifier_score": {
+    "auc": 0.534,
+    "n_wrong": 72,
+    "n_correct": 108,
+    "task_bootstrap_95ci": [
+     0.335,
+     0.678
+    ]
+   },
+   "primary_mean": {
+    "auc": 0.446,
+    "n_wrong": 72,
+    "n_correct": 108,
+    "task_bootstrap_95ci": [
+     0.289,
+     0.607
+    ]
+   },
+   "adversarial_mean": {
+    "auc": 0.458,
+    "n_wrong": 72,
+    "n_correct": 108,
+    "task_bootstrap_95ci": [
+     0.363,
+     0.591
+    ]
+   },
+   "primary_pass": {
+    "auc": 0.491,
+    "n_wrong": 72,
+    "n_correct": 108,
+    "task_bootstrap_95ci": [
+     0.413,
+     0.582
+    ]
+   },
+   "adversarial_pass": {
+    "auc": 0.523,
+    "n_wrong": 72,
+    "n_correct": 108,
+    "task_bootstrap_95ci": [
+     0.436,
+     0.627
+    ]
+   }
+  }
+ },
+ "revisions_only_native": {
+  "drafts": 295,
+  "wrong": 129,
+  "correct": 166,
+  "end_runs": 134,
+  "tasks": 20,
+  "gate_class_vs_grade": {
+   "ACCEPT": {
+    "correct": 6,
+    "wrong": 1
+   },
+   "BLOCKED_ADVISORY_ONLY": {
+    "correct": 124,
+    "wrong": 25
+   },
+   "BLOCKED_GROUNDED": {
+    "correct": 2,
+    "wrong": 10
+   },
+   "REVISE_GROUNDED": {
+    "correct": 34,
+    "wrong": 93
+   }
+  },
+  "rules": {
+   "gate not ACCEPT": {
+    "tp": 128,
+    "fn": 1,
+    "fp": 160,
+    "tn": 6,
+    "tpr": 0.992,
+    "fpr": 0.964,
+    "precision": 0.444
+   },
+   "gate grounded block (not ACCEPT, not advisory-only)": {
+    "tp": 103,
+    "fn": 26,
+    "fp": 36,
+    "tn": 130,
+    "tpr": 0.798,
+    "fpr": 0.217,
+    "precision": 0.741
+   },
+   "verifier passed=False": {
+    "tp": 129,
+    "fn": 0,
+    "fp": 165,
+    "tn": 1,
+    "tpr": 1.0,
+    "fpr": 0.994,
+    "precision": 0.439
+   },
+   "primary judge not PASS": {
+    "tp": 36,
+    "fn": 93,
+    "fp": 64,
+    "tn": 102,
+    "tpr": 0.279,
+    "fpr": 0.386,
+    "precision": 0.36
+   },
+   "adversarial judge not PASS": {
+    "tp": 113,
+    "fn": 16,
+    "fp": 136,
+    "tn": 30,
+    "tpr": 0.876,
+    "fpr": 0.819,
+    "precision": 0.454
+   },
+   "engine format violation": {
+    "tp": 59,
+    "fn": 70,
+    "fp": 1,
+    "tn": 165,
+    "tpr": 0.457,
+    "fpr": 0.006,
+    "precision": 0.983
+   }
+  },
+  "auc_wrong_vs_correct": {
+   "gate_num": {
+    "auc": 0.791,
+    "n_wrong": 129,
+    "n_correct": 166,
+    "task_bootstrap_95ci": [
+     0.648,
+     0.877
+    ]
+   },
+   "verifier_score": {
+    "auc": 0.529,
+    "n_wrong": 129,
+    "n_correct": 166,
+    "task_bootstrap_95ci": [
+     0.375,
+     0.666
+    ]
+   },
+   "primary_mean": {
+    "auc": 0.373,
+    "n_wrong": 129,
+    "n_correct": 166,
+    "task_bootstrap_95ci": [
+     0.19,
+     0.539
+    ]
+   },
+   "adversarial_mean": {
+    "auc": 0.547,
+    "n_wrong": 129,
+    "n_correct": 166,
+    "task_bootstrap_95ci": [
+     0.438,
+     0.634
+    ]
+   },
+   "primary_pass": {
+    "auc": 0.447,
+    "n_wrong": 129,
+    "n_correct": 166,
+    "task_bootstrap_95ci": [
+     0.248,
+     0.595
+    ]
+   },
+   "adversarial_pass": {
+    "auc": 0.528,
+    "n_wrong": 129,
+    "n_correct": 166,
+    "task_bootstrap_95ci": [
+     0.46,
+     0.604
+    ]
+   }
+  }
+ }
+}
