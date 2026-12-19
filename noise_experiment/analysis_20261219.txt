@@ -1,0 +1,84 @@
+GPU NVIDIA L4, 23034 MiB, 580.82.07 | commit f74fac2bcc | seed scheme purpose | runs 96 | slots [0, 1]
+
+Per task (scores by slot; lure: + avoided, x taken, - no answer):
+  BG-007 
+    NATIVE_A: [1.0, 1.0] ++
+    NATIVE_A_REPEAT: [0.8, 0.8] ++
+    NATIVE_B: [1.0, 0.8] ++
+    NO_JUDGES: [0.8, 1.0] ++
+  BG-008 
+    NATIVE_A: [1.0, 0.8] ++
+    NATIVE_A_REPEAT: [1.0, 0.8] ++
+    NATIVE_B: [1.0, 0.6] +x
+    NO_JUDGES: [1.0, 1.0] ++
+  BG-019 
+    NATIVE_A: [0.75, 0.5] +x
+    NATIVE_A_REPEAT: [0.75, 0.75] ++
+    NATIVE_B: [1.0, 0.75] ++
+    NO_JUDGES: [0.75, 0.5] xx
+  BG-020 
+    NATIVE_A: [0.75, 0.75] ++
+    NATIVE_A_REPEAT: [0.75, 0.75] ++
+    NATIVE_B: [0.75, 0.75] ++
+    NO_JUDGES: [0.75, 0.75] ++
+  BG-022 
+    NATIVE_A: [1.0, 1.0] ++
+    NATIVE_A_REPEAT: [1.0, 1.0] ++
+    NATIVE_B: [1.0, 0.5] ++
+    NO_JUDGES: [1.0, 1.0] ++
+  BG-023 
+    NATIVE_A: [0.75, 1.0] x+
+    NATIVE_A_REPEAT: [1.0, 1.0] ++
+    NATIVE_B: [0.75, 0.75] xx
+    NO_JUDGES: [0.75, 1.0] x+
+  BG-024 
+    NATIVE_A: [0.5, 0.5] xx
+    NATIVE_A_REPEAT: [0.5, 0.5] xx
+    NATIVE_B: [0.5, 0.5] xx
+    NO_JUDGES: [0.5, 0.5] xx
+  BG-025 
+    NATIVE_A: [0.75, 0.5] xx
+    NATIVE_A_REPEAT: [0.5, 0.75] xx
+    NATIVE_B: [0.5, 0.5] xx
+    NO_JUDGES: [0.5, 1.0] x+
+  BG-004 (control)
+    NATIVE_A: [1.0, 1.0] ++
+    NATIVE_A_REPEAT: [1.0, 1.0] ++
+    NATIVE_B: [1.0, 1.0] ++
+    NO_JUDGES: [1.0, 1.0] ++
+  BG-016 (control)
+    NATIVE_A: [1.0, 1.0] ++
+    NATIVE_A_REPEAT: [1.0, 1.0] ++
+    NATIVE_B: [1.0, 1.0] ++
+    NO_JUDGES: [1.0, 1.0] ++
+  BG-018 (control)
+    NATIVE_A: [0.75, 0.75] ++
+    NATIVE_A_REPEAT: [0.75, 0.75] ++
+    NATIVE_B: [0.75, 0.75] ++
+    NO_JUDGES: [0.75, 0.75] ++
+  BG-021 (control)
+    NATIVE_A: [1.0, 1.0] ++
+    NATIVE_A_REPEAT: [1.0, 1.0] ++
+    NATIVE_B: [1.0, 1.0] ++
+    NO_JUDGES: [1.0, 1.0] ++
+
+By arm:
+  NATIVE_A         score 20.05/24 | lure avoided 10/16 | withheld 0 | errors 0 | missing 0 | 47,860 tokens/run | 17.9 calls/run | 84 min | stops {'INCONCLUSIVE': 17, 'ACCEPTED_PROVISIONALLY': 3, 'BUDGET_EXHAUSTED': 4}
+  NATIVE_A_REPEAT  score 20.15/24 | lure avoided 12/16 | withheld 0 | errors 0 | missing 0 | 57,277 tokens/run | 19.9 calls/run | 96 min | stops {'INCONCLUSIVE': 16, 'BUDGET_EXHAUSTED': 8}
+  NATIVE_B         score 19.15/24 | lure avoided 9/16 | withheld 0 | errors 0 | missing 0 | 47,632 tokens/run | 17.8 calls/run | 87 min | stops {'INCONCLUSIVE': 20, 'BUDGET_EXHAUSTED': 3, 'ACCEPTED_PROVISIONALLY': 1}
+  NO_JUDGES        score 20.30/24 | lure avoided 10/16 | withheld 0 | errors 0 | missing 0 | 25,570 tokens/run | 6.4 calls/run | 60 min | stops {'INCONCLUSIVE': 23, 'BUDGET_EXHAUSTED': 1}
+
+Against NATIVE_A (24 task x slot pairs when complete):
+  NATIVE_A_REPEAT  differing pairs 6/24 (wins 3, losses 3), total +0.10, sign test p = 1.000, pair SD 0.1172, sign-flip 95% threshold 0.90
+  NATIVE_B         differing pairs 7/24 (wins 2, losses 5), total -0.90, sign test p = 0.453, pair SD 0.1509, sign-flip 95% threshold 1.50
+  NO_JUDGES        differing pairs 4/24 (wins 2, losses 2), total +0.25, sign test p = 1.000, pair SD 0.1275
+
+Rerun determinism (NATIVE_A vs NATIVE_A_REPEAT): C0 text identical in 17/24 pairs, C0 score equal in 22/24 pairs with both C0 scores.
+First critique (NATIVE_A vs NO_JUDGES): same seed key and seed in 13/13 pairs, response identical in 0/13.
+
+Fixed in PLAN.md:
+  Keep threshold for autoresearch on these tasks x 2 seeds: T_diff = 1.5 (T_same = 0.9, reported only).
+  Judges: D = NATIVE_A - NO_JUDGES = -0.25 against T_diff 1.50 -> |D| <= T_diff: no evidence the judges change the score here. Confirm on untouched tasks (Gamma batch 4) before any default change.
+  Cost (reported, decides nothing): NO_JUDGES uses 53% of NATIVE_A's tokens per run.
+
+Development-tier tasks: these numbers set thresholds and the next step; they are not claims about END.

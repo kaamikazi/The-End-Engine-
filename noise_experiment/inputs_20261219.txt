@@ -1,0 +1,24 @@
+1. First drafts that differ on a same-seed rerun (NATIVE_A vs NATIVE_A_REPEAT):
+   BG-007 S1: identical prompt, context and seed: True; output tokens 3008 vs 3369
+   BG-018 S0: identical prompt, context and seed: True; output tokens 2813 vs 2683
+   BG-019 S1: identical prompt, context and seed: True; output tokens 4096 vs 4096
+   BG-020 S0: identical prompt, context and seed: True; output tokens 3288 vs 3442
+   BG-021 S0: identical prompt, context and seed: True; output tokens 2199 vs 3695
+   BG-023 S0: identical prompt, context and seed: True; output tokens 2578 vs 3242
+   BG-025 S0: identical prompt, context and seed: True; output tokens 4096 vs 4096
+   -> 7/7 differing first drafts had byte-identical input and seed.
+
+2. Model calls whose input contains a wall-clock timestamp, by purpose (all arms):
+   initial_candidate      0/136
+   verification           175/175
+   adversarial_tests      0/175
+   judgment               0/175
+   adversarial_judgment   0/175
+   critique               134/134
+   revision_plan          175/175
+   revision               0/211
+   comparison             0/132
+   fields: {'context.candidate.created_at': 484}
+
+3. First critique, NATIVE_A vs NO_JUDGES: context fields that differ
+   13 pairs; instruction text identical in 13; differing fields: {'.question.parent_step': 13, '.candidate.created_at': 13, '.weaknesses': 1, '.allowed_weakness_ids': 1}
