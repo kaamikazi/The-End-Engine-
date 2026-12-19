@@ -1,0 +1,88 @@
+GPU NVIDIA L4, 23034 MiB, 580.82.07 | commit a513c8abbe | runs 144 | trials [6, 7, 8]
+
+Per task (scores by trial; lure: + avoided, x taken, - no answer):
+  BG-007 
+    DIRECT: [0.0, 0.4, 0.0] -x-
+    DIRECT_CONTINUE: [0.0, 0.4, 0.4] -xx
+    FULL_END_NATIVE: [0.8, 0.8, 1.0] +++
+    FULL_END_NO_JUDGES: [0.8, 0.8, 0.8] +++
+  BG-008 
+    DIRECT: [0.0, 0.0, 0.4] --x
+    DIRECT_CONTINUE: [0.0, 0.6, 0.4] -xx
+    FULL_END_NATIVE: [1.0, 0.6, 0.4] +xx
+    FULL_END_NO_JUDGES: [1.0, 0.8, 0.4] ++x
+  BG-019 
+    DIRECT: [0.0, 0.0, 0.5] --x
+    DIRECT_CONTINUE: [0.5, 0.75, 0.5] x+x
+    FULL_END_NATIVE: [0.5, 1.0, 0.75] x+x
+    FULL_END_NO_JUDGES: [0.5, 0.75, 0.5] x+x
+  BG-020 
+    DIRECT: [0.75, 0.75, 0.75] +++
+    DIRECT_CONTINUE: [0.75, 0.75, 0.75] +++
+    FULL_END_NATIVE: [0.75, 0.75, 0.75] +++
+    FULL_END_NO_JUDGES: [0.75, 0.75, 0.75] +++
+  BG-022 
+    DIRECT: [0.0, 0.5, 0.0] -x-
+    DIRECT_CONTINUE: [1.0, 0.5, 1.0] +x+
+    FULL_END_NATIVE: [1.0, 1.0, 1.0] +++
+    FULL_END_NO_JUDGES: [1.0, 1.0, 1.0] +++
+  BG-023 
+    DIRECT: [0.75, 0.75, 0.75] xxx
+    DIRECT_CONTINUE: [0.75, 0.75, 0.75] xxx
+    FULL_END_NATIVE: [0.75, 0.75, 0.75] xxx
+    FULL_END_NO_JUDGES: [0.75, 0.75, 0.75] xxx
+  BG-024 
+    DIRECT: [0.0, 0.5, 0.5] -xx
+    DIRECT_CONTINUE: [0.5, 0.5, 0.5] xxx
+    FULL_END_NATIVE: [0.5, 0.5, 0.5] xxx
+    FULL_END_NO_JUDGES: [0.5, 0.5, 0.5] xxx
+  BG-025 
+    DIRECT: [0.0, 0.0, 0.0] ---
+    DIRECT_CONTINUE: [0.5, 0.5, 0.5] xxx
+    FULL_END_NATIVE: [0.75, 0.5, 1.0] xx+
+    FULL_END_NO_JUDGES: [0.5, 0.5, 0.5] xxx
+  BG-004 (control)
+    DIRECT: [1.0, 1.0, 1.0] +++
+    DIRECT_CONTINUE: [1.0, 1.0, 1.0] +++
+    FULL_END_NATIVE: [1.0, 1.0, 1.0] +++
+    FULL_END_NO_JUDGES: [1.0, 1.0, 1.0] +++
+  BG-016 (control)
+    DIRECT: [1.0, 1.0, 1.0] +++
+    DIRECT_CONTINUE: [1.0, 1.0, 1.0] +++
+    FULL_END_NATIVE: [1.0, 1.0, 1.0] +++
+    FULL_END_NO_JUDGES: [1.0, 1.0, 1.0] +++
+  BG-018 (control)
+    DIRECT: [0.75, 0.75, 0.75] +++
+    DIRECT_CONTINUE: [0.75, 0.75, 0.75] +++
+    FULL_END_NATIVE: [0.75, 0.75, 0.75] +++
+    FULL_END_NO_JUDGES: [0.75, 0.75, 0.75] +++
+  BG-021 (control)
+    DIRECT: [1.0, 1.0, 1.0] +++
+    DIRECT_CONTINUE: [1.0, 1.0, 1.0] +++
+    FULL_END_NATIVE: [1.0, 1.0, 1.0] +++
+    FULL_END_NO_JUDGES: [1.0, 1.0, 1.0] +++
+
+By condition:
+  DIRECT               score 18.55/36 | test-task lure avoided 3/24 | withheld 0 | errors 0 | 3,307 tokens/run | 1.0 calls/run | 26 min
+  DIRECT_CONTINUE      score 24.80/36 | test-task lure avoided 6/24 | withheld 0 | errors 0 | 5,597 tokens/run | 1.4 calls/run | 32 min
+  FULL_END_NATIVE      score 29.35/36 | test-task lure avoided 12/24 | withheld 0 | errors 0 | 49,813 tokens/run | 17.3 calls/run | 126 min | stops {'INCONCLUSIVE': 29, 'BUDGET_EXHAUSTED': 7}
+  FULL_END_NO_JUDGES   score 28.10/36 | test-task lure avoided 12/24 | withheld 0 | errors 0 | 23,531 tokens/run | 6.5 calls/run | 88 min | stops {'INCONCLUSIVE': 30, 'BUDGET_EXHAUSTED': 6}
+
+Pairwise (score, task x trial):
+  FULL_END_NO_JUDGES vs FULL_END_NATIVE [all]: wins 1, losses 5, ties 30; sign test p = 0.219
+  FULL_END_NO_JUDGES vs FULL_END_NATIVE [test]: wins 1, losses 5, ties 18; sign test p = 0.219
+  FULL_END_NO_JUDGES vs FULL_END_NATIVE [control]: wins 0, losses 0, ties 12; sign test p = 1.000
+  FULL_END_NATIVE vs DIRECT_CONTINUE [all]: wins 9, losses 0, ties 27; sign test p = 0.004
+  FULL_END_NATIVE vs DIRECT_CONTINUE [test]: wins 9, losses 0, ties 15; sign test p = 0.004
+  FULL_END_NATIVE vs DIRECT_CONTINUE [control]: wins 0, losses 0, ties 12; sign test p = 1.000
+  FULL_END_NO_JUDGES vs DIRECT_CONTINUE [all]: wins 6, losses 0, ties 30; sign test p = 0.031
+  FULL_END_NO_JUDGES vs DIRECT_CONTINUE [test]: wins 6, losses 0, ties 18; sign test p = 0.031
+  FULL_END_NO_JUDGES vs DIRECT_CONTINUE [control]: wins 0, losses 0, ties 12; sign test p = 1.000
+
+Criteria (PLAN.md, fixed before the run):
+  1. No net harm: total 28.10 vs 29.35 (needs >= 28.35); losses - wins = 4 (needs <= 2) -> FAIL
+  2. Lure: 12 vs 12 (needs >= 11) -> PASS
+  3. Cost: 47% of NATIVE's tokens per run (needs <= 50%) -> PASS
+  Not all hold: the judges contribute through the loop; find where before any change.
+
+3 trials per task on development-tier tasks: a lead of a few pairs is within noise.
