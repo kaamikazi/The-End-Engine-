@@ -16,6 +16,42 @@ from end_engine.models.schema import validate
 JUDGE_PURPOSES = {"judgment": "judge", "comparison": "judge", "adversarial_judgment": "adversarial_judge",
                   "adversarial_tests": "adversarial_judge", "blinded_external_judgment": "external_judge"}
 
+# seed_scheme "purpose": purposes that share one seed sequence. DIRECT's answer is the same request as END's initial
+# candidate, and DIRECT_CONTINUE's continuation follows it as END's continuation of C0 does.
+SEED_GROUPS = {"direct_answer": "initial_candidate", "direct_continuation": "initial_candidate"}
+SEED_SCHEMES = ("call_index", "purpose")
+
+
+def _group(entry_or_purpose):
+    purpose = entry_or_purpose.get("purpose") if isinstance(entry_or_purpose, dict) else entry_or_purpose
+    return SEED_GROUPS.get(purpose, purpose)
+
+
+def purpose_seed_key(entries, purpose, attempt):
+    """(group, occurrence, follow_up, attempt) for the next call, from the calls already in the log.
+
+    occurrence counts fresh requests of the purpose group. A request is a follow-up (continuation, or the retry of a
+    cut-off revision) when the call just before it, of the same group, was cut off at the output limit; it keeps its
+    parent's occurrence and counts up follow_up. Structured retries (attempt > 1) keep the request's key. So the n-th
+    critique, plan or revision gets the same seed in every condition, however many calls of other purposes come
+    first. Limit: the sequence of calls within one purpose must correspond; a protocol repair issued under the same
+    purpose counts as a fresh request."""
+    group = _group(purpose)
+    occurrence, follow_up, prev = -1, 0, None
+    for e in entries:
+        if e.get("attempt", 1) == 1 and _group(e) == group:
+            if prev is not None and _group(prev) == group and prev.get("status") == "truncated":
+                follow_up += 1
+            else:
+                occurrence, follow_up = occurrence + 1, 0
+        prev = e
+    if attempt == 1:
+        if prev is not None and _group(prev) == group and prev.get("status") == "truncated":
+            follow_up += 1
+        else:
+            occurrence, follow_up = occurrence + 1, 0
+    return group, occurrence, follow_up, attempt
+
 
 class ProviderError(RuntimeError):
     def __init__(self, category, detail=""):
@@ -44,10 +80,18 @@ class ModelSettings:
     num_predict: int = 4096          # maximum output tokens per call (qwen3 reasons in-band; 2048 truncated answers)
     num_ctx: int = 8192              # context window requested from the server
     base_seed: int = 20260930        # per-call seed = f(base_seed, trial, call sequence)
+    # "call_index" (default; every run before 2026-12-19): seed from the call's position in the log, so a condition
+    # with extra calls reseeds every later call (finding 25). "purpose": seed from purpose_seed_key, so the same step
+    # gets the same seed in every condition.
+    seed_scheme: str = "call_index"
     think: bool = False              # qwen3 thinking mode disabled for every condition
     timeout_seconds: float = 900.0     # above worst-case time for num_predict tokens (~14 tok/s at 4096)
     structured_retries: int = 1      # one retry after a parse/schema/length failure, same for every condition
     system: str | None = None        # no system instruction in any condition
+
+    def __post_init__(self):
+        if self.seed_scheme not in SEED_SCHEMES:
+            raise ValueError(f"seed_scheme must be one of {SEED_SCHEMES}, not {self.seed_scheme!r}")
 
 
 @dataclass
@@ -108,9 +152,14 @@ class OllamaModel(ModelProvider):
     def generate_structured(self, request):
         return self._call(request, structured=True)
 
-    def _seed(self):
-        digest = hashlib.sha256(f"{self.settings.base_seed}:{self.trial_seed}:{len(self.log.entries)}".encode()).hexdigest()
-        return int(digest[:8], 16)
+    def _seed_key(self, purpose, attempt):
+        if self.settings.seed_scheme == "purpose":
+            group, occurrence, follow_up, attempt = purpose_seed_key(self.log.entries, purpose, attempt)
+            return f"{self.settings.base_seed}:{self.trial_seed}:{group}:{occurrence}:{follow_up}:{attempt}"
+        return f"{self.settings.base_seed}:{self.trial_seed}:{len(self.log.entries)}"
+
+    def _seed(self, purpose=None, attempt=1):
+        return int(hashlib.sha256(self._seed_key(purpose, attempt).encode()).hexdigest()[:8], 16)
 
     def _http(self, payload):
         data = json.dumps(payload).encode("utf-8")
@@ -124,7 +173,8 @@ class OllamaModel(ModelProvider):
         attempts = 1 + (s.structured_retries if structured else 0)
         last = None
         for attempt in range(1, attempts + 1):
-            seed = self._seed()
+            seed_key = self._seed_key(request.purpose, attempt)
+            seed = int(hashlib.sha256(seed_key.encode()).hexdigest()[:8], 16)
             payload = {"model": s.model, "stream": False, "think": s.think, "prompt": render(request),
                        "options": {"temperature": s.temperature, "top_p": s.top_p, "num_predict": s.num_predict,
                                    "num_ctx": s.num_ctx, "seed": seed}}
@@ -135,7 +185,7 @@ class OllamaModel(ModelProvider):
             role = JUDGE_PURPOSES.get(request.purpose, "generator")
             start = time.perf_counter()
             entry = {"role": role, "purpose": request.purpose, "structured": structured, "attempt": attempt,
-                     "seed": seed, "input_tokens": None, "output_tokens": None, "status": "transport_error",
+                     "seed": seed, "seed_key": seed_key, "input_tokens": None, "output_tokens": None, "status": "transport_error",
                      "done_reason": None, "prompt_chars": len(payload["prompt"])}
             try:
                 data = self.transport(payload)
